@@ -8,7 +8,7 @@
         source/schedule.ptx       — номын "Хичээлийн хуваарь" хавсралт
         source/ch/chNN.ptx        — бичигдээгүй бүлгийн ноорог (файл байхгүй үед л)
 
-Эхлэх огноог солих бол release/release.json дахь start_monday-г засаад
+Эхлэх огноог солих бол release/release.json дахь start_date-г засаад
 энэ скриптийг дахин ажиллуулж, номоо дахин build хийнэ.
 """
 import json, os, datetime
@@ -16,8 +16,8 @@ import json, os, datetime
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 plan = json.load(open(os.path.join(ROOT, 'tools/plan.json'), encoding='utf-8'))
 cfg = json.load(open(os.path.join(ROOT, 'release/release.json'), encoding='utf-8'))
-start = datetime.date.fromisoformat(cfg['start_monday'])
-days = cfg['lesson_weekdays']
+start = datetime.date.fromisoformat(cfg['start_date'])
+days = cfg['lesson_day_offsets']   # эхлэх өдрөөс хэдэн хоногийн дараа (7 хоног бүрт)
 delay = cfg['delay_days']
 per_week = len(days)
 WD = ['Даваа', 'Мягмар', 'Лхагва', 'Пүрэв', 'Баасан', 'Бямба', 'Ням']

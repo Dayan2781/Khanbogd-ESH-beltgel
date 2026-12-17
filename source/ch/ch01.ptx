@@ -1,96 +1,73 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <chapter xml:id="ch01">
-<title>Илтгэгч ба логарифм илэрхийлэл</title>
+<title>Алгебрийн илэрхийлэл</title>
 <introduction>
-  <p>ЭЕШ-ийн математикийн тестэд логарифм илэрхийллийн утга олох, хялбарчлах, параметрээр илэрхийлэх бодлого жил бүр 2–3 удаа гардаг. Эдгээр бодлого цөөн хэдэн томьёогоор бодогдоно. Иймээс томьёонуудыг цээжлээд, <em>аль томьёог хэзээ хэрэглэхийг</em> танихад дадах нь чухал.</p>
+  <p>Алгебрийн илэрхийллийг хялбарчлах, үржигдэхүүнд задлах чадвар нь ЭЕШ-ийн бараг бүх бодлогын суурь. Тэгшитгэл, тэнцэтгэл биш, функц, прогрессийн бодлого эцэстээ <q>илэрхийллийг зөв хувиргах</q> дээр тулдаг. ЭЕШ-ийн тестийн эхний 10 бодлогод алгебрийн бутархай хураах, томьёогоор задлах бодлого байнга гардаг.</p>
   <p>Энэ бүлэг 3 хичээлтэй.
     <ol>
-      <li><p>Зэргийн давтлага, логарифмын тодорхойлолт ба үндсэн адилтгал.</p></li>
-      <li><p>Логарифмын чанарууд, суурь шилжүүлэх томьёо.</p></li>
-      <li><p>Параметрээр илэрхийлэх, <m>a^{\log_b c}=c^{\log_b a}</m>, оронгийн тоо ба харьцуулалт.</p></li>
+      <li><p>Хураангуй үржүүлэх томьёо ба үржигдэхүүнд задлах аргууд.</p></li>
+      <li><p>Алгебрийн бутархайг хураах ба бутархайн үйлдэл, язгууртай илэрхийлэл.</p></li>
+      <li><p>Нөхцөлтэй илэрхийллийн утга, олон гишүүнтийн үлдэгдэл (Безугийн теорем).</p></li>
     </ol>
   </p>
-  <p>Бодлогуудын ихэнхийг <url href="https://integral.mn/problems/topics/4">integral.mn бодлогын сангийн</url> <q>Илтгэгч ба логарифм илэрхийлэл</q> сэдвээс авсан. Бодлого бүрийн ард сангийн дугаарыг <q>(integral.mn #1332)</q> хэлбэрээр бичсэн.</p>
+  <p>Бодлогуудын ихэнхийг <url href="https://integral.mn/problems/topics/25">integral.mn бодлогын сангийн</url> <q>Алгебрийн илэрхийлэл</q> сэдвээс авсан. Бодлого бүрийн ард сангийн дугаарыг <q>(integral.mn #4208)</q> хэлбэрээр бичсэн.</p>
 </introduction>
 
 <!-- ================================================================== -->
 <section xml:id="L01">
-<title>Логарифмын тодорхойлолт ба үндсэн адилтгал</title>
+<title>Хураангуй үржүүлэх томьёо ба үржигдэхүүнд задлах</title>
 
-<subsection xml:id="L01-power">
-<title>Зэргийн давтлага</title>
-<p>Логарифм бол зэргийн <q>урвуу</q> үйлдэл. Иймээс эхлээд зэргийн дүрмүүдийг сэргээе. <m>a\gt 0</m>, <m>b\gt0</m>, <m>x, y</m> нь дурын бодит тоо бол:</p>
-<p><md>
-  <mrow>a^x\cdot a^y=a^{x+y},\qquad \frac{a^x}{a^y}=a^{x-y},\qquad (a^x)^y=a^{xy},</mrow>
-  <mrow>(ab)^x=a^xb^x,\qquad \left(\frac ab\right)^x=\frac{a^x}{b^x},\qquad a^0=1,\qquad a^{-x}=\frac1{a^x}.</mrow>
+<subsection xml:id="L01-formulas">
+<title>Хураангуй үржүүлэх томьёо</title>
+<p>Дараах томьёонуудыг <em>хоёр чиглэлд</em> (зүүнээс баруун тийш задлах, баруунаас зүүн тийш эвхэх) чөлөөтэй хэрэглэдэг болох ёстой:
+<md>
+  <mrow>(a\pm b)^2\amp=a^2\pm2ab+b^2,</mrow>
+  <mrow>a^2-b^2\amp=(a-b)(a+b),</mrow>
+  <mrow>(a\pm b)^3\amp=a^3\pm3a^2b+3ab^2\pm b^3,</mrow>
+  <mrow>a^3+b^3\amp=(a+b)(a^2-ab+b^2),</mrow>
+  <mrow>a^3-b^3\amp=(a-b)(a^2+ab+b^2).</mrow>
 </md></p>
-<p>Рационал илтгэгчтэй зэрэг язгуураар тодорхойлогдоно:
-<md>a^{\frac mn}=\sqrt[n]{a^m}=\left(\sqrt[n]{a}\right)^m,\qquad a\gt0,\ n\in\mathbb N.</md>
-Тооцоолохдоо <em>суурийг анхны тоонуудын зэрэгт задлах</em> нь хамгийн найдвартай арга: <m>8=2^3</m>, <m>81=3^4</m>, <m>0.125=2^{-3}</m>, <m>\sqrt[4]{27}=3^{3/4}</m> гэх мэт. Дараа нь бүх зэргийг нэг суурьт шилжүүлж, илтгэгчүүдийг нэмж хасна.</p>
-<remark><p>Сөрөг тоог бутархай зэрэгт дэвшүүлэхгүй: <m>(-8)^{1/3}</m> гэж бичихгүй, <m>\sqrt[3]{-8}=-2</m> гэж бичнэ. ЭЕШ-ийн бодлогод суурь нь үргэлж эерэг байна.</p></remark>
+<p>Томьёо таних зөвлөмж.
+<ul>
+  <li><p>Гурван гишүүнтийн хоёр гишүүн нь бүтэн квадрат (<m>9x^2=(3x)^2</m>, <m>25y^2=(5y)^2</m>), гурав дахь нь тэдгээрийн үржвэрийн хоёр дахин (<m>30xy=2\cdot3x\cdot5y</m>) бол <m>(3x+5y)^2</m> болно.</p></li>
+  <li><p><m>a^2-ab+b^2</m> ба <m>a^2+ab+b^2</m> нь <q>дутуу квадрат</q>: тэдгээрийг харвал кубуудын нийлбэр, ялгаврын томьёог сана. Тухайлбал <m>(\sqrt[3]3-\sqrt[3]2)(\sqrt[3]9+\sqrt[3]6+\sqrt[3]4)</m> нь <m>a=\sqrt[3]3</m>, <m>b=\sqrt[3]2</m> үеийн <m>(a-b)(a^2+ab+b^2)</m>.</p></li>
+  <li><p>Ойролцоо тоонуудын үржвэрийг квадратуудын ялгавараар хурдан бодно: <m>58\cdot62=(60-2)(60+2)=3600-4=3596</m>.</p></li>
+</ul></p>
+<warning><p>Түгээмэл алдаа: <m>(a+b)^2\ne a^2+b^2</m>, <m>(a-b)^3\ne a^3-b^3</m>, <m>a^2+b^2</m> нь бодит тоон коэффициенттэй үржигдэхүүнд задрахгүй.</p></warning>
 
 <example xml:id="L01-ex1">
-  <statement><p><m>81^{-\frac34}</m>-ийн утгыг ол. (integral.mn #15834)</p></statement>
-  <solution><p><m>81=3^4</m> тул <m>81^{-\frac34}=\left(3^4\right)^{-\frac34}=3^{-3}=\dfrac1{27}</m>.</p></solution>
+  <statement><p><m>(\sqrt[3]{3}-\sqrt[3]{2})(\sqrt[3]{9}+\sqrt[3]{6}+\sqrt[3]{4})</m> илэрхийллийн утгыг ол. (integral.mn #17867)</p></statement>
+  <solution><p><m>a=\sqrt[3]3</m>, <m>b=\sqrt[3]2</m> гэвэл <m>\sqrt[3]9=a^2</m>, <m>\sqrt[3]6=ab</m>, <m>\sqrt[3]4=b^2</m>. Иймд илэрхийлэл <m>(a-b)(a^2+ab+b^2)=a^3-b^3=3-2=1</m>.</p></solution>
 </example>
 <example xml:id="L01-ex2">
-  <statement><p><m>\dfrac{2^{-1}\cdot3^4\cdot5^{-2}}{2^{-3}\cdot3^2\cdot5^{-3}}</m> илэрхийллийн утгыг ол. (integral.mn #12540)</p></statement>
-  <solution><p>Ижил суурьтай зэргүүдийг хуваахад илтгэгч хасагдана:
-  <md>2^{-1-(-3)}\cdot3^{4-2}\cdot5^{-2-(-3)}=2^2\cdot3^2\cdot5=180.</md></p></solution>
+  <statement><p><m>c(\sqrt{c}-2)(\sqrt{c}+2)-(2-c)^2</m> илэрхийллийг хялбарчил. (integral.mn #19185, ЭЕШ 2019)</p></statement>
+  <solution><p><m>(\sqrt c-2)(\sqrt c+2)=c-4</m> (квадратуудын ялгавар). Тэгвэл
+  <md>c(c-4)-(4-4c+c^2)=c^2-4c-4+4c-c^2=-4.</md></p></solution>
 </example>
 </subsection>
 
-<subsection xml:id="L01-def">
-<title>Логарифмын тодорхойлолт</title>
-<definition xml:id="def-log">
-  <statement><p><m>a\gt0</m>, <m>a\ne1</m>, <m>b\gt0</m> байг. <m>a^x=b</m> байх <m>x</m> тоог <m>b</m> тооны <m>a</m> суурьтай <term>логарифм</term> гэж нэрлээд <m>\log_a b</m> гэж тэмдэглэнэ:
-  <md>\log_a b=x\iff a^x=b.</md></p></statement>
-</definition>
-<p>Өөрөөр хэлбэл, <m>\log_a b</m> бол <q><m>b</m>-г гаргахын тулд <m>a</m>-г хэддүгээр зэрэгт дэвшүүлэх вэ?</q> гэсэн асуултын хариу. Жишээ нь <m>\log_2 8=3</m>, учир нь <m>2^3=8</m>; <m>\log_3\frac19=-2</m>, учир нь <m>3^{-2}=\frac19</m>.</p>
-<p>Тодорхойлолтын нөхцөлүүд маш чухал.
-<ul>
-  <li><p><m>b\gt0</m>: эерэг тоог ямар ч зэрэгт дэвшүүлэхэд эерэг гарна. Иймд <m>\log_3 0</m>, <m>\lg(-5)</m> утгагүй (тодорхойлогдохгүй).</p></li>
-  <li><p><m>a\gt0</m>, <m>a\ne1</m>: <m>1^x=1</m> тул 1 суурьтай логарифм утгагүй.</p></li>
-</ul></p>
-<p>Тусгай тэмдэглэгээ: <m>\lg b=\log_{10}b</m> (аравтын логарифм), <m>\ln b=\log_e b</m> (натурал логарифм, <m>e\approx2.718</m>).</p>
-<p>Тодорхойлолтоос шууд гарах тэнцэтгэлүүд:
-<md>\log_a 1=0,\qquad \log_a a=1,\qquad \log_a a^x=x.</md>
-Сүүлийн томьёо нь бүх тооцооллын түлхүүр. <em>Логарифмын доорх тоо ба суурийг ижил суурьтай зэрэг болгож бич</em>, тэгвэл хариу шууд гарна:
-<md>\log_{a^k}a^m=\frac mk.</md>
-Жишээ нь <m>\log_{16}8=\log_{2^4}2^3=\frac34</m>.</p>
+<subsection xml:id="L01-factor">
+<title>Үржигдэхүүнд задлах аргууд</title>
+<p>Олон гишүүнтийг үржигдэхүүнд задлахдаа дараах дарааллаар шалгана.
+<ol>
+  <li><p><term>Ерөнхий үржигдэхүүнийг хаалтны гадна гаргах</term>: <m>6x^3-9x^2=3x^2(2x-3)</m>.</p></li>
+  <li><p><term>Томьёо</term>: квадратуудын ялгавар, бүтэн квадрат, кубуудын нийлбэр/ялгавар.</p></li>
+  <li><p><term>Бүлэглэх</term>: гишүүдийг хос хосоор нь бүлэглээд ерөнхий хаалт гаргана:
+  <md>15x^2-18x+50xy-60y=3x(5x-6)+10y(5x-6)=(5x-6)(3x+10y).</md></p></li>
+  <li><p><term>Квадрат гурван гишүүнт</term>: <m>ax^2+bx+c=a(x-x_1)(x-x_2)</m>, энд <m>x_1, x_2</m> нь <m>ax^2+bx+c=0</m>-ийн шийдүүд. Бүхэл коэффициенттэй үед <m>x_1x_2=\frac ca</m>, <m>x_1+x_2=-\frac ba</m> байх хос тоог таах нь хурдан: <m>x^2-10x+24=(x-4)(x-6)</m>.</p></li>
+  <li><p><term>Бүтэн квадрат болгох</term> (нэмж хасах): <m>x^4+4=(x^2+2)^2-4x^2</m> гэх мэт, дараа нь квадратуудын ялгавар.</p></li>
+</ol>
+Хоёр хувьсагчтай квадрат олон гишүүнтийг (<m>a^2-ab-6b^2+\ldots</m>) нэг хувьсагчийн хувьд квадрат гурван гишүүнт гэж үзэж задална.</p>
 
 <example xml:id="L01-ex3">
-  <statement><p>Тооцоол: <m>\log_2 64</m>, <m>\log_{\frac13}\sqrt{243}</m>, <m>\log_{0.2}125</m>. (integral.mn #10150)</p></statement>
-  <solution><p><m>\log_2 64=\log_2 2^6=6</m>.</p>
-  <p><m>\frac13=3^{-1}</m>, <m>\sqrt{243}=3^{5/2}</m> тул <m>\log_{\frac13}\sqrt{243}=\log_{3^{-1}}3^{5/2}=\dfrac{5/2}{-1}=-\dfrac52</m>.</p>
-  <p><m>0.2=5^{-1}</m>, <m>125=5^3</m> тул <m>\log_{0.2}125=\dfrac{3}{-1}=-3</m>.</p></solution>
+  <statement><p><m>a^2-ab-3a-6b^2+9b</m> олон гишүүнтийг үржигдэхүүнд задал. (integral.mn #5961)</p></statement>
+  <solution><p>Хоёрдугаар зэргийн гишүүдийг эхлээд задална: <m>a^2-ab-6b^2=(a-3b)(a+2b)</m>. Үлдсэн <m>-3a+9b=-3(a-3b)</m> нь мөн <m>a-3b</m> хаалттай. Иймд
+  <md>(a-3b)(a+2b)-3(a-3b)=(a-3b)(a+2b-3).</md></p></solution>
 </example>
 <example xml:id="L01-ex4">
-  <statement><p><m>\log_2\log_4\log_8 64</m> илэрхийллийн утгыг ол. (integral.mn #1324)</p></statement>
-  <solution><p>Дотроос нь гадагш бодно. <m>\log_8 64=2</m> (<m>8^2=64</m>). <m>\log_4 2=\frac12</m> (<m>4^{1/2}=2</m>). <m>\log_2\frac12=-1</m>. Хариу: <m>-1</m>.</p></solution>
-</example>
-</subsection>
-
-<subsection xml:id="L01-identity">
-<title>Логарифмын үндсэн адилтгал</title>
-<theorem xml:id="thm-basic-identity">
-  <statement><p><m>a\gt0</m>, <m>a\ne1</m>, <m>b\gt0</m> бол
-  <md>a^{\log_a b}=b.</md></p></statement>
-  <proof><p><m>\log_a b</m> нь <m>a</m>-г дэвшүүлэхэд <m>b</m> гаргадаг илтгэгч (тодорхойлолт), иймд <m>a</m>-г яг тэр илтгэгчээр дэвшүүлбэл <m>b</m> гарна.</p></proof>
-</theorem>
-<p>Энэ адилтгалыг хэрэглэхдээ ихэнхдээ эхлээд <em>илтгэгчийг <m>\log_a(\ldots)</m> хэлбэрт</em> оруулах хэрэгтэй болдог:
-<md>a^{k\log_a b}=\left(a^{\log_a b}\right)^k=b^k,\qquad a^{m+\log_a b}=a^m\cdot b.</md>
-Мөн суурь нь <m>a</m>-гийн зэрэг бол: <m>9^{\log_3 2}=(3^2)^{\log_3 2}=\left(3^{\log_3 2}\right)^2=4</m>.</p>
-<p>Нөгөө талаас, тодорхойлолтоор <m>a^x=b</m> тэгшитгэлийн шийд нь <m>x=\log_a b</m>. Энэ нь <q><m>x</m>-ийг ол</q> төрлийн бодлогод хариуг логарифмаар бичих боломж олгоно.</p>
-
-<example xml:id="L01-ex5">
-  <statement><p><m>3^{\log_9 36}</m>-ийн утгыг ол. (integral.mn #4903)</p></statement>
-  <solution><p><m>\log_9 36=\log_{3^2}6^2=\log_3 6</m> (суурь ба доорх тооны илтгэгч хоёулаа 2). Иймд <m>3^{\log_9 36}=3^{\log_3 6}=6</m>.</p>
-  <p>Өөр арга: <m>3=9^{1/2}</m> тул <m>3^{\log_9 36}=\left(9^{\log_9 36}\right)^{1/2}=36^{1/2}=6</m>.</p></solution>
-</example>
-<example xml:id="L01-ex6">
-  <statement><p><m>f(x)=2^x</m> ба <m>f(x_0)=3f(2)</m> бол <m>x_0</m>-ийг ол. (integral.mn #4106, ЭЕШ 2006)</p></statement>
-  <solution><p><m>2^{x_0}=3\cdot2^2</m>. Хоёр талыг 2 суурьтай логарифмчилбал <m>x_0=\log_2(3\cdot 4)</m>. Үржвэрийн логарифмыг дараагийн хичээлд үзнэ; одоохондоо <m>2^{x_0}=2^2\cdot 3</m> гэдгээс <m>2^{x_0-2}=3</m>, <m>x_0-2=\log_2 3</m> гэж гаргая. Хариу: <m>x_0=2+\log_2 3</m>.</p></solution>
+  <statement><p><m>x^4+4</m>-ийг үржигдэхүүнд задал. (integral.mn #10428)</p></statement>
+  <solution><p>Бүтэн квадрат болгохын тулд <m>4x^2</m>-ийг нэмж хасна:
+  <md>x^4+4=x^4+4x^2+4-4x^2=(x^2+2)^2-(2x)^2=(x^2-2x+2)(x^2+2x+2).</md></p></solution>
 </example>
 </subsection>
 
@@ -99,70 +76,69 @@
 <subexercises xml:id="L01-hw-test">
 <title>Тест</title>
 <exercise xml:id="L01-hw-1">
-  <statement><p><m>8^{\frac23}+\sqrt[5]{32}</m> утгыг ол. (integral.mn #12404, ЭЕШ 2016)</p>
-  <p><ol marker="A." cols="5"><li><m>7</m></li><li><m>10</m></li><li><m>6</m></li><li><m>2</m></li><li><m>24</m></li></ol></p></statement>
-  <hint><p><m>8=2^3</m>, <m>32=2^5</m>.</p></hint>
-  <answer><p>C. <m>6</m></p></answer>
-  <solution><p><m>8^{2/3}=2^2=4</m>, <m>\sqrt[5]{32}=2</m>; <m>4+2=6</m>.</p></solution>
+  <statement><p><m>x^2-10x+24</m> олон гишүүнтийг үржигдэхүүнд задал. (integral.mn #4867)</p>
+  <p><ol marker="A." cols="3"><li><m>(x+4)(x+6)</m></li><li><m>(x-4)(x+6)</m></li><li><m>(x+4)(x-6)</m></li><li><m>(x-4)(x-6)</m></li><li><m>(x-3)(x-8)</m></li></ol></p></statement>
+  <hint><p>Үржвэр нь <m>24</m>, нийлбэр нь <m>10</m> байх хоёр тоо ол.</p></hint>
+  <answer><p>D. <m>(x-4)(x-6)</m></p></answer>
+  <solution><p><m>4\cdot6=24</m>, <m>4+6=10</m> тул <m>x^2-10x+24=(x-4)(x-6)</m>.</p></solution>
 </exercise>
 <exercise xml:id="L01-hw-2">
-  <statement><p><m>\log_3 27=?</m> (integral.mn #14635, ЭЕШ 2014)</p>
-  <p><ol marker="A." cols="5"><li><m>9</m></li><li><m>81</m></li><li><m>3</m></li><li><m>14</m></li><li><m>327</m></li></ol></p></statement>
-  <hint><p><m>3</m>-ыг хэддүгээр зэрэгт дэвшүүлбэл <m>27</m> болох вэ?</p></hint>
-  <answer><p>C. <m>3</m></p></answer>
-  <solution><p><m>3^3=27</m> тул <m>\log_3 27=3</m>.</p></solution>
+  <statement><p><m>27m^3-n^3=?</m> (integral.mn #13741)</p>
+  <p><ol marker="A." cols="2"><li><m>(3m-n)(9m^2+3mn+n^2)</m></li><li><m>(3m+n)(9m^2-3mn+n^2)</m></li><li><m>27(m-n)^3</m></li><li><m>(3m-n)^3</m></li><li>эдгээрийн аль нь ч биш</li></ol></p></statement>
+  <hint><p><m>27m^3=(3m)^3</m>; кубуудын ялгаврын томьёо.</p></hint>
+  <answer><p>A. <m>(3m-n)(9m^2+3mn+n^2)</m></p></answer>
+  <solution><p><m>(3m)^3-n^3=(3m-n)\left((3m)^2+3m\cdot n+n^2\right)=(3m-n)(9m^2+3mn+n^2)</m>.</p></solution>
 </exercise>
 <exercise xml:id="L01-hw-3">
-  <statement><p><m>\log_3 0=?</m> (integral.mn #11190)</p>
-  <p><ol marker="A." cols="5"><li><m>1</m></li><li><m>0</m></li><li><m>-1</m></li><li><m>3</m></li><li>Тодорхойлогдохгүй</li></ol></p></statement>
-  <hint><p>Тодорхойлолтын нөхцөлийг санаарай: логарифмын доорх тоо ямар байх ёстой вэ?</p></hint>
-  <answer><p>E. Тодорхойлогдохгүй</p></answer>
-  <solution><p><m>3^x=0</m> байх <m>x</m> олдохгүй (<m>3^x\gt0</m> үргэлж). Иймд <m>\log_3 0</m> тодорхойлогдохгүй.</p></solution>
+  <statement><p><m>(3x-2y)^2-(x+y)^2</m>-ийг үржигдэхүүнд задал. (integral.mn #14227)</p>
+  <p><ol marker="A." cols="3"><li><m>(2x-3y)(4x-3y)</m></li><li><m>(2x-3y)(4x-y)</m></li><li><m>(2x-y)(4x-3y)</m></li><li><m>(2x-y)(4x-y)</m></li><li><m>(2x+3y)(4x+y)</m></li></ol></p></statement>
+  <hint><p>Хаалтыг задлалгүйгээр квадратуудын ялгаврын томьёо хэрэглэ: <m>A^2-B^2=(A-B)(A+B)</m>.</p></hint>
+  <answer><p>B. <m>(2x-3y)(4x-y)</m></p></answer>
+  <solution><p><m>\bigl((3x-2y)-(x+y)\bigr)\bigl((3x-2y)+(x+y)\bigr)=(2x-3y)(4x-y)</m>.</p></solution>
 </exercise>
 <exercise xml:id="L01-hw-4">
-  <statement><p><m>3^{2\log_3 5}=?</m> (integral.mn #4944)</p>
-  <p><ol marker="A." cols="5"><li><m>5</m></li><li><m>10</m></li><li><m>15</m></li><li><m>25</m></li><li><m>27</m></li></ol></p></statement>
-  <hint><p><m>a^{k\log_a b}=\left(a^{\log_a b}\right)^k</m>.</p></hint>
-  <answer><p>D. <m>25</m></p></answer>
-  <solution><p><m>3^{2\log_3 5}=\left(3^{\log_3 5}\right)^2=5^2=25</m>.</p></solution>
+  <statement><p><m>a(\sqrt{a}-4)(\sqrt{a}+4)-(8-a)^2</m> илэрхийллийг хялбарчил. (integral.mn #19038, ЭЕШ 2019)</p>
+  <p><ol marker="A." cols="5"><li><m>-80</m></li><li><m>-16a-64</m></li><li><m>2a^2-16a-64</m></li><li><m>-64</m></li><li><m>-4a-64</m></li></ol></p></statement>
+  <hint><p>Жишээ <xref ref="L01-ex2"/>-тэй адил.</p></hint>
+  <answer><p>D. <m>-64</m></p></answer>
+  <solution><p><m>a(a-16)-(64-16a+a^2)=a^2-16a-64+16a-a^2=-64</m>.</p></solution>
 </exercise>
 </subexercises>
 <subexercises xml:id="L01-hw-mid">
 <title>Дунд түвшний бодлого (бичиж бодох)</title>
 <exercise xml:id="L01-hw-5">
-  <statement><p>Тооцоол. (integral.mn #10626)
-  <ol marker="a)" cols="2"><li><m>\log_2 64</m></li><li><m>\log_{\frac12}8</m></li><li><m>\log_{0.01}10\sqrt{10}</m></li><li><m>\log_{\sqrt3}x=-4</m> бол <m>x</m>-ийг ол.</li></ol></p></statement>
-  <hint><p>Суурь ба доорх тоог 2, 10, 3 гэсэн суурьтай зэрэг болгож, <m>\log_{a^k}a^m=\frac mk</m> томьёо ашигла. Сүүлийнх нь тодорхойлолтоор <m>x=(\sqrt3)^{-4}</m>.</p></hint>
-  <answer><p>a) <m>6</m>; b) <m>-3</m>; c) <m>-\frac34</m>; d) <m>x=\frac19</m>.</p></answer>
-  <solution><p>a) <m>64=2^6</m>, <m>\log_2 64=6</m>.</p>
-  <p>b) <m>\log_{2^{-1}}2^3=\frac{3}{-1}=-3</m>.</p>
-  <p>c) <m>0.01=10^{-2}</m>, <m>10\sqrt{10}=10^{3/2}</m>, тул <m>\frac{3/2}{-2}=-\frac34</m>.</p>
-  <p>d) <m>x=(\sqrt3)^{-4}=3^{-2}=\frac19</m>.</p></solution>
+  <statement><p>Тооцоолуургүйгээр тооцоол. (integral.mn #18602)
+  <ol marker="a)" cols="4"><li><m>58\cdot62</m></li><li><m>102\cdot98</m></li><li><m>196\cdot204</m></li><li><m>79\cdot121</m></li></ol></p></statement>
+  <hint><p>Хоёр тооны дундаж тоог ол: <m>58\cdot62=(60-2)(60+2)</m>.</p></hint>
+  <answer><p>a) <m>3596</m>; b) <m>9996</m>; c) <m>39984</m>; d) <m>9559</m>.</p></answer>
+  <solution><p>a) <m>60^2-2^2=3596</m>. b) <m>100^2-2^2=9996</m>. c) <m>200^2-4^2=39984</m>. d) <m>100^2-21^2=10000-441=9559</m>.</p></solution>
 </exercise>
 <exercise xml:id="L01-hw-6">
-  <statement><p>Илэрхийллийн утгыг ол. (integral.mn #10631)
-  <ol marker="a)" cols="4"><li><m>2^{\log_2 5}</m></li><li><m>3^{\log_9 2}</m></li><li><m>10^{\log_{\frac1{10}}2}</m></li><li><m>4^{-\log_2 3}</m></li></ol></p></statement>
-  <hint><p>Зэргийн суурийг логарифмын суурьтай ижил болго: <m>3=9^{1/2}</m>, <m>10=\left(\frac1{10}\right)^{-1}</m>, <m>4=2^2</m>.</p></hint>
-  <answer><p>a) <m>5</m>; b) <m>\sqrt2</m>; c) <m>\frac12</m>; d) <m>\frac19</m>.</p></answer>
-  <solution><p>a) Үндсэн адилтгалаар <m>5</m>.</p>
-  <p>b) <m>3^{\log_9 2}=\left(9^{\log_9 2}\right)^{1/2}=2^{1/2}=\sqrt2</m>.</p>
-  <p>c) <m>10^{\log_{1/10}2}=\left(\left(\tfrac1{10}\right)^{\log_{1/10}2}\right)^{-1}=2^{-1}=\frac12</m>.</p>
-  <p>d) <m>4^{-\log_2 3}=\left(2^{\log_2 3}\right)^{-2}=3^{-2}=\frac19</m>.</p></solution>
+  <statement><p>Нийлбэр, ялгаврын кубын томьёо ашиглан үржигдэхүүнд задал. (integral.mn #13913)
+  <ol marker="a)"><li><m>27x^3+54x^2y+36xy^2+8y^3</m></li><li><m>125a^3-300a^2b+240ab^2-64b^3</m></li></ol></p></statement>
+  <hint><p>Эхний ба сүүлийн гишүүн нь куб: <m>27x^3=(3x)^3</m>, <m>8y^3=(2y)^3</m>. Дундах гишүүд <m>3A^2B</m>, <m>3AB^2</m> мөн эсэхийг шалга.</p></hint>
+  <answer><p>a) <m>(3x+2y)^3</m>; b) <m>(5a-4b)^3</m>.</p></answer>
+  <solution><p>a) <m>A=3x</m>, <m>B=2y</m>: <m>3A^2B=3\cdot9x^2\cdot2y=54x^2y</m>, <m>3AB^2=3\cdot3x\cdot4y^2=36xy^2</m>. Иймд <m>(3x+2y)^3</m>.</p>
+  <p>b) <m>A=5a</m>, <m>B=4b</m>: <m>3A^2B=300a^2b</m>, <m>3AB^2=240ab^2</m>, тэмдэг ээлжилсэн тул <m>(5a-4b)^3</m>.</p></solution>
 </exercise>
 </subexercises>
 <subexercises xml:id="L01-hw-hard">
 <title>Хүнд бодлого (бичиж бодох)</title>
 <exercise xml:id="L01-hw-7">
-  <statement><p><m>\log_5\bigl(\log_2(\log_a 2)\bigr)=1</m> бол <m>a</m>-г ол. (integral.mn #12150)</p></statement>
-  <hint><p>Гаднах логарифмаас эхлэн тодорхойлолтыг гурван удаа хэрэглэ: <m>\log_5 y=1\Rightarrow y=5</m> гэх мэт.</p></hint>
-  <answer><p><m>a=\sqrt[32]{2}=2^{1/32}</m>.</p></answer>
-  <solution><p><m>\log_5(\ldots)=1</m> тул <m>\log_2(\log_a 2)=5</m>. Эндээс <m>\log_a 2=2^5=32</m>. Тодорхойлолтоор <m>a^{32}=2</m>, <m>a\gt0</m> тул <m>a=2^{1/32}</m>. Шалгалт: <m>a\gt0</m>, <m>a\ne1</m> нөхцөл биелнэ.</p></solution>
+  <statement><p><m>8n^3-12n^2+6n+63</m> тоо дурын натурал <m>n</m>-ийн хувьд зохиомол болохыг харуул. (integral.mn #207)</p></statement>
+  <hint><p>Эхний гурван гишүүн <m>(2n-1)^3</m>-ийн задаргааны хэсэг. <m>63=64-1</m> гэж бичээд кубуудын нийлбэрийн томьёо хэрэглэ.</p></hint>
+  <answer><p><m>8n^3-12n^2+6n+63=(2n+3)(4n^2-12n+21)</m>, хоёр үржигдэхүүн хоёулаа 1-ээс их.</p></answer>
+  <solution><p><m>(2n-1)^3=8n^3-12n^2+6n-1</m> тул өгөгдсөн тоо <m>(2n-1)^3+64=(2n-1)^3+4^3</m>. Кубуудын нийлбэрээр
+  <md>(2n-1+4)\bigl((2n-1)^2-4(2n-1)+16\bigr)=(2n+3)(4n^2-12n+21).</md>
+  <m>n\ge1</m> үед <m>2n+3\ge5</m>, мөн <m>4n^2-12n+21=(2n-3)^2+12\ge12</m>. Хоёр үржигдэхүүн хоёулаа 1-ээс их бүхэл тоо тул тоо зохиомол.</p></solution>
 </exercise>
 <exercise xml:id="L01-hw-8">
-  <statement><p><m>f(x)=5^{x+1}</m>, <m>f(x_0)=4\cdot f(2)</m> бол <m>x_0</m>-ийг ол. (integral.mn #4132, ЭЕШ 2006)</p></statement>
-  <hint><p><m>5^{x_0+1}=4\cdot5^3</m> болно. Хоёр талыг <m>5^3</m>-д хуваа.</p></hint>
-  <answer><p><m>x_0=2+\log_5 4</m>.</p></answer>
-  <solution><p><m>f(2)=5^3</m> тул <m>5^{x_0+1}=4\cdot5^3</m>, <m>5^{x_0-2}=4</m>. Тодорхойлолтоор <m>x_0-2=\log_5 4</m>, иймд <m>x_0=2+\log_5 4</m>.</p></solution>
+  <statement><p><m>1+n^4+n^8</m> илэрхийллийг квадрат гурван гишүүнтүүдийн үржвэрт задал. (integral.mn #209)</p></statement>
+  <hint><p><m>n^8+2n^4+1=(n^4+1)^2</m> болохоор <m>n^4</m>-ийг нэмж хас. Дараа нь гарсан <m>n^4+n^2+1</m>-д дахин ижил арга хэрэглэ.</p></hint>
+  <answer><p><m>(n^2+n+1)(n^2-n+1)(n^4-n^2+1)</m></p></answer>
+  <solution><p><m>1+n^4+n^8=(n^4+1)^2-n^4=(n^4+1-n^2)(n^4+1+n^2)</m>. Мөн <m>n^4+n^2+1=(n^2+1)^2-n^2=(n^2-n+1)(n^2+n+1)</m>. Иймд
+  <md>1+n^4+n^8=(n^2+n+1)(n^2-n+1)(n^4-n^2+1).</md>
+  (<m>n^4-n^2+1</m> нь <m>n^2</m>-ийн хувьд квадрат гурван гишүүнт.)</p></solution>
 </exercise>
 </subexercises>
 </exercises>
@@ -170,61 +146,54 @@
 
 <!-- ================================================================== -->
 <section xml:id="L02">
-<title>Логарифмын чанарууд ба суурь шилжүүлэх</title>
+<title>Алгебрийн бутархай: хураах ба үйлдэл</title>
 
-<subsection xml:id="L02-props">
-<title>Үржвэр, ноогдвор, зэргийн логарифм</title>
-<theorem xml:id="thm-log-props">
-  <statement><p><m>a\gt0</m>, <m>a\ne1</m>, <m>x\gt0</m>, <m>y\gt0</m> бол
-  <md>
-    <mrow>\log_a(xy)\amp=\log_a x+\log_a y,</mrow>
-    <mrow>\log_a\frac xy\amp=\log_a x-\log_a y,</mrow>
-    <mrow>\log_a x^k\amp=k\log_a x\quad(k\in\mathbb R),</mrow>
-    <mrow>\log_{a^m}x\amp=\frac1m\log_a x\quad(m\ne0).</mrow>
-  </md></p></statement>
-  <proof><p><m>\log_a x=u</m>, <m>\log_a y=v</m> гэвэл <m>x=a^u</m>, <m>y=a^v</m>. Тэгвэл <m>xy=a^{u+v}</m>, иймд <m>\log_a(xy)=u+v</m>. Ноогдвор ба зэргийн томьёо ижил аргаар гарна: <m>\frac xy=a^{u-v}</m>, <m>x^k=a^{ku}</m>. Сүүлийн томьёо: <m>(a^m)^{u/m}=a^u=x</m> тул <m>\log_{a^m}x=\frac um</m>.</p></proof>
-</theorem>
-<p>Томьёог <em>хоёр чиглэлд</em> хэрэглэж сурах хэрэгтэй.
+<subsection xml:id="L02-reduce">
+<title>Бутархай хураах</title>
+<p>Алгебрийн бутархайг хураахын тулд <em>хүртвэр ба хуваарийг хоёуланг нь үржигдэхүүнд задалж</em>, ерөнхий үржигдэхүүнээр хураана:
+<md>\frac{A\cdot C}{B\cdot C}=\frac AB,\qquad C\ne0.</md>
+Зөвхөн <em>үржигдэхүүнийг</em> хураана, нэмэгдэхүүнийг хураахгүй: <m>\dfrac{x+3}{x}\ne3</m>.</p>
+<p>Анхаарах зүйлс.
 <ul>
-  <li><p><em>Нэгтгэх</em> (зүүнээс баруун тийш): <m>\log_6 4+\log_6 9=\log_6 36=2</m>. Нийлбэр, ялгаврыг нэг логарифм болгоход ихэнхдээ <q>гоё</q> тоо гарна.</p></li>
-  <li><p><em>Задлах</em> (баруунаас зүүн тийш): <m>\lg 50=\lg 5+\lg10=\lg5+1</m>. Илэрхийлэлд олон янзын логарифм байвал бүгдийг цөөн <q>суурь</q> логарифмаар (жишээ нь <m>\lg2</m>, <m>\lg5</m>) илэрхийлнэ. Энд <m>\lg2+\lg5=1</m> гэдгийг байнга ашигладаг.</p></li>
+  <li><p><m>a-b=-(b-a)</m>: тэмдгийг гаргаж хаалтыг ижил болгоно. Жишээ нь <m>\dfrac{2-x}{x-2}=-1</m>.</p></li>
+  <li><p>Язгууртай илэрхийлэлд <m>t=\sqrt x</m> гэж орлуулбал энгийн олон гишүүнт болно: <m>x-4=t^2-4=(\sqrt x-2)(\sqrt x+2)</m>.</p></li>
+  <li><p>Хураасан бутархай анхныхтайгаа зөвхөн <em>тодорхойлогдох мужид</em> тэнцүү. Хураахаас өмнө хуваарь тэг болох утгуудыг тэмдэглэж ав.</p></li>
 </ul></p>
-<warning><p>Нийлбэрийн логарифмын томьёо <em>байхгүй</em>: <m>\log_a(x+y)\ne\log_a x+\log_a y</m>. Мөн <m>\log_a x\cdot\log_a y\ne\log_a(xy)</m>, <m>\dfrac{\log_a x}{\log_a y}\ne\log_a\dfrac xy</m>.</p></warning>
 
 <example xml:id="L02-ex1">
-  <statement><p><m>\log_3\sqrt{3\sqrt7+6}+\log_3\sqrt{3\sqrt7-6}</m>-ийг хялбарчил. (integral.mn #10627)</p></statement>
-  <solution><p>Нэгтгэвэл <m>\log_3\sqrt{(3\sqrt7+6)(3\sqrt7-6)}=\log_3\sqrt{63-36}=\log_3\sqrt{27}=\log_3 3^{3/2}=\dfrac32</m>.</p></solution>
+  <statement><p><m>\dfrac{2+x-3x^2}{9x^2-4}</m> бутархайг хураа. (integral.mn #150)</p></statement>
+  <solution><p>Хүртвэр: <m>-(3x^2-x-2)=-(3x+2)(x-1)</m>. Хуваарь: <m>(3x-2)(3x+2)</m>. Иймд
+  <md>\frac{-(3x+2)(x-1)}{(3x-2)(3x+2)}=\frac{1-x}{3x-2},\qquad x\ne\pm\tfrac23.</md></p></solution>
 </example>
 <example xml:id="L02-ex2">
-  <statement><p><m>\sqrt{\lg^2 5+4\lg50}</m>-ийг хялбарчил. (integral.mn #4306, ЭЕШ 2011)</p></statement>
-  <solution><p>Задлах арга: <m>\lg 50=\lg5+1</m> тул язгуурын доорх илэрхийлэл
-  <md>\lg^25+4\lg5+4=(\lg5+2)^2.</md>
-  <m>\lg5+2\gt0</m> тул <m>\sqrt{(\lg5+2)^2}=\lg5+2=\lg5+\lg100=\lg500</m>.</p></solution>
+  <statement><p><m>\dfrac{2+\sqrt x-x}{\sqrt x-2}</m> бутархайг хураа. (integral.mn #151)</p></statement>
+  <solution><p><m>t=\sqrt x</m> гэвэл хүртвэр <m>2+t-t^2=-(t^2-t-2)=-(t-2)(t+1)</m>. Иймд бутархай <m>\dfrac{-(t-2)(t+1)}{t-2}=-(t+1)=-\sqrt x-1</m> (<m>x\ge0</m>, <m>x\ne4</m>).</p></solution>
 </example>
 </subsection>
 
-<subsection xml:id="L02-base">
-<title>Суурь шилжүүлэх томьёо</title>
-<theorem xml:id="thm-change-base">
-  <statement><p><m>a, c\gt0</m>, <m>a, c\ne1</m>, <m>b\gt0</m> бол
-  <md>\log_a b=\frac{\log_c b}{\log_c a}.</md>
-  Тухайлбал <m>\log_a b=\dfrac{1}{\log_b a}</m> (<m>b\ne1</m>) ба <m>\log_a b\cdot\log_b c=\log_a c</m>.</p></statement>
-  <proof><p><m>x=\log_a b</m> бол <m>a^x=b</m>. Хоёр талыг <m>c</m> суурьтай логарифмчилбал <m>x\log_c a=\log_c b</m>, эндээс томьёо гарна. <m>c=b</m> гэж авбал хоёр дахь томьёо, <m>\log_a b\cdot\log_b c=\frac{\log_k b}{\log_k a}\cdot\frac{\log_k c}{\log_k b}=\frac{\log_k c}{\log_k a}</m> гэдгээс гурав дахь нь гарна.</p></proof>
-</theorem>
-<p>Хэрэглэх үе:
-<ul>
-  <li><p>Илэрхийлэлд <em>өөр өөр суурьтай</em> логарифмууд байвал бүгдийг нэг суурьт шилжүүлнэ.</p></li>
-  <li><p><m>\log_2 3\cdot\log_3 4\cdot\log_4 5\cdots</m> хэлбэрийн <q>гинжин</q> үржвэр: өмнөх логарифмын доорх тоо дараагийнх нь суурь болж байвал гинж <q>хураагдана</q>: <m>\log_a b\cdot\log_b c\cdot\log_c d=\log_a d</m>.</p></li>
-  <li><p>Хуваарьт логарифм байвал <m>\dfrac{1}{\log_b a}=\log_a b</m> гэж <q>эргүүлнэ</q>.</p></li>
-</ul></p>
+<subsection xml:id="L02-ops">
+<title>Бутархайн үйлдлүүд</title>
+<p>Тоон бутархайтай яг адилхан:
+<md>
+  <mrow>\frac AB\pm\frac CD\amp=\frac{AD\pm BC}{BD},\qquad \frac AB\cdot\frac CD=\frac{AC}{BD},\qquad \frac AB:\frac CD=\frac AB\cdot\frac DC.</mrow>
+</md>
+Практик зөвлөмж.
+<ol>
+  <li><p>Үйлдэл хийхээс <em>өмнө</em> бутархай бүрийг задалж, хураана. Ингэснээр хуваарь жижиг үлдэнэ.</p></li>
+  <li><p>Нэмэх, хасахдаа хуваарийн <em>хамгийн бага ерөнхий хуваагдагчийг</em> ол, бүх хуваарийг үржүүлж бүү хая.</p></li>
+  <li><p>Язгуурын ялгавар хуваарьт байвал <em>хосмог</em>-оор үржүүлнэ: <m>\dfrac1{\sqrt a-\sqrt b}=\dfrac{\sqrt a+\sqrt b}{a-b}</m>.</p></li>
+  <li><p>Тестэд хариуг <em>тоо орлуулж</em> шалгаж болно: жишээ нь <m>a=2</m>, <m>b=1</m> гэж тавиад хариултуудаас таарахыг ол.</p></li>
+</ol></p>
 
 <example xml:id="L02-ex3">
-  <statement><p><m>\lg16\cdot\log_2 10</m>-ийг тооцоол. (integral.mn #5815)</p></statement>
-  <solution><p><m>\log_2 10=\dfrac1{\lg 2}</m> тул <m>\lg16\cdot\log_2 10=\dfrac{\lg16}{\lg2}=\dfrac{4\lg2}{\lg2}=4</m>.</p></solution>
+  <statement><p><m>\dfrac{1}{\sqrt{x+y}-\sqrt{x}}-\dfrac{1}{\sqrt{x+y}+\sqrt{x}}</m>-ийг хялбарчил. (integral.mn #17871)</p></statement>
+  <solution><p>Ерөнхий хуваарь <m>(\sqrt{x+y}-\sqrt x)(\sqrt{x+y}+\sqrt x)=(x+y)-x=y</m>. Хүртвэр <m>(\sqrt{x+y}+\sqrt x)-(\sqrt{x+y}-\sqrt x)=2\sqrt x</m>. Хариу: <m>\dfrac{2\sqrt x}{y}</m>.</p></solution>
 </example>
 <example xml:id="L02-ex4">
-  <statement><p><m>\log_2 3\cdot\log_3 4\cdot\log_4 5\cdots\log_{126}127\cdot\log_{127}128</m>-ийн утгыг ол. (integral.mn #6449)</p></statement>
-  <solution><p>Гинж хураагдана: үржвэр нь <m>\log_2 128=7</m>.</p></solution>
+  <statement><p><m>\dfrac{a^4b-ab^4}{a^3b+a^2b^2+ab^3}:\dfrac{a^2-3ab+2b^2}{4b^2-a^2}</m>-ийг хялбарчил. (integral.mn #4208, ЭЕШ 2008)</p></statement>
+  <solution><p>Эхний бутархай: <m>\dfrac{ab(a^3-b^3)}{ab(a^2+ab+b^2)}=\dfrac{ab(a-b)(a^2+ab+b^2)}{ab(a^2+ab+b^2)}=a-b</m>.</p>
+  <p>Хоёр дахь: <m>\dfrac{(a-b)(a-2b)}{(2b-a)(2b+a)}=-\dfrac{a-b}{a+2b}</m>, учир нь <m>a-2b=-(2b-a)</m>.</p>
+  <p>Хуваах нь урвуугаар үржүүлэх: <m>(a-b)\cdot\left(-\dfrac{a+2b}{a-b}\right)=-a-2b</m>.</p></solution>
 </example>
 </subsection>
 
@@ -233,67 +202,69 @@
 <subexercises xml:id="L02-hw-test">
 <title>Тест</title>
 <exercise xml:id="L02-hw-1">
-  <statement><p><m>\log_{10}4+\log_{10}25=?</m> (integral.mn #11765)</p>
-  <p><ol marker="A." cols="5"><li><m>\frac52</m></li><li><m>2</m></li><li><m>29</m></li><li><m>\log_{10}29</m></li><li><m>1</m></li></ol></p></statement>
-  <hint><p>Үржвэрийн логарифмын томьёогоор нэгтгэ.</p></hint>
-  <answer><p>B. <m>2</m></p></answer>
-  <solution><p><m>\lg4+\lg25=\lg100=2</m>.</p></solution>
+  <statement><p><m>\dfrac{a^3-b^3}{a^2-b^2}</m> бутархайг хураа. (integral.mn #13587, ЭЕШ 2017)</p>
+  <p><ol marker="A." cols="5"><li><m>a+b</m></li><li><m>\frac{a^2+ab+b^2}{a+b}</m></li><li><m>\frac{a^2+ab+b^2}{a-b}</m></li><li><m>\frac{a^2-ab+b^2}{a-b}</m></li><li><m>\frac{a^2-ab+b^2}{a+b}</m></li></ol></p></statement>
+  <hint><p>Хүртвэр ба хуваарийн аль алинд нь <m>a-b</m> үржигдэхүүн бий.</p></hint>
+  <answer><p>B. <m>\dfrac{a^2+ab+b^2}{a+b}</m></p></answer>
+  <solution><p><m>\dfrac{(a-b)(a^2+ab+b^2)}{(a-b)(a+b)}=\dfrac{a^2+ab+b^2}{a+b}</m>.</p></solution>
 </exercise>
 <exercise xml:id="L02-hw-2">
-  <statement><p><m>\log_2 6-\log_2\frac34=?</m> (integral.mn #5812)</p>
-  <p><ol marker="A." cols="5"><li><m>1</m></li><li><m>2</m></li><li><m>3</m></li><li><m>4</m></li><li><m>5</m></li></ol></p></statement>
-  <hint><p>Ноогдворын логарифм.</p></hint>
-  <answer><p>C. <m>3</m></p></answer>
-  <solution><p><m>\log_2\left(6:\frac34\right)=\log_2 8=3</m>.</p></solution>
+  <statement><p><m>\dfrac{(4x^2-2x+1)(4x^2-1)}{8x^3+1}</m>-ийг хялбарчил. (integral.mn #4101, ЭЕШ 2006)</p>
+  <p><ol marker="A." cols="5"><li><m>\frac{1}{2x-1}</m></li><li><m>\frac{1}{2x+1}</m></li><li><m>2x-1</m></li><li><m>2x+1</m></li><li><m>\frac{2x+1}{2x-1}</m></li></ol></p></statement>
+  <hint><p><m>8x^3+1=(2x+1)(4x^2-2x+1)</m>.</p></hint>
+  <answer><p>C. <m>2x-1</m></p></answer>
+  <solution><p><m>\dfrac{(4x^2-2x+1)(2x-1)(2x+1)}{(2x+1)(4x^2-2x+1)}=2x-1</m>.</p></solution>
 </exercise>
 <exercise xml:id="L02-hw-3">
-  <statement><p><m>\log_{16}8=?</m> (integral.mn #11728)</p>
-  <p><ol marker="A." cols="5"><li><m>\frac12</m></li><li><m>-\frac12</m></li><li><m>\frac34</m></li><li><m>\frac43</m></li><li><m>0</m></li></ol></p></statement>
-  <hint><p><m>\log_{a^k}a^m=\frac mk</m>.</p></hint>
-  <answer><p>C. <m>\frac34</m></p></answer>
-  <solution><p><m>\log_{2^4}2^3=\frac34</m>.</p></solution>
+  <statement><p><m>\dfrac{m^3+m^2n+mn^2}{m^3+mn^2}:\dfrac{m^3-n^3}{m^4-n^4}</m>-ийг хялбарчил. (integral.mn #11984, ЭЕШ 2008)</p>
+  <p><ol marker="A." cols="5"><li><m>m^2+n^2</m></li><li><m>m+n</m></li><li><m>n</m></li><li><m>m</m></li><li><m>m-n</m></li></ol></p></statement>
+  <hint><p><m>m^4-n^4=(m-n)(m+n)(m^2+n^2)</m>.</p></hint>
+  <answer><p>B. <m>m+n</m></p></answer>
+  <solution><p>Эхний бутархай <m>\dfrac{m(m^2+mn+n^2)}{m(m^2+n^2)}</m>. Урвуугаар үржүүлбэл
+  <md>\frac{m^2+mn+n^2}{m^2+n^2}\cdot\frac{(m-n)(m+n)(m^2+n^2)}{(m-n)(m^2+mn+n^2)}=m+n.</md></p></solution>
 </exercise>
 <exercise xml:id="L02-hw-4">
-  <statement><p><m>\log_2 3\cdot\log_3 4\cdot\log_4 5\cdot\log_5 6\cdot\log_6 7\cdot\log_7 8=?</m> (integral.mn #4984)</p>
-  <p><ol marker="A." cols="5"><li><m>0</m></li><li><m>1</m></li><li><m>2</m></li><li><m>3</m></li><li><m>4</m></li></ol></p></statement>
-  <hint><p>Гинжин үржвэр: <m>\log_a b\cdot\log_b c=\log_a c</m>.</p></hint>
-  <answer><p>D. <m>3</m></p></answer>
-  <solution><p>Үржвэр <m>=\log_2 8=3</m>.</p></solution>
+  <statement><p><m>\dfrac{3a^2+2ab-b^2}{2a^2+3ab+b^2}-\dfrac{a^2-4ab+3b^2}{2a^2-ab-b^2}</m>-ийг хялбарчил. (integral.mn #12228)</p>
+  <p><ol marker="A." cols="5"><li><m>1</m></li><li><m>\frac{2a+2b}{2a+b}</m></li><li><m>\frac{2a}{a+b}</m></li><li><m>\frac{a+b}{a-b}</m></li><li><m>\frac{a-b}{a+b}</m></li></ol></p></statement>
+  <hint><p>Дөрвөн квадрат гурван гишүүнтийг бүгдийг нь задал: <m>3a^2+2ab-b^2=(3a-b)(a+b)</m> гэх мэт. Дараа нь бутархай бүрийг хураа.</p></hint>
+  <answer><p>B. <m>\dfrac{2a+2b}{2a+b}</m></p></answer>
+  <solution><p><m>\dfrac{(3a-b)(a+b)}{(2a+b)(a+b)}=\dfrac{3a-b}{2a+b}</m>, <m>\dfrac{(a-b)(a-3b)}{(2a+b)(a-b)}=\dfrac{a-3b}{2a+b}</m>. Ялгавар <m>\dfrac{3a-b-a+3b}{2a+b}=\dfrac{2a+2b}{2a+b}</m>.</p></solution>
 </exercise>
 </subexercises>
 <subexercises xml:id="L02-hw-mid">
 <title>Дунд түвшний бодлого (бичиж бодох)</title>
 <exercise xml:id="L02-hw-5">
-  <statement><p>Хялбарчил. (integral.mn #10627)
-  <ol marker="a)"><li><m>\log_6 12+\log_6 3</m></li><li><m>\log_3 18-\log_3 2</m></li><li><m>\log_9\frac95+2\log_9\sqrt{15}</m></li><li><m>\frac12\lg\frac56+\lg\sqrt{7.5}+\frac12\lg1.6</m></li></ol></p></statement>
-  <hint><p>Бүгдийг нэг логарифм болгон нэгтгэ. Коэффициентыг эхлээд зэрэг болгож оруул: <m>2\log_9\sqrt{15}=\log_9 15</m>.</p></hint>
-  <answer><p>a) <m>2</m>; b) <m>2</m>; c) <m>\frac32</m>; d) <m>\frac12</m>.</p></answer>
-  <solution><p>a) <m>\log_6 36=2</m>. b) <m>\log_3 9=2</m>.</p>
-  <p>c) <m>\log_9\left(\frac95\cdot15\right)=\log_9 27=\log_{3^2}3^3=\frac32</m>.</p>
-  <p>d) <m>\frac12\left(\lg\frac56+\lg7.5+\lg1.6\right)=\frac12\lg\left(\frac56\cdot7.5\cdot1.6\right)=\frac12\lg10=\frac12</m>.</p></solution>
+  <statement><p><m>\dfrac{x^3+4x^2-9x-36}{x^2+x-12}</m> бутархайг хураа. (integral.mn #152)</p></statement>
+  <hint><p>Хүртвэрийг бүлэглэ: <m>x^2(x+4)-9(x+4)</m>.</p></hint>
+  <answer><p><m>x+3</m> (<m>x\ne3</m>, <m>x\ne-4</m>)</p></answer>
+  <solution><p>Хүртвэр <m>(x+4)(x^2-9)=(x+4)(x-3)(x+3)</m>, хуваарь <m>(x+4)(x-3)</m>. Хураавал <m>x+3</m>.</p></solution>
 </exercise>
 <exercise xml:id="L02-hw-6">
-  <statement><p><m>\log_5 4\cdot\log_6 5\cdot\log_7 6\cdot\log_8 7</m> илэрхийллийн утгыг тооцоол. (integral.mn #1332)</p></statement>
-  <hint><p>Үржигдэхүүнүүдийн байрыг сольж гинж үүсгэ: <m>\log_8 7\cdot\log_7 6\cdot\log_6 5\cdot\log_5 4</m>.</p></hint>
-  <answer><p><m>\frac23</m></p></answer>
-  <solution><p>Гинжин үржвэр: <m>\log_8 7\cdot\log_7 6\cdot\log_6 5\cdot\log_5 4=\log_8 4=\log_{2^3}2^2=\frac23</m>.</p></solution>
+  <statement><p>Адилтгалыг батал. (integral.mn #138)
+  <md>\left(\frac{2x+1}{x+2}-\frac{4x+2}{4-x^2}\right):\frac{2x+1}{x-2}+\frac2{x+2}=1.</md></p></statement>
+  <hint><p><m>4x+2=2(2x+1)</m>, <m>4-x^2=-(x-2)(x+2)</m>. Хаалтан доторх ялгаврын ерөнхий хуваарь <m>(x-2)(x+2)</m>.</p></hint>
+  <answer><p>Зүүн тал хялбарчлахад <m>1</m> гарна (<m>x\ne\pm2</m>, <m>x\ne-\frac12</m>).</p></answer>
+  <solution><p>Хаалтанд: <m>\dfrac{2x+1}{x+2}+\dfrac{2(2x+1)}{(x-2)(x+2)}=\dfrac{(2x+1)(x-2)+2(2x+1)}{(x-2)(x+2)}=\dfrac{(2x+1)x}{(x-2)(x+2)}</m>.</p>
+  <p><m>\dfrac{2x+1}{x-2}</m>-д хуваавал <m>\dfrac{x}{x+2}</m>. Эцэст нь <m>\dfrac{x}{x+2}+\dfrac{2}{x+2}=1</m>.</p></solution>
 </exercise>
 </subexercises>
 <subexercises xml:id="L02-hw-hard">
 <title>Хүнд бодлого (бичиж бодох)</title>
 <exercise xml:id="L02-hw-7">
-  <statement><p><m>\sqrt{\lg^2 2+2\lg25}</m> илэрхийллийн утгыг ол. (integral.mn #4807)</p>
-  <p><ol marker="A." cols="3"><li><m>2+\lg5</m></li><li><m>1+\lg5</m></li><li><m>2\lg2+\lg5</m></li><li><m>2\lg5-\lg2</m></li><li><m>1</m></li></ol></p></statement>
-  <hint><p>Бүгдийг <m>\lg2</m>-оор илэрхийл: <m>\lg25=2\lg5=2(1-\lg2)</m>. Язгуурын доор бүтэн квадрат гарна.</p></hint>
-  <answer><p>B. <m>1+\lg5</m></p></answer>
-  <solution><p><m>t=\lg2</m> гэвэл <m>2\lg25=4\lg5=4(1-t)</m>. Язгуурын доор <m>t^2-4t+4=(2-t)^2</m>. <m>2-t\gt0</m> тул язгуур <m>=2-\lg2=1+(1-\lg2)=1+\lg5</m>.</p></solution>
+  <statement><p><m>\dfrac{1+y^2}{1+2y+y^2}+\dfrac{1-3y+3y^2-y^3}{y^2-1}\cdot\dfrac{1}{1+y}</m> илэрхийллийг хялбарчил. (integral.mn #4282, ЭЕШ 2011)</p></statement>
+  <hint><p><m>1-3y+3y^2-y^3=(1-y)^3</m> ба <m>y^2-1=-(1-y)(1+y)</m>.</p></hint>
+  <answer><p><m>\dfrac{2y}{(1+y)^2}</m></p></answer>
+  <solution><p>Хоёр дахь нэмэгдэхүүн: <m>\dfrac{(1-y)^3}{-(1-y)(1+y)}\cdot\dfrac1{1+y}=-\dfrac{(1-y)^2}{(1+y)^2}</m>. Иймд
+  <md>\frac{1+y^2-(1-2y+y^2)}{(1+y)^2}=\frac{2y}{(1+y)^2}.</md></p></solution>
 </exercise>
 <exercise xml:id="L02-hw-8">
-  <statement><p><m>\dfrac{\log_5 375}{\log_{15}5}-\dfrac{\log_5 3}{\log_{1875}5}</m> илэрхийллийн утгыг ол. (integral.mn #5683)</p></statement>
-  <hint><p><m>\dfrac1{\log_{15}5}=\log_5 15</m>. Дараа нь <m>t=\log_5 3</m> гэж тэмдэглээд <m>375=3\cdot5^3</m>, <m>1875=3\cdot5^4</m> гэж задал.</p></hint>
-  <answer><p><m>3</m></p></answer>
-  <solution><p>Илэрхийлэл <m>=\log_5375\cdot\log_515-\log_53\cdot\log_51875</m>. <m>t=\log_5 3</m> гэвэл <m>\log_5375=t+3</m>, <m>\log_515=t+1</m>, <m>\log_51875=t+4</m>. Тэгвэл
-  <md>(t+3)(t+1)-t(t+4)=t^2+4t+3-t^2-4t=3.</md></p></solution>
+  <statement><p>Адилтгалыг батал. (integral.mn #139)
+  <md>\left(\frac{\sqrt a+b^2}{b^2}-\frac{\sqrt a-b^2}{\sqrt a}\right):\left(\frac{\sqrt a}{\sqrt a-b^2}-\frac{b^2}{\sqrt a+b^2}\right)=\frac{a-b^4}{b^2\sqrt a}.</md></p></statement>
+  <hint><p><m>u=\sqrt a</m>, <m>v=b^2</m> гэж орлуул. Тэгвэл зүүн тал <m>\left(\dfrac{u+v}{v}-\dfrac{u-v}{u}\right):\left(\dfrac{u}{u-v}-\dfrac{v}{u+v}\right)</m>, баруун тал <m>\dfrac{u^2-v^2}{uv}</m> болно.</p></hint>
+  <answer><p>Хоёр хаалт хоёулаа <m>u^2+v^2</m> хүртвэртэй гарч хураагдана.</p></answer>
+  <solution><p>Эхний хаалт: <m>\dfrac{u(u+v)-v(u-v)}{uv}=\dfrac{u^2+v^2}{uv}</m>.</p>
+  <p>Хоёр дахь хаалт: <m>\dfrac{u(u+v)-v(u-v)}{(u-v)(u+v)}=\dfrac{u^2+v^2}{u^2-v^2}</m>.</p>
+  <p>Хуваавал <m>\dfrac{u^2+v^2}{uv}\cdot\dfrac{u^2-v^2}{u^2+v^2}=\dfrac{u^2-v^2}{uv}=\dfrac{a-b^4}{b^2\sqrt a}</m>.</p></solution>
 </exercise>
 </subexercises>
 </exercises>
@@ -301,67 +272,50 @@
 
 <!-- ================================================================== -->
 <section xml:id="L03">
-<title>Параметрээр илэрхийлэх, оронгийн тоо, харьцуулалт</title>
+<title>Нөхцөлтэй илэрхийлэл ба олон гишүүнт (Безугийн теорем)</title>
 
-<subsection xml:id="L03-param">
-<title>Логарифмыг параметрээр илэрхийлэх</title>
-<p><q><m>\log_2 5=a</m> бол <m>\log_{20}50</m>-ийг <m>a</m>-аар илэрхийл</q> хэлбэрийн бодлого ЭЕШ-д байнга гардаг. Бодох алгоритм:
-<ol>
-  <li><p>Бүх логарифмыг <em>нэг ижил суурьт</em> шилжүүл (ихэвчлэн өгөгдсөн логарифмын суурь, эсвэл 10, <m>e</m>).</p></li>
-  <li><p>Логарифмын доорх тоо бүрийг <em>анхны тоонуудын үржвэрт</em> задалж, үржвэр ба зэргийн томьёогоор задал.</p></li>
-  <li><p>Гарсан <q>суурь</q> логарифмуудыг (<m>\log 2</m>, <m>\log 3</m>, ...) өгөгдсөн параметрээр сольж, хялбарчил.</p></li>
-</ol>
-Хэрэв <m>10^x=3</m> гэж өгвөл энэ нь <m>x=\lg 3</m> гэсэн үг, мөн <m>\log_a b=\dfrac1{\log_b a}</m> гэдгийг санаарай.</p>
-<p>Тест дээр хариуг шалгах хурдан арга: параметрийг тооцоолуургүйгээр шалгах боломжгүй ч, хариултуудаас <em>зөвхөн нэг нь</em> тодорхой тоонд тохирдог. Жишээ нь <m>\log_6 48</m> нь <m>\log_6 36=2</m>-оос их, <m>\log_6 216=3</m>-аас бага гэх мэт.</p>
+<subsection xml:id="L03-cond">
+<title>Нөхцөл ашиглан илэрхийллийн утга олох</title>
+<p><q><m>\dfrac ab=2</m> бол <m>\dfrac{3a+4b}{4a+3b}</m>-ийг ол</q> төрлийн бодлогод хувьсагч бүрийн утгыг мэдэх шаардлагагүй, тэдгээрийн <em>харьцаа</em> л хангалттай. Аргууд:
+<ul>
+  <li><p><term>Нэг хувьсагчаар илэрхийлэх</term>: нөхцөлөөс <m>a=2b</m> гээд орлуулбал <m>b</m> хураагдана.</p></li>
+  <li><p><term>Нэгэн төрлийн илэрхийллийг хуваах</term>: хүртвэр, хуваарийг <m>b</m>-д хувааж <m>t=\frac ab</m>-ээр илэрхийлнэ: <m>\dfrac{3t+4}{4t+3}</m>.</p></li>
+  <li><p><term>Пропорцоос квадрат тэгшитгэл гаргах</term>: <m>\dfrac{x+2y}{y}=\dfrac{3y}{x}</m> бол хөндлөн үржүүлж <m>x^2+2xy-3y^2=0</m>, өөрөөр хэлбэл <m>(x+3y)(x-y)=0</m>. Нэмэлт нөхцөл (<m>\gt0</m> гэх мэт)-өөр аль тохиолдол тохирохыг сонгоно.</p></li>
+</ul></p>
 
 <example xml:id="L03-ex1">
-  <statement><p><m>\ln2=a</m>, <m>\ln3=b</m> бол <m>\log_6 48</m>-ийг <m>a</m>, <m>b</m>-ээр илэрхийл. (integral.mn #5817)</p></statement>
-  <solution><p><m>48=2^4\cdot3</m>, <m>6=2\cdot3</m> тул
-  <md>\log_6 48=\frac{\ln48}{\ln6}=\frac{4\ln2+\ln3}{\ln2+\ln3}=\frac{4a+b}{a+b}.</md></p></solution>
+  <statement><p><m>\dfrac{x+y}{y}=3</m> бол <m>\dfrac{3x+4y}{x}</m>-ийн утгыг ол. (integral.mn #11900)</p></statement>
+  <solution><p><m>x+y=3y</m>, тэгэхээр <m>x=2y</m>. Орлуулбал <m>\dfrac{6y+4y}{2y}=5</m>.</p></solution>
 </example>
 <example xml:id="L03-ex2">
-  <statement><p><m>a=\log_7 9</m>, <m>b=\log_7 45</m> бол <m>\log_{15}49</m>-ийг <m>a</m>, <m>b</m>-ээр илэрхийл. (integral.mn #6443)</p></statement>
-  <solution><p>7 суурьт шилжүүлье: <m>\log_{15}49=\dfrac{2}{\log_7 15}</m>. <m>\log_7 3=\frac a2</m>, <m>\log_7 5=\log_7 45-\log_7 9=b-a</m>. Иймд <m>\log_7 15=\frac a2+b-a=b-\frac a2</m>, ба
-  <md>\log_{15}49=\frac{2}{b-\frac a2}=\frac{4}{2b-a}.</md></p></solution>
+  <statement><p><m>\dfrac{x+2y}{y}=\dfrac{3y}{x}\gt0</m> бол <m>\dfrac{x+2y}{x-2y}</m>-ийг ол. (integral.mn #11964)</p></statement>
+  <solution><p>Хөндлөн үржүүлбэл <m>x^2+2xy-3y^2=0</m>, <m>(x-y)(x+3y)=0</m>.</p>
+  <p>Хэрэв <m>x=-3y</m> бол <m>\dfrac{3y}{x}=-1\lt0</m>, нөхцөлд тохирохгүй. Иймд <m>x=y</m>, ба <m>\dfrac{3y}{-y}=-3</m>.</p></solution>
 </example>
 </subsection>
 
-<subsection xml:id="L03-swap">
-<title><m>a^{\log_b c}=c^{\log_b a}</m> адилтгал ба урвуу логарифм илтгэгчид</title>
-<theorem xml:id="thm-swap">
-  <statement><p><m>a, c\gt0</m>, <m>b\gt0</m>, <m>b\ne1</m> бол <m>a^{\log_b c}=c^{\log_b a}</m>.</p></statement>
-  <proof><p>Хоёр талын <m>b</m> суурьтай логарифм нь <m>\log_b c\cdot\log_b a</m> гэж тэнцүү.</p></proof>
+<subsection xml:id="L03-bezout">
+<title>Олон гишүүнтийн үлдэгдэл. Безугийн теорем</title>
+<p><m>P(x)</m> олон гишүүнтийг <m>D(x)</m>-д хуваахад <m>P(x)=D(x)\cdot Q(x)+R(x)</m> болох ба үлдэгдэл <m>R(x)</m>-ийн зэрэг <m>D(x)</m>-ийнхээс бага.</p>
+<theorem xml:id="thm-bezout">
+  <title>Безугийн теорем</title>
+  <statement><p><m>P(x)</m> олон гишүүнтийг <m>x-a</m>-д хуваахад гарах үлдэгдэл нь <m>P(a)</m>-тай тэнцүү. Тухайлбал <m>P(a)=0</m> бол <m>P(x)</m> нь <m>x-a</m>-д үлдэгдэлгүй хуваагдана.</p></statement>
+  <proof><p><m>P(x)=(x-a)Q(x)+r</m>, энд <m>r</m> тогтмол. <m>x=a</m> тавибал <m>P(a)=r</m>.</p></proof>
 </theorem>
-<p>Мөн илтгэгчид <m>\dfrac{1}{\log_b a}</m> байвал түүнийг <m>\log_a b</m> болгоод үндсэн адилтгалыг хэрэглэнэ:
-<md>a^{\frac1{\log_b a}}=a^{\log_a b}=b.</md>
-Энэ хоёр санаа нь <q>илтгэгчид логарифмтай</q> ЭЕШ-ийн бодлогын ихэнхийг шийддэг.</p>
+<p>Мөрдлөгүүд ба арга барил.
+<ul>
+  <li><p><m>kx-m</m>-д хуваахад үлдэгдэл <m>P\left(\frac mk\right)</m>: <m>2x-2</m>-д хуваавал <m>P(1)</m>.</p></li>
+  <li><p>Квадрат олон гишүүнтэд хуваахад үлдэгдэл <m>R(x)=px+q</m> хэлбэртэй. Хуваагчийн язгуурууд <m>x_1, x_2</m>-ыг тавьж <m>P(x_1)=px_1+q</m>, <m>P(x_2)=px_2+q</m> системээс <m>p, q</m>-г олно.</p></li>
+  <li><p>Коэффициентуудын нийлбэр <m>=P(1)</m>. Тэгш зэргийн гишүүдийн коэффициентуудын нийлбэр <m>=\dfrac{P(1)+P(-1)}{2}</m>, сондгойнх <m>=\dfrac{P(1)-P(-1)}{2}</m>.</p></li>
+</ul></p>
 
 <example xml:id="L03-ex3">
-  <statement><p><m>27^{\frac{1}{\log_2 3}}</m>-ийг тооцоол. (integral.mn #5816)</p></statement>
-  <solution><p><m>\frac1{\log_2 3}=\log_3 2</m>, <m>27=3^3</m> тул <m>27^{\log_3 2}=\left(3^{\log_3 2}\right)^3=2^3=8</m>.</p></solution>
+  <statement><p><m>x^3-3x^2+3x+1</m> олон гишүүнтийг <m>x-3</m>-д хуваахад гарах үлдэгдлийг ол. (integral.mn #12227)</p></statement>
+  <solution><p>Безугийн теоремоор <m>P(3)=27-27+9+1=10</m>.</p></solution>
 </example>
 <example xml:id="L03-ex4">
-  <statement><p><m>m=\dfrac2{\log_3 10}</m>, <m>n=\dfrac1{\log_6 3}</m> бол <m>10^m+3^n</m>-ийг ол. (integral.mn #6461)</p></statement>
-  <solution><p><m>m=2\lg3=\lg9</m> тул <m>10^m=9</m>. <m>n=\log_3 6</m> тул <m>3^n=6</m>. Хариу: <m>9+6=15</m>.</p></solution>
-</example>
-</subsection>
-
-<subsection xml:id="L03-digits">
-<title>Аравтын логарифм: оронгийн тоо ба харьцуулалт</title>
-<p><m>N\gt0</m> тоог <m>N=m\cdot10^k</m> (<m>1\le m\lt10</m>, <m>k</m> бүхэл) гэж бичвэл <m>\lg N=k+\lg m</m>, энд <m>0\le\lg m\lt1</m>. Иймд:
-<ul>
-  <li><p><m>N\ge1</m> бүхэл тооны <em>оронгийн тоо</em> нь <m>\lfloor\lg N\rfloor+1</m>. Өөрөөр хэлбэл <m>n\le\lg N\lt n+1</m> бол <m>N</m> нь <m>n+1</m> оронтой.</p></li>
-  <li><p><m>\lg N</m>-ийн бутархай хэсэг <m>\{ \lg N\}=\lg m</m> нь тооны эхний цифрүүдийг тодорхойлно: <m>\lg d\le\{\lg N\}\lt\lg(d+1)</m> бол эхний цифр нь <m>d</m>.</p></li>
-</ul>
-Харьцуулалтын хувьд: <m>a\gt1</m> үед <m>\log_a x</m> өсдөг (<m>x</m> ихсэхэд логарифм ихэсдэг), <m>0\lt a\lt1</m> үед буурдаг. Хоёр логарифмыг харьцуулахдаа ихэнхдээ хоёулангийнх нь дундах <em>бүхэл тоог</em> (<q>завсрын тоо</q>) олдог: жишээ нь <m>\log_3 10\gt2\gt\log_5 24</m>.</p>
-
-<example xml:id="L03-ex5">
-  <statement><p><m>\lg2=0.3010</m> болохыг ашиглан <m>2^{50}</m> тоо хэдэн оронтойг тогтоо. (integral.mn #4943)</p></statement>
-  <solution><p><m>\lg2^{50}=50\cdot0.3010=15.05</m>. <m>15\le15.05\lt16</m> тул <m>2^{50}</m> нь <m>16</m> оронтой.</p></solution>
-</example>
-<example xml:id="L03-ex6">
-  <statement><p><m>a=\log_9 80</m>, <m>b=\log_7 50</m> тоонуудын аль нь их вэ? (integral.mn #6444)</p></statement>
-  <solution><p>Завсрын тоо 2: <m>80\lt81=9^2</m> тул <m>a\lt2</m>; <m>50\gt49=7^2</m> тул <m>b\gt2</m>. Иймд <m>a\lt b</m>.</p></solution>
+  <statement><p><m>x^4+2x^3+px^2-8x-12</m> олон гишүүнт <m>p</m>-ийн ямар утганд <m>x+2</m>-т үлдэгдэлгүй хуваагдах вэ? (integral.mn #14644)</p></statement>
+  <solution><p><m>P(-2)=16-16+4p+16-12=4p+4=0</m> байх ёстой, эндээс <m>p=-1</m>.</p></solution>
 </example>
 </subsection>
 
@@ -370,66 +324,64 @@
 <subexercises xml:id="L03-hw-test">
 <title>Тест</title>
 <exercise xml:id="L03-hw-1">
-  <statement><p><m>10^x=3</m>, <m>10^y=2</m> бол <m>\lg18=?</m> (integral.mn #15840)</p>
-  <p><ol marker="A." cols="5"><li><m>x-2y</m></li><li><m>x+2y</m></li><li><m>y-2x</m></li><li><m>y+2x</m></li><li><m>2(x+y)</m></li></ol></p></statement>
-  <hint><p><m>x=\lg3</m>, <m>y=\lg2</m>; <m>18=2\cdot3^2</m>.</p></hint>
-  <answer><p>D. <m>y+2x</m></p></answer>
-  <solution><p><m>\lg18=\lg2+2\lg3=y+2x</m>.</p></solution>
+  <statement><p><m>\dfrac ab=2</m> бол <m>\dfrac{3a+4b}{4a+3b}</m> хэдтэй тэнцүү вэ? (integral.mn #11661)</p>
+  <p><ol marker="A." cols="5"><li><m>1</m></li><li><m>\frac{10}{11}</m></li><li><m>\frac{11}{10}</m></li><li><m>-1</m></li><li><m>\frac12</m></li></ol></p></statement>
+  <hint><p><m>a=2b</m> гэж орлуул.</p></hint>
+  <answer><p>B. <m>\frac{10}{11}</m></p></answer>
+  <solution><p><m>\dfrac{6b+4b}{8b+3b}=\dfrac{10}{11}</m>.</p></solution>
 </exercise>
 <exercise xml:id="L03-hw-2">
-  <statement><p><m>a=\log_3 2</m> бол <m>\log_6 16</m> аль нь вэ? (integral.mn #6441)</p>
-  <p><ol marker="A." cols="5"><li><m>\frac{4a}{a-1}</m></li><li><m>\frac{2a}{a+1}</m></li><li><m>\frac{a-1}{4a}</m></li><li><m>\frac{a+1}{4a}</m></li><li><m>\frac{4a}{a+1}</m></li></ol></p></statement>
-  <hint><p>3 суурьт шилжүүл: <m>\log_6 16=\dfrac{\log_3 16}{\log_3 6}</m>.</p></hint>
-  <answer><p>E. <m>\frac{4a}{a+1}</m></p></answer>
-  <solution><p><m>\log_3 16=4a</m>, <m>\log_3 6=\log_3 2+1=a+1</m>. Хариу <m>\dfrac{4a}{a+1}</m>.</p></solution>
+  <statement><p><m>x=3y=4z</m> бол <m>3x+9y</m>-ийг <m>z</m>-ээр илэрхийл. (integral.mn #11833)</p>
+  <p><ol marker="A." cols="5"><li><m>12z</m></li><li><m>18z</m></li><li><m>16z</m></li><li><m>20z</m></li><li><m>24z</m></li></ol></p></statement>
+  <hint><p><m>x=4z</m>, <m>3y=4z</m>.</p></hint>
+  <answer><p>E. <m>24z</m></p></answer>
+  <solution><p><m>3x+9y=3\cdot4z+3\cdot(3y)=12z+12z=24z</m>.</p></solution>
 </exercise>
 <exercise xml:id="L03-hw-3">
-  <statement><p><m>2^{\log_4 8}+8^{\log_4 2}=?</m> (integral.mn #11871)</p>
-  <p><ol marker="A." cols="5"><li><m>0</m></li><li><m>1</m></li><li><m>2\sqrt2</m></li><li><m>4</m></li><li><m>4\sqrt2</m></li></ol></p></statement>
-  <hint><p><m>a^{\log_b c}=c^{\log_b a}</m> гэдгээс хоёр нэмэгдэхүүн тэнцүү. Эсвэл <m>\log_4 8=\frac32</m> гэж шууд бод.</p></hint>
-  <answer><p>E. <m>4\sqrt2</m></p></answer>
-  <solution><p><m>\log_4 8=\frac32</m>, <m>\log_4 2=\frac12</m>. <m>2^{3/2}=2\sqrt2</m>, <m>8^{1/2}=2\sqrt2</m>. Нийлбэр <m>4\sqrt2</m>.</p></solution>
+  <statement><p><m>P(x)=x^{2017}-x+1</m> олон гишүүнтийг <m>x-1</m>-д хуваахад гарах үлдэгдлийг ол. (integral.mn #13060)</p>
+  <p><ol marker="A." cols="5"><li><m>-1</m></li><li><m>0</m></li><li><m>1</m></li><li><m>2</m></li><li><m>3</m></li></ol></p></statement>
+  <hint><p>Безугийн теорем: үлдэгдэл <m>=P(1)</m>.</p></hint>
+  <answer><p>C. <m>1</m></p></answer>
+  <solution><p><m>P(1)=1-1+1=1</m>.</p></solution>
 </exercise>
 <exercise xml:id="L03-hw-4">
-  <statement><p><m>a=\log_8 2^4</m>, <m>b=\log_2 2^{-1}</m>, <m>c=\log_4 2^3</m> тоонуудыг эрэмбэл. (integral.mn #13076, ЭЕШ 2017)</p>
-  <p><ol marker="A." cols="5"><li><m>a\lt c\lt b</m></li><li><m>c\lt b\lt a</m></li><li><m>a\lt b\lt c</m></li><li><m>c\lt a\lt b</m></li><li><m>b\lt a\lt c</m></li></ol></p></statement>
-  <hint><p>Тус бүрийг <m>\log_{2^k}2^m=\frac mk</m> томьёогоор тоо болго.</p></hint>
-  <answer><p>E. <m>b\lt a\lt c</m></p></answer>
-  <solution><p><m>a=\frac43</m>, <m>b=-1</m>, <m>c=\frac32</m>. <m>-1\lt\frac43\lt\frac32</m>.</p></solution>
+  <statement><p><m>P(x)=x^4+3x^2-7x+9</m> олон гишүүнтийг <m>2x-2</m>-т хуваавал гарах үлдэгдлийг ол. (integral.mn #13864)</p>
+  <p><ol marker="A." cols="5"><li><m>23</m></li><li><m>20</m></li><li><m>9</m></li><li><m>6</m></li><li><m>-3</m></li></ol></p></statement>
+  <hint><p><m>2x-2=0</m> үед <m>x=1</m>.</p></hint>
+  <answer><p>D. <m>6</m></p></answer>
+  <solution><p><m>P(x)=(2x-2)Q(x)+r</m> тул <m>r=P(1)=1+3-7+9=6</m>.</p></solution>
 </exercise>
 </subexercises>
 <subexercises xml:id="L03-hw-mid">
 <title>Дунд түвшний бодлого (бичиж бодох)</title>
 <exercise xml:id="L03-hw-5">
-  <statement><p><m>7^x=16</m>, <m>14^y=8</m> бол <m>\dfrac4x-\dfrac3y</m>-ийг ол. (integral.mn #5818)</p></statement>
-  <hint><p><m>x=\log_7 16</m> тул <m>\dfrac1x=\log_{16}7</m>, <m>\dfrac4x=\log_2 7</m>. Үүнтэй адил <m>\dfrac3y</m>-ийг ол.</p></hint>
-  <answer><p><m>-1</m></p></answer>
-  <solution><p><m>\dfrac4x=4\log_{16}7=\log_2 7</m>, <m>\dfrac3y=3\log_8 14=\log_2 14</m>. Ялгавар <m>\log_2\dfrac7{14}=\log_2\dfrac12=-1</m>.</p></solution>
+  <statement><p><m>\dfrac{x+2y}{y}=\dfrac{3y}{x}\lt0</m> бол <m>\dfrac{x+2y}{x-2y}</m>-ийг ол. (integral.mn #11787)</p></statement>
+  <hint><p>Жишээ <xref ref="L03-ex2"/>-той адил, гэхдээ одоо аль тохиолдол үлдэх вэ?</p></hint>
+  <answer><p><m>\dfrac15</m></p></answer>
+  <solution><p><m>(x-y)(x+3y)=0</m>. <m>x=y</m> бол <m>\frac{3y}{x}=3\gt0</m>, тохирохгүй. Иймд <m>x=-3y</m>: <m>\dfrac{-3y+2y}{-3y-2y}=\dfrac{-y}{-5y}=\dfrac15</m>.</p></solution>
 </exercise>
 <exercise xml:id="L03-hw-6">
-  <statement><p><m>\lg2=0.3010</m>, <m>\lg3=0.4771</m> ашиглан бод. (integral.mn #10252)
-  <ol marker="a)"><li><m>6^{50}</m> тоо хэдэн оронтой вэ?</li><li><m>\left(\frac23\right)^{100}</m> тооны аравтын бичлэгийн тэгээс ялгаатай эхний цифр таслалаас хойш хэд дэх байранд байх вэ?</li></ol></p></statement>
-  <hint><p>a) <m>\lg6^{50}=50(\lg2+\lg3)</m>. b) <m>\lg\left(\frac23\right)^{100}=100(\lg2-\lg3)</m> сөрөг гарна; <m>-k\le \lg N\lt-k+1</m> бол <m>10^{-k}\le N\lt10^{-k+1}</m>.</p></hint>
-  <answer><p>a) 39 оронтой; b) 18 дахь байранд.</p></answer>
-  <solution><p>a) <m>50\cdot0.7781=38.905</m>, <m>38\le38.905\lt39</m> тул 39 оронтой.</p>
-  <p>b) <m>100\cdot(0.3010-0.4771)=-17.61</m>. <m>-18\le-17.61\lt-17</m> тул <m>10^{-18}\le N\lt10^{-17}</m>, өөрөөр хэлбэл <m>N=0.\underbrace{00\ldots0}_{17}d\ldots</m>: тэг биш эхний цифр 18 дахь байранд.</p></solution>
+  <statement><p><m>4x^3+2x^2+4x-5</m>-ийг <m>2x+3</m>-т хуваахад гарах үлдэгдлийг ол. (integral.mn #5957)</p></statement>
+  <hint><p><m>2x+3=0</m> үед <m>x=-\frac32</m>. Үлдэгдэл <m>P\left(-\frac32\right)</m>.</p></hint>
+  <answer><p><m>-20</m></p></answer>
+  <solution><p><m>P\left(-\tfrac32\right)=4\cdot\left(-\tfrac{27}8\right)+2\cdot\tfrac94+4\cdot\left(-\tfrac32\right)-5=-\tfrac{27}2+\tfrac92-6-5=-9-11=-20</m>.</p></solution>
 </exercise>
 </subexercises>
 <subexercises xml:id="L03-hw-hard">
 <title>Хүнд бодлого (бичиж бодох)</title>
 <exercise xml:id="L03-hw-7">
-  <statement><p><m>\log_{12}2=a</m> бол <m>\log_6 16</m>-г <m>a</m>-аар илэрхийл. (integral.mn #6442)</p></statement>
-  <hint><p>2 суурьт шилжүүл: <m>\log_2 12=\frac1a</m>, мөн <m>\log_2 12=2+\log_2 3</m>. Эндээс <m>\log_2 3</m>-ыг ол.</p></hint>
-  <answer><p><m>\dfrac{4a}{1-a}</m></p></answer>
-  <solution><p><m>\log_2 3=\frac1a-2</m>. <m>\log_6 16=\dfrac{4}{\log_2 6}=\dfrac{4}{1+\log_2 3}=\dfrac{4}{\frac1a-1}=\dfrac{4a}{1-a}</m>.</p></solution>
+  <statement><p><m>f(x)=(2x^3+3x^2-4x-1)^2=a_6x^6+a_5x^5+\cdots+a_1x+a_0</m> бол <m>a_6+a_4+a_2+a_0</m>-ийг ол. (integral.mn #13615, ЭЕШ 2017)</p></statement>
+  <hint><p>Хаалтыг задлах шаардлагагүй. <m>f(1)</m> ба <m>f(-1)</m>-ийг бод, тэгш зэргийн коэффициентуудын нийлбэр <m>\frac{f(1)+f(-1)}2</m>.</p></hint>
+  <answer><p><m>8</m></p></answer>
+  <solution><p><m>f(1)=a_6+a_5+\dots+a_0</m>, <m>f(-1)=a_6-a_5+a_4-\dots+a_0</m>. Нэмбэл сондгой зэргийнх устаж <m>f(1)+f(-1)=2(a_6+a_4+a_2+a_0)</m>.</p>
+  <p><m>f(1)=(2+3-4-1)^2=0</m>, <m>f(-1)=(-2+3+4-1)^2=16</m>. Иймд хариу <m>\frac{0+16}2=8</m>.</p></solution>
 </exercise>
 <exercise xml:id="L03-hw-8">
-  <statement><p><m>\lg2=0.3010</m>, <m>\lg3=0.4771</m>, <m>\lg7=0.8450</m> ашиглан бод. (integral.mn #10654)
-  <ol marker="a)"><li><m>3000\lt\left(\frac54\right)^n\lt6000</m> нөхцлийг хангах бүх бүхэл <m>n</m>-ийг ол.</li><li><m>7^{53}</m> тоо хэдэн оронтой вэ? Түүний эхний цифрийг ол.</li></ol></p></statement>
-  <hint><p>a) Логарифмчил: <m>\lg\frac54=1-3\lg2</m>. Тэнцэтгэл бишийг <m>\lg\frac54\gt0</m>-д хуваахад тэмдэг өөрчлөгдөхгүй. b) <m>53\lg7</m>-ийн бутархай хэсгийг <m>\lg6</m>, <m>\lg7</m>-той харьцуул.</p></hint>
-  <answer><p>a) <m>n=36,\ 37,\ 38</m>; b) 45 оронтой, эхний цифр 6.</p></answer>
-  <solution><p>a) <m>\lg\frac54=1-0.903=0.097</m>, <m>\lg3000=3.4771</m>, <m>\lg6000=3.7781</m>. Иймд <m>\dfrac{3.4771}{0.097}\lt n\lt\dfrac{3.7781}{0.097}</m>, өөрөөр хэлбэл <m>35.8\lt n\lt38.9</m>: <m>n=36, 37, 38</m>.</p>
-  <p>b) <m>53\cdot0.8450=44.785</m> тул 45 оронтой. Бутархай хэсэг <m>0.785</m>: <m>\lg6=0.7781\le0.785\lt0.8450=\lg7</m> тул эхний цифр 6.</p></solution>
+  <statement><p><m>f(x)</m> олон гишүүнтийг <m>2x^2+7x+3</m> ба <m>3x^2+14x+8</m>-д хуваахад харгалзан <m>2x+5</m> ба <m>3x+8</m> үлдэгдэл гарна. <m>f(x)</m>-ийг <m>3x^2+11x+6</m>-д хуваахад гарах үлдэгдлийг ол. (integral.mn #15087)</p></statement>
+  <hint><p>Хуваагчдыг задал: <m>2x^2+7x+3=(2x+1)(x+3)</m>, <m>3x^2+14x+8=(3x+2)(x+4)</m>, <m>3x^2+11x+6=(3x+2)(x+3)</m>. Эндээс <m>f(-3)</m> ба <m>f\left(-\frac23\right)</m>-г ол. Хайж буй үлдэгдэл <m>px+q</m>.</p></hint>
+  <answer><p><m>3x+8</m></p></answer>
+  <solution><p><m>x=-3</m> нь эхний хуваагчийн язгуур тул <m>f(-3)=2(-3)+5=-1</m>. <m>x=-\frac23</m> нь хоёр дахь хуваагчийн язгуур тул <m>f\left(-\frac23\right)=3\left(-\frac23\right)+8=6</m>.</p>
+  <p><m>f(x)=(3x+2)(x+3)Q(x)+px+q</m> гэвэл <m>-3p+q=-1</m>, <m>-\frac23p+q=6</m>. Хасвал <m>\frac73p=7</m>, <m>p=3</m>, <m>q=8</m>. Хариу: <m>3x+8</m>.</p></solution>
 </exercise>
 </subexercises>
 </exercises>

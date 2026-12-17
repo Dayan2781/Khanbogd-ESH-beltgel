@@ -1,6 +1,6 @@
 {
-  "start_monday": "2026-12-21",
-  "lesson_weekdays": [0, 2, 4],
+  "start_date": "2027-09-29",
+  "lesson_day_offsets": [0, 2, 5],
   "delay_days": 14,
   "utc_offset_hours": 8
 }
