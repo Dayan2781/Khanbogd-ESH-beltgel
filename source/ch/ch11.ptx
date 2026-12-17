@@ -1,19 +1,308 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <chapter xml:id="ch11">
-  <title>Синусын теорем</title>
-  <section xml:id="L28">
-    <title>Гурвалжны үндсэн теоремууд ба синусын теорем</title>
-    <p><em>Бэлтгэгдэж байна.</em> Хичээл орох огноо: 2027-12-01.
-    Бодлогын эх сурвалж: <url href="https://integral.mn/problems/topics/15">integral.mn бодлогын сан</url>.</p>
-  </section>
-  <section xml:id="L29">
-    <title>Синусын теорем: гурвалжин бодох</title>
-    <p><em>Бэлтгэгдэж байна.</em> Хичээл орох огноо: 2027-12-03.
-    Бодлогын эх сурвалж: <url href="https://integral.mn/problems/topics/15">integral.mn бодлогын сан</url>.</p>
-  </section>
-  <section xml:id="L30">
-    <title>Синусын теоремын хэрэглээ</title>
-    <p><em>Бэлтгэгдэж байна.</em> Хичээл орох огноо: 2027-12-06.
-    Бодлогын эх сурвалж: <url href="https://integral.mn/problems/topics/15">integral.mn бодлогын сан</url>.</p>
-  </section>
+<title>Синусын теорем</title>
+<introduction>
+  <p>Гурвалжны геометрийн ЭЕШ-ийн бодлогын ихэнх нь синус, косинусын теорем ба талбайн томьёогоор бодогдоно. Энэ бүлгийн эхний хичээлд гурвалжны үндсэн теоремуудыг давтаж, синусын теоремыг гаргаж авна. Бодлогууд <url href="https://integral.mn/problems/topics/15">integral.mn-ийн <q>Гурвалжин</q></url> сэдвээс; сангаас олдоогүй хэсэгт <q>(зохиосон)</q> гэж тэмдэглэсэн.</p>
+  <p>Тэмдэглэгээ: <m>ABC</m> гурвалжны талууд <m>a=BC</m>, <m>b=CA</m>, <m>c=AB</m>; эсрэг өнцгүүд <m>\alpha=\angle A</m>, <m>\beta=\angle B</m>, <m>\gamma=\angle C</m>; багтаасан тойргийн радиус <m>R</m>, багтсан тойргийнх <m>r</m>, хагас периметр <m>p</m>, талбай <m>S</m>.</p>
+</introduction>
+
+<!-- ================================================================== -->
+<section xml:id="L28">
+<title>Гурвалжны үндсэн теоремууд ба синусын теорем</title>
+
+<subsection xml:id="L28-basic">
+<title>Үндсэн теоремууд, <m>0^\circ</m>–<m>180^\circ</m> өнцгийн синус, косинус</title>
+<p><ul>
+  <li><p>Өнцгүүдийн нийлбэр <m>\alpha+\beta+\gamma=180^\circ</m>; гадаад өнцөг нь хөрш биш хоёр дотоод өнцгийн нийлбэр.</p></li>
+  <li><p><term>Гурвалжны тэнцэтгэл биш</term>: <m>|b-c|\lt a\lt b+c</m>.</p></li>
+  <li><p>Их талын эсрэг их өнцөг орших ба эсрэгээрээ.</p></li>
+  <li><p>Пифагорын теорем: <m>\gamma=90^\circ\iff c^2=a^2+b^2</m>.</p></li>
+</ul>
+Мохоо өнцгийн тригонометр: <m>\sin(180^\circ-x)=\sin x</m>, <m>\cos(180^\circ-x)=-\cos x</m>. Иймд <m>\sin120^\circ=\frac{\sqrt3}2</m>, <m>\cos120^\circ=-\frac12</m>, <m>\cos135^\circ=-\frac{\sqrt2}2</m>, <m>\sin150^\circ=\frac12</m>. Гурвалжны өнцгийн синус үргэлж эерэг, косинусын тэмдэг нь өнцөг хурц эсвэл мохоо болохыг заана. Мөн <m>\sin75^\circ=\frac{\sqrt6+\sqrt2}4</m>, <m>\cos75^\circ=\frac{\sqrt6-\sqrt2}4</m>.</p>
+
+<example xml:id="L28-ex1">
+  <statement><p>Гурвалжны хоёр тал 3 ба 8. Гурав дахь тал бүхэл тоо бол хэдэн боломж байх вэ? Аль өнцөг нь хамгийн их байж болох вэ? (зохиосон)</p></statement>
+  <solution><p><m>8-3\lt x\lt8+3</m>: <m>x=6,7,8,9,10</m>, 5 боломж. Их тал нь 8 эсвэл <m>x</m>; хамгийн их өнцөг нь хамгийн урт талын эсрэг орно.</p></solution>
+</example>
+<example xml:id="L28-ex2">
+  <statement><p><m>A(1;1)</m>, <m>B(1;6)</m>, <m>C(0;4)</m> бол <m>\angle ACB</m>-ийн синусыг ол. (integral.mn #4757)</p></statement>
+  <solution><p><m>\vec{CA}=(1;-3)</m>, <m>\vec{CB}=(1;2)</m>. <m>\cos C=\frac{1-6}{\sqrt{10}\sqrt5}=-\frac1{\sqrt2}</m>, <m>C=135^\circ</m>, <m>\sin C=\frac{\sqrt2}2</m>.</p></solution>
+</example>
+</subsection>
+
+<subsection xml:id="L28-sine">
+<title>Синусын теорем</title>
+<p><term>Теорем.</term> Гурвалжны тал бүр эсрэг өнцгийнхөө синуст харьцуулсан харьцаа тэнцүү бөгөөд багтаасан тойргийн диаметртэй тэнцүү:
+<md>\frac a{\sin\alpha}=\frac b{\sin\beta}=\frac c{\sin\gamma}=2R.</md></p>
+<p><term>Баталгаа (санаа).</term> <m>S=\frac12bc\sin\alpha=\frac12ca\sin\beta=\frac12ab\sin\gamma</m>-ийг <m>\frac12abc</m>-д хуваавал <m>\frac{\sin\alpha}a=\frac{\sin\beta}b=\frac{\sin\gamma}c</m>. <m>2R</m>-тэй тэнцүү болохыг харуулахдаа <m>B</m>-ээс диаметр <m>BD</m> татна: <m>\angle BDC=\alpha</m> (нэг нумд тулсан) эсвэл <m>180^\circ-\alpha</m>, <m>\angle BCD=90^\circ</m> тул <m>a=2R\sin\alpha</m>.</p>
+<p>Синусын теорем хэрэглэх үе: <em>хоёр өнцөг ба нэг тал</em> мэдэгдэх; <em>тал ба эсрэг өнцөг</em>-өөс <m>R</m> олох; өнцгүүдийн харьцаанаас талуудын харьцаа (<m>a:b:c=\sin\alpha:\sin\beta:\sin\gamma</m>) олох.</p>
+
+<example xml:id="L28-ex3">
+  <statement><p><m>\angle ABC=75^\circ</m>, <m>\angle ACB=45^\circ</m>, <m>BC=3</m> бол <m>AB</m>-г ол. (integral.mn #13702, ЭЕШ 2017)</p></statement>
+  <solution><p><m>\angle A=60^\circ</m>. <m>\frac{AB}{\sin45^\circ}=\frac{BC}{\sin60^\circ}</m>, <m>AB=\frac{3\cdot\frac{\sqrt2}2}{\frac{\sqrt3}2}=\frac{3\sqrt2}{\sqrt3}=\sqrt6</m>.</p></solution>
+</example>
+<example xml:id="L28-ex4">
+  <statement><p>Зөв гурвалжныг багтаасан тойргийн радиус <m>2\sqrt3</m> бол талын уртыг ол. (integral.mn #14657)</p></statement>
+  <solution><p><m>a=2R\sin60^\circ=4\sqrt3\cdot\frac{\sqrt3}2=6</m>.</p></solution>
+</example>
+</subsection>
+
+<exercises xml:id="L28-hw">
+<title>Гэрийн даалгавар</title>
+<subexercises xml:id="L28-hw-test"><title>Тест</title>
+<exercise xml:id="L28-hw-1">
+  <statement><p><m>ABC</m> гурвалжныг багтаасан тойргийн радиус 2 ба <m>\sin\alpha=\frac14</m> бол <m>BC</m>-г ол. (integral.mn #13773)</p>
+  <p><ol marker="A." cols="5"><li><m>1</m></li><li><m>2</m></li><li><m>4</m></li><li><m>8</m></li><li><m>\frac14</m></li></ol></p></statement>
+  <hint><p><m>a=2R\sin\alpha</m>.</p></hint>
+  <answer><p>A. <m>1</m></p></answer>
+  <solution><p><m>BC=4\cdot\frac14=1</m>.</p></solution>
+</exercise>
+<exercise xml:id="L28-hw-2">
+  <statement><p><m>AB=3\sqrt2</m>, <m>\angle ACB=45^\circ</m> бол <m>ABC</m> гурвалжныг багтаасан дугуйн талбайг ол. (integral.mn #13030)</p>
+  <p><ol marker="A." cols="5"><li><m>9\pi</m></li><li><m>5\pi</m></li><li><m>8\pi</m></li><li><m>16\pi</m></li><li><m>4\pi</m></li></ol></p></statement>
+  <hint><p><m>2R=\frac{AB}{\sin C}</m>.</p></hint>
+  <answer><p>A. <m>9\pi</m></p></answer>
+  <solution><p><m>2R=\frac{3\sqrt2}{\sqrt2/2}=6</m>, <m>R=3</m>, <m>\pi R^2=9\pi</m>.</p></solution>
+</exercise>
+<exercise xml:id="L28-hw-3">
+  <statement><p><m>\cos150^\circ+\sin120^\circ</m>-ийн утгыг ол. (зохиосон)</p>
+  <p><ol marker="A." cols="5"><li><m>0</m></li><li><m>\sqrt3</m></li><li><m>-\sqrt3</m></li><li><m>1</m></li><li><m>\frac{\sqrt3-1}2</m></li></ol></p></statement>
+  <hint><p><m>\cos150^\circ=-\cos30^\circ</m>.</p></hint>
+  <answer><p>A. <m>0</m></p></answer>
+  <solution><p><m>-\frac{\sqrt3}2+\frac{\sqrt3}2=0</m>.</p></solution>
+</exercise>
+<exercise xml:id="L28-hw-4">
+  <statement><p>Гурвалжны өнцгүүд <m>1:2:3</m> харьцаатай бол талуудын харьцааг ол. (зохиосон)</p>
+  <p><ol marker="A." cols="5"><li><m>1:2:3</m></li><li><m>1:\sqrt2:\sqrt3</m></li><li><m>1:\sqrt3:2</m></li><li><m>1:2:\sqrt3</m></li><li><m>1:1:\sqrt2</m></li></ol></p></statement>
+  <hint><p>Өнцгүүд <m>30^\circ, 60^\circ, 90^\circ</m>.</p></hint>
+  <answer><p>C. <m>1:\sqrt3:2</m></p></answer>
+  <solution><p><m>\sin30^\circ:\sin60^\circ:\sin90^\circ=\frac12:\frac{\sqrt3}2:1=1:\sqrt3:2</m>.</p></solution>
+</exercise>
+</subexercises>
+<subexercises xml:id="L28-hw-mid"><title>Дунд түвшний бодлого (бичиж бодох)</title>
+<exercise xml:id="L28-hw-5">
+  <statement><p><m>\angle A=75^\circ</m>, <m>\angle C=45^\circ</m>, <m>AC=6\sqrt2</m> бол <m>BC</m>-г ол. (integral.mn #5670)</p></statement>
+  <hint><p><m>\angle B=60^\circ</m>; <m>\sin75^\circ=\frac{\sqrt6+\sqrt2}4</m>.</p></hint>
+  <answer><p><m>BC=6+2\sqrt3</m></p></answer>
+  <solution><p><m>BC=\frac{AC\sin A}{\sin B}=\frac{6\sqrt2\cdot\frac{\sqrt6+\sqrt2}4}{\frac{\sqrt3}2}=\frac{3\sqrt2(\sqrt6+\sqrt2)}{\sqrt3}=\frac{3(2\sqrt3+2)}{\sqrt3}=6+2\sqrt3</m>.</p></solution>
+</exercise>
+<exercise xml:id="L28-hw-6">
+  <statement><p>Адил хажуут гурвалжны суурь ба түүнд буулгасан өндөр хоёулаа 4. Багтаасан тойргийн радиусыг ол. (integral.mn #2437)</p></statement>
+  <hint><p>Суурийн өнцгийн синусыг ол: <m>2R=\frac{\text{хажуу}}{\sin(\text{суурийн өнцөг})}</m>.</p></hint>
+  <answer><p><m>R=\frac52</m></p></answer>
+  <solution><p>Хажуу тал <m>\sqrt{2^2+4^2}=2\sqrt5</m>. Суурийн өнцөг <m>\alpha</m>: <m>\sin\alpha=\frac4{2\sqrt5}=\frac2{\sqrt5}</m>. Хажуу тал нь суурийн өнцгийн эсрэг тул <m>2R=\frac{2\sqrt5}{2/\sqrt5}=5</m>.</p></solution>
+</exercise>
+</subexercises>
+<subexercises xml:id="L28-hw-hard"><title>Хүнд бодлого (бичиж бодох)</title>
+<exercise xml:id="L28-hw-7">
+  <statement><p><m>ABC</m> гурвалжныг багтаасан тойргийн радиус 6, <m>\angle A=70^\circ</m>, <m>\angle B=30^\circ</m> бол <m>C</m> оройн биссектрисийн уртыг ол. (integral.mn #11821)</p></statement>
+  <hint><p>Биссектрис <m>CD</m>. <m>ADC</m> гурвалжны өнцгүүдийг ол.</p></hint>
+  <answer><p><m>CD=6</m></p></answer>
+  <solution><p><m>\angle C=80^\circ</m>, <m>\angle ACD=40^\circ</m>, <m>\angle ADC=180^\circ-70^\circ-40^\circ=70^\circ=\angle A</m>. Иймд <m>ADC</m> адил хажуут, <m>CD=CA=b=2R\sin B=12\cdot\frac12=6</m>.</p></solution>
+</exercise>
+<exercise xml:id="L28-hw-8">
+  <statement><p>Гурвалжны <m>A</m> ба <m>C</m> оройн өндрүүд <m>H</m> цэгт огтлолцоно. Багтаасан тойргийн радиус 4, <m>\sin\angle BAH=\frac25</m> бол <m>BH</m>-ийг ол. (integral.mn #11583, ЭЕШ 2013)</p></statement>
+  <hint><p><m>\angle BAH=90^\circ-\angle B</m>. <m>BH=2R\cos B</m> гэдгийг <m>BHC</m> (эсвэл <m>ABH</m>) гурвалжинд синусын теорем хэрэглэж гарга.</p></hint>
+  <answer><p><m>BH=\frac{16}5=3\frac15</m></p></answer>
+  <solution><p><m>AH\perp BC</m> тул <m>\angle BAH=90^\circ-B</m>, <m>\cos B=\frac25</m>. <m>ABH</m> гурвалжинд <m>\angle BAH=90^\circ-B</m>, <m>\angle ABH=90^\circ-A</m> (<m>BH\perp AC</m>), тэгэхээр <m>\angle AHB=180^\circ-C</m>. Синусын теорем: <m>\frac{BH}{\sin(90^\circ-B)}=\frac{AB}{\sin(180^\circ-C)}=\frac{c}{\sin C}=2R</m>. Иймд <m>BH=2R\cos B=8\cdot\frac25=\frac{16}5</m>.</p></solution>
+</exercise>
+</subexercises>
+</exercises>
+</section>
+
+<!-- ================================================================== -->
+<section xml:id="L29">
+<title>Синусын теорем: гурвалжин бодох</title>
+
+<subsection xml:id="L29-asa">
+<title>Хоёр өнцөг ба тал, өндөр олох</title>
+<p><term>Гурвалжин бодох</term> гэдэг нь өгсөн гурван элементээс бусад тал, өнцгийг олох. Хоёр өнцөг мэдэгдвэл гурав дахь нь <m>180^\circ</m>-аас хасаж олдоно; дараа нь синусын теоремоор талууд олдоно. Өндрийг <m>h_a=b\sin\gamma=c\sin\beta</m> гэж олно (тэгш өнцөгт гурвалжны катет).</p>
+
+<example xml:id="L29-ex1">
+  <statement><p><m>BC=\sqrt6</m>, <m>AC=2</m>, <m>\angle A=60^\circ</m> бол <m>B</m> оройн өндрийн уртыг ол. (integral.mn #13875)</p></statement>
+  <solution><p><m>\sin B=\frac{AC\sin A}{BC}=\frac{2\cdot\frac{\sqrt3}2}{\sqrt6}=\frac1{\sqrt2}</m>; <m>B=45^\circ</m> (<m>135^\circ</m> бол <m>A+B\gt180^\circ</m>). <m>C=75^\circ</m>. <m>B</m>-ийн өндөр <m>AC</m> шулуун руу: <m>h_B=BC\sin C=\sqrt6\cdot\frac{\sqrt6+\sqrt2}4=\frac{3+\sqrt3}2</m>.</p></solution>
+</example>
+<example xml:id="L29-ex2">
+  <statement><p><m>a=\sqrt3</m>, <m>b=1</m>, <m>\alpha=120^\circ</m> бол гурвалжныг бод. (зохиосон)</p></statement>
+  <solution><p><m>\sin\beta=\frac{1\cdot\frac{\sqrt3}2}{\sqrt3}=\frac12</m>, <m>\beta=30^\circ</m> (<m>150^\circ</m> боломжгүй). <m>\gamma=30^\circ</m>, тэгэхээр <m>c=b=1</m>.</p></solution>
+</example>
+</subsection>
+
+<subsection xml:id="L29-ssa">
+<title>Хоёр тал ба нэгнийх нь эсрэг өнцөг: хоёрдмол тохиолдол</title>
+<p><m>a</m>, <m>b</m>, <m>\alpha</m> өгсөн бол <m>\sin\beta=\frac{b\sin\alpha}a</m>.
+<ul>
+  <li><p><m>\sin\beta\gt1</m>: гурвалжин байхгүй.</p></li>
+  <li><p><m>\sin\beta=1</m>: нэг (тэгш өнцөгт) гурвалжин.</p></li>
+  <li><p><m>\sin\beta\lt1</m>: <m>\beta_1</m> хурц ба <m>\beta_2=180^\circ-\beta_1</m> мохоо. <m>\alpha+\beta_2\lt180^\circ</m> (өөрөөр хэлбэл <m>a\lt b</m>) бол <em>хоёр</em> гурвалжин, үгүй бол нэг.</p></li>
+</ul>
+Санах: <q>их талын эсрэг их өнцөг</q> гэдгээр шалгахад хялбар: <m>a\ge b</m> бол <m>\beta\le\alpha</m> тул <m>\beta</m> заавал хурц.</p>
+
+<example xml:id="L29-ex3">
+  <statement><p><m>a=5</m>, <m>b=8</m>, <m>\alpha=30^\circ</m> бол хэдэн гурвалжин байх вэ? <m>\beta</m>-г ол. (зохиосон)</p></statement>
+  <solution><p><m>\sin\beta=\frac{8\cdot0.5}5=0.8</m>. <m>\beta_1=\arcsin0.8\approx53.1^\circ</m>, <m>\beta_2\approx126.9^\circ</m>; <m>30^\circ+126.9^\circ\lt180^\circ</m> тул хоёр гурвалжин.</p></solution>
+</example>
+<example xml:id="L29-ex4">
+  <statement><p><m>a=6</m>, <m>b=4</m>, <m>\alpha=60^\circ</m> бол хэдэн гурвалжин байх вэ? (зохиосон)</p></statement>
+  <solution><p><m>\sin\beta=\frac{4\cdot\frac{\sqrt3}2}6=\frac{\sqrt3}3\lt1</m>. <m>a\gt b</m> тул <m>\beta\lt\alpha</m>, зөвхөн хурц шийд: нэг гурвалжин.</p></solution>
+</example>
+</subsection>
+
+<exercises xml:id="L29-hw">
+<title>Гэрийн даалгавар</title>
+<subexercises xml:id="L29-hw-test"><title>Тест</title>
+<exercise xml:id="L29-hw-1">
+  <statement><p><m>\angle ABC=75^\circ</m>, <m>\angle ACB=45^\circ</m>, <m>BC=5</m> бол <m>AB</m>-г ол. (integral.mn #13074, ЭЕШ 2017)</p>
+  <p><ol marker="A." cols="5"><li><m>5\sqrt{\frac23}</m></li><li><m>2\sqrt{\frac23}</m></li><li><m>4\sqrt{\frac23}</m></li><li><m>\sqrt3</m></li><li><m>10</m></li></ol></p></statement>
+  <hint><p><m>\angle A=60^\circ</m>.</p></hint>
+  <answer><p>A</p></answer>
+  <solution><p><m>AB=\frac{5\sin45^\circ}{\sin60^\circ}=5\cdot\frac{\sqrt2}{\sqrt3}=5\sqrt{\frac23}</m>.</p></solution>
+</exercise>
+<exercise xml:id="L29-hw-2">
+  <statement><p><m>AB=3\sqrt3</m>, <m>\angle ACB=60^\circ</m> бол багтаасан дугуйн талбайг ол. (integral.mn #12950)</p>
+  <p><ol marker="A." cols="5"><li><m>4\pi</m></li><li><m>5\pi</m></li><li><m>8\pi</m></li><li><m>9\pi</m></li><li><m>16\pi</m></li></ol></p></statement>
+  <hint><p><m>2R=\frac{3\sqrt3}{\sin60^\circ}</m>.</p></hint>
+  <answer><p>D. <m>9\pi</m></p></answer>
+  <solution><p><m>2R=6</m>, <m>R=3</m>.</p></solution>
+</exercise>
+<exercise xml:id="L29-hw-3">
+  <statement><p><m>a=4</m>, <m>b=6</m>, <m>\alpha=30^\circ</m> өгөгдсөн гурвалжин хэд байх вэ? (зохиосон)</p>
+  <p><ol marker="A." cols="5"><li>0</li><li>1</li><li>2</li><li>3</li><li>Хязгааргүй олон</li></ol></p></statement>
+  <hint><p><m>\sin\beta=0.75</m>, <m>a\lt b</m>.</p></hint>
+  <answer><p>C. 2</p></answer>
+  <solution><p><m>\sin\beta=\frac{6\cdot0.5}4=0.75\lt1</m>, <m>a\lt b</m> тул хурц ба мохоо хоёр шийд: <m>\beta_2\approx131.4^\circ</m>, <m>30^\circ+131.4^\circ\lt180^\circ</m>.</p></solution>
+</exercise>
+<exercise xml:id="L29-hw-4">
+  <statement><p>Гурвалжны <m>\alpha=45^\circ</m>, <m>\beta=60^\circ</m>, <m>a=2\sqrt2</m> бол <m>b</m>-г ол. (зохиосон)</p>
+  <p><ol marker="A." cols="5"><li><m>2</m></li><li><m>2\sqrt3</m></li><li><m>3</m></li><li><m>\sqrt6</m></li><li><m>4</m></li></ol></p></statement>
+  <hint><p><m>2R=\frac{a}{\sin\alpha}=4</m>.</p></hint>
+  <answer><p>B. <m>2\sqrt3</m></p></answer>
+  <solution><p><m>b=4\sin60^\circ=2\sqrt3</m>.</p></solution>
+</exercise>
+</subexercises>
+<subexercises xml:id="L29-hw-mid"><title>Дунд түвшний бодлого (бичиж бодох)</title>
+<exercise xml:id="L29-hw-5">
+  <statement><p><m>ABC</m> гурвалжинд <m>a=7</m>, <m>\beta=45^\circ</m>, <m>\gamma=75^\circ</m>. Үлдсэн талууд ба <m>R</m>-ийг ол. (зохиосон)</p></statement>
+  <hint><p><m>\alpha=60^\circ</m>, <m>2R=\frac7{\sin60^\circ}</m>.</p></hint>
+  <answer><p><m>R=\frac7{\sqrt3}</m>, <m>b=\frac{7\sqrt6}3</m>, <m>c=\frac{7(3\sqrt2+\sqrt6)}6</m>.</p></answer>
+  <solution><p><m>2R=\frac{14}{\sqrt3}</m>. <m>b=2R\sin45^\circ=\frac{14}{\sqrt3}\cdot\frac{\sqrt2}2=\frac{7\sqrt2}{\sqrt3}=\frac{7\sqrt6}3</m>. <m>c=2R\sin75^\circ=\frac{14}{\sqrt3}\cdot\frac{\sqrt6+\sqrt2}4=\frac{7(\sqrt6+\sqrt2)}{2\sqrt3}=\frac{7(3\sqrt2+\sqrt6)}{6}</m>. (Ойролцоо: <m>b\approx5.72</m>, <m>c\approx7.81</m>.)</p></solution>
+</exercise>
+<exercise xml:id="L29-hw-6">
+  <statement><p>Гурвалжны <m>b=10</m>, <m>c=10\sqrt2</m>, <m>\beta=30^\circ</m> бол <m>\gamma</m>-ийн бүх боломжит утгыг ол. (зохиосон)</p></statement>
+  <hint><p><m>\sin\gamma=\frac{c\sin\beta}b</m>; <m>c\gt b</m>.</p></hint>
+  <answer><p><m>\gamma=45^\circ</m> эсвэл <m>135^\circ</m>.</p></answer>
+  <solution><p><m>\sin\gamma=\frac{10\sqrt2\cdot\frac12}{10}=\frac{\sqrt2}2</m>. <m>\gamma=45^\circ</m> эсвэл <m>135^\circ</m>; аль алинд нь <m>\beta+\gamma\lt180^\circ</m> тул хоёр гурвалжин.</p></solution>
+</exercise>
+</subexercises>
+<subexercises xml:id="L29-hw-hard"><title>Хүнд бодлого (бичиж бодох)</title>
+<exercise xml:id="L29-hw-7">
+  <statement><p><m>ABC</m> гурвалжинд <m>\angle A:\angle C=3:2</m>, <m>AB=28</m>, <m>BC=33</m> бол <m>\cos\frac{\angle C}2</m>-г ол. (integral.mn #2376)</p></statement>
+  <hint><p><m>\angle A=3t</m>, <m>\angle C=2t</m>. Синусын теорем: <m>\frac{33}{\sin3t}=\frac{28}{\sin2t}</m>.</p></hint>
+  <answer><p><m>\cos\frac C2=\frac78</m></p></answer>
+  <solution><p><m>33\sin2t=28\sin3t</m>: <m>66\sin t\cos t=28\sin t(3-4\sin^2t)=28\sin t(4\cos^2t-1)</m>. <m>\sin t\ne0</m> тул <m>112\cos^2t-66\cos t-28=0</m>, <m>56u^2-33u-14=0</m>, <m>u=\frac{33\pm65}{112}</m>. <m>u\gt0</m>: <m>u=\frac78</m>. <m>t=\frac C2</m> тул <m>\cos\frac C2=\frac78</m>.</p></solution>
+</exercise>
+<exercise xml:id="L29-hw-8">
+  <statement><p>Гурвалжны нэг тал <m>a</m>, түүнд налсан өнцгүүд <m>\beta</m>, <m>\gamma</m> бол талбайг ол. (integral.mn #2340)</p></statement>
+  <hint><p>Синусын теоремоор <m>b</m>-г ол, <m>S=\frac12ab\sin\gamma</m>.</p></hint>
+  <answer><p><m>S=\dfrac{a^2\sin\beta\sin\gamma}{2\sin(\beta+\gamma)}</m></p></answer>
+  <solution><p><m>\alpha=180^\circ-\beta-\gamma</m>, <m>\sin\alpha=\sin(\beta+\gamma)</m>. <m>b=\frac{a\sin\beta}{\sin(\beta+\gamma)}</m>. <m>S=\frac12ab\sin\gamma=\frac{a^2\sin\beta\sin\gamma}{2\sin(\beta+\gamma)}</m>.</p></solution>
+</exercise>
+</subexercises>
+</exercises>
+</section>
+
+<!-- ================================================================== -->
+<section xml:id="L30">
+<title>Синусын теоремын хэрэглээ</title>
+
+<subsection xml:id="L30-R">
+<title>Багтаасан тойргийн радиус</title>
+<p><m>R=\dfrac a{2\sin\alpha}</m> томьёо нь гурвалжинд хамаарах ямар ч тойргийн бодлогод хэрэгтэй: тойрогт багтсан дөрвөн өнцөгт, трапец, гурван цэгийг дайрсан тойрог зэрэгт <em>дурын гурван оройгоор</em> гурвалжин сонгоод хэрэглэж болно. Талбайн томьёотой хослуулбал <m>S=\frac12ab\sin\gamma=\frac{abc}{4R}</m>.</p>
+
+<example xml:id="L30-ex1">
+  <statement><p>4 м талтай <m>ABCD</m> квадратын <m>AB</m> талын дундаж <m>M</m>, төв <m>O</m>, орой <m>C</m>-г дайрсан тойргийн радиусыг ол. (integral.mn #4291, ЭЕШ 2011)</p></statement>
+  <solution><p><m>MO=2</m>, <m>OC=2\sqrt2</m>, <m>MC=\sqrt{2^2+4^2}=2\sqrt5</m>. <m>MOC</m> гурвалжинд <m>\angle MOC=90^\circ+45^\circ=135^\circ</m> (<m>OM\perp AB</m>, <m>OC</m> диагональ). <m>2R=\frac{MC}{\sin135^\circ}=\frac{2\sqrt5}{\sqrt2/2}=2\sqrt{10}</m>, <m>R=\sqrt{10}</m>.</p></solution>
+</example>
+<example xml:id="L30-ex2">
+  <statement><p>Тэгш өнцөгт гурвалжинд багтсан тойргийн радиус 4, гипотенузад буусан өндөр 9 бол багтаасан тойргийн радиусыг ол. (integral.mn #7785)</p></statement>
+  <solution><p>Тэгш өнцөгт гурвалжинд <m>R=\frac c2</m>, <m>r=\frac{a+b-c}2</m>. <m>a+b=c+8</m>, <m>ab=ch=9c</m>. <m>(c+8)^2=c^2+18c</m>, <m>c=32</m>, <m>R=16</m>.</p></solution>
+</example>
+</subsection>
+
+<subsection xml:id="L30-max">
+<title>Хамгийн их талбай, периметр</title>
+<p>Тал <m>a</m> ба эсрэг өнцөг <m>\alpha</m> тогтмол бол <m>R</m> тогтмол, <m>A</m> орой нь тойргийн нум дээгүүр гүйнэ. Талбай <m>\frac12a\,h_a</m> нь <m>A</m> нумын дунд, өөрөөр хэлбэл гурвалжин <em>адил хажуут</em> (<m>b=c</m>) үед хамгийн их. Периметр ч мөн адил хажуут үед хамгийн их: <m>b+c=2R(\sin\beta+\sin\gamma)=4R\sin\frac{\beta+\gamma}2\cos\frac{\beta-\gamma}2\le4R\cos\frac\alpha2</m>.</p>
+
+<example xml:id="L30-ex3">
+  <statement><p>Багтаасан тойргийн радиус 5, <m>\sin\angle BAC=\frac35</m> бол гурвалжны хамгийн их талбайг ол. (integral.mn #12336)</p></statement>
+  <solution><p><m>a=2R\sin A=6</m>. Төвөөс <m>BC</m> хөвч хүртэлх зай <m>\sqrt{25-9}=4</m>. Хамгийн их өндөр <m>5+4=9</m> (<m>A</m> хурц, нумын дунд). <m>S_{\max}=\frac12\cdot6\cdot9=27</m>.</p></solution>
+</example>
+<example xml:id="L30-ex4">
+  <statement><p>Гурвалжны 5 урттай талын эсрэг өнцөг <m>60^\circ</m> бол периметр хамгийн ихдээ хэд вэ? (integral.mn #4963)</p></statement>
+  <solution><p><m>2R=\frac5{\sin60^\circ}=\frac{10}{\sqrt3}</m>. <m>b+c\le2\cdot2R\cos30^\circ=\frac{10}{\sqrt3}\cdot\sqrt3=10</m>, тэнцэл <m>b=c=5</m> (зөв гурвалжин). Хамгийн их периметр 15.</p></solution>
+</example>
+</subsection>
+
+<exercises xml:id="L30-hw">
+<title>Гэрийн даалгавар</title>
+<subexercises xml:id="L30-hw-test"><title>Тест</title>
+<exercise xml:id="L30-hw-1">
+  <statement><p>Багтаасан тойргийн радиус 10, <m>\sin\angle BAC=\frac45</m> бол гурвалжны хамгийн их талбайг ол. (integral.mn #12361)</p>
+  <p><ol marker="A." cols="5"><li><m>48</m></li><li><m>64</m></li><li><m>100</m></li><li><m>128</m></li><li><m>256</m></li></ol></p></statement>
+  <hint><p><m>a=16</m>, төвөөс хөвч хүртэл 6.</p></hint>
+  <answer><p>D. <m>128</m></p></answer>
+  <solution><p><m>h_{\max}=10+6=16</m>, <m>S=\frac12\cdot16\cdot16=128</m>.</p></solution>
+</exercise>
+<exercise xml:id="L30-hw-2">
+  <statement><p><m>BC=6</m>, <m>\angle BAC=120^\circ</m> бол гурвалжны хамгийн их талбайг ол. (integral.mn #11447)</p>
+  <p><ol marker="A." cols="5"><li><m>2\sqrt3</m></li><li><m>3\sqrt3</m></li><li><m>4\sqrt3</m></li><li><m>3</m></li><li><m>4</m></li></ol></p></statement>
+  <hint><p>Адил хажуут үед: <m>\angle B=\angle C=30^\circ</m>.</p></hint>
+  <answer><p>B. <m>3\sqrt3</m></p></answer>
+  <solution><p><m>h=3\tan30^\circ=\sqrt3</m>, <m>S=\frac12\cdot6\cdot\sqrt3=3\sqrt3</m>.</p></solution>
+</exercise>
+<exercise xml:id="L30-hw-3">
+  <statement><p><m>\angle BAC=\alpha</m>, багтаасан тойргийн радиус <m>R</m> бол <m>A</m> оройгоос ортотөв <m>H</m> хүртэлх зайг ол. (integral.mn #11232)</p>
+  <p><ol marker="A." cols="5"><li><m>R\cos\alpha</m></li><li><m>R\sin\alpha</m></li><li><m>R\sin2\alpha</m></li><li><m>2R\sin\alpha</m></li><li><m>2R\cos\alpha</m></li></ol></p></statement>
+  <hint><p>Өмнөх хичээлийн <m>BH=2R\cos B</m>-тэй адил.</p></hint>
+  <answer><p>E. <m>2R\cos\alpha</m></p></answer>
+  <solution><p><m>ABH</m> (эсвэл <m>ACH</m>) гурвалжинд синусын теорем: <m>AH=2R\cos\alpha</m>.</p></solution>
+</exercise>
+<exercise xml:id="L30-hw-4">
+  <statement><p>Тэгш өнцөгт гурвалжинд багтсан тойргийн радиус 8, гипотенузад буусан өндөр 18 бол багтаасан тойргийн радиусыг ол. (integral.mn #14870)</p>
+  <p><ol marker="A." cols="5"><li><m>24</m></li><li><m>28</m></li><li><m>32</m></li><li><m>36</m></li><li><m>40</m></li></ol></p></statement>
+  <hint><p><m>(c+16)^2=c^2+36c</m>.</p></hint>
+  <answer><p>C. <m>32</m></p></answer>
+  <solution><p><m>32c+256=36c</m>, <m>c=64</m>, <m>R=32</m>.</p></solution>
+</exercise>
+</subexercises>
+<subexercises xml:id="L30-hw-mid"><title>Дунд түвшний бодлого (бичиж бодох)</title>
+<exercise xml:id="L30-hw-5">
+  <statement><p>Тойрогт багтсан <m>ABCD</m> дөрвөн өнцөгтийн <m>\angle BAD=60^\circ</m>, <m>BD=6</m>. Тойргийн радиус ба <m>\angle BCD</m>-ийг ол. (зохиосон)</p></statement>
+  <hint><p><m>ABD</m> гурвалжин ижил тойрогт багтсан.</p></hint>
+  <answer><p><m>R=2\sqrt3</m>, <m>\angle BCD=120^\circ</m>.</p></answer>
+  <solution><p><m>2R=\frac{6}{\sin60^\circ}=4\sqrt3</m>. Тойрогт багтсан дөрвөн өнцөгтийн эсрэг өнцгүүдийн нийлбэр <m>180^\circ</m>.</p></solution>
+</exercise>
+<exercise xml:id="L30-hw-6">
+  <statement><p>Гурвалжны <m>a=10</m>, <m>\alpha=30^\circ</m> бол <m>R</m>, мөн <m>\beta=45^\circ</m> үед <m>b</m> ба <m>S</m>-г ол. (зохиосон)</p></statement>
+  <hint><p><m>2R=20</m>.</p></hint>
+  <answer><p><m>R=10</m>, <m>b=10\sqrt2</m>, <m>S=25(\sqrt3+1)</m>.</p></answer>
+  <solution><p><m>b=20\sin45^\circ=10\sqrt2</m>. <m>\gamma=105^\circ</m>, <m>\sin105^\circ=\sin75^\circ=\frac{\sqrt6+\sqrt2}4</m>. <m>S=\frac12ab\sin\gamma=\frac12\cdot10\cdot10\sqrt2\cdot\frac{\sqrt6+\sqrt2}4=\frac{25\sqrt2(\sqrt6+\sqrt2)}{2}=25(\sqrt3+1)</m>.</p></solution>
+</exercise>
+</subexercises>
+<subexercises xml:id="L30-hw-hard"><title>Хүнд бодлого (бичиж бодох)</title>
+<exercise xml:id="L30-hw-7">
+  <statement><p><m>AD</m>, <m>BC</m> суурьтай <m>ABCD</m> трапецийн <m>A</m> ба <m>B</m> оройн биссектрисүүд <m>K</m> цэгт огтлолцоно. <m>ABK</m> гурвалжныг багтаасан тойргийн радиус 5 бол <m>AB</m>-г ол. (integral.mn #17702, ЭЕШ 2020)</p></statement>
+  <hint><p><m>\angle A+\angle B=180^\circ</m> (нэг талын өнцгүүд).</p></hint>
+  <answer><p><m>AB=10</m></p></answer>
+  <solution><p><m>\angle KAB+\angle KBA=\frac12(\angle A+\angle B)=90^\circ</m>, тэгэхээр <m>\angle AKB=90^\circ</m>. <m>AB=2R\sin90^\circ=10</m> (гипотенуз нь диаметр).</p></solution>
+</exercise>
+<exercise xml:id="L30-hw-8">
+  <statement><p>Гурвалжны <m>a=2</m>, <m>\alpha=60^\circ</m> бол <m>b+c</m>-ийн хамгийн их утга ба <m>b^2+c^2</m>-ийн хамгийн их утгыг ол. (зохиосон)</p></statement>
+  <hint><p><m>b+c=4R\cos\frac{\beta-\gamma}2\cdot\sin\frac{\beta+\gamma}{2}</m>; эсвэл косинусын теорем <m>4=b^2+c^2-bc</m>.</p></hint>
+  <answer><p><m>(b+c)_{\max}=4</m>; <m>b^2+c^2\le8</m>.</p></answer>
+  <solution><p><m>2R=\frac2{\sin60^\circ}=\frac4{\sqrt3}</m>. <m>b+c=2R(\sin\beta+\sin\gamma)=\frac8{\sqrt3}\sin60^\circ\cos\frac{\beta-\gamma}2=4\cos\frac{\beta-\gamma}2\le4</m>. Мөн <m>4=b^2+c^2-bc\ge b^2+c^2-\frac{b^2+c^2}2</m>, тэгэхээр <m>b^2+c^2\le8</m>; тэнцэл <m>b=c=2</m>.</p></solution>
+</exercise>
+</subexercises>
+</exercises>
+</section>
 </chapter>
