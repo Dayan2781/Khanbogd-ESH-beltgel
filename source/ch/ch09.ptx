@@ -1,19 +1,302 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <chapter xml:id="ch09">
-  <title>Геометр прогресс</title>
-  <section xml:id="L22">
-    <title>Тодорхойлолт, ерөнхий гишүүн</title>
-    <p><em>Бэлтгэгдэж байна.</em> Хичээл орох огноо: 2027-11-17.
-    Бодлогын эх сурвалж: <url href="https://integral.mn/problems/topics/11">integral.mn бодлогын сан</url>.</p>
-  </section>
-  <section xml:id="L23">
-    <title>Эхний n гишүүний нийлбэр</title>
-    <p><em>Бэлтгэгдэж байна.</em> Хичээл орох огноо: 2027-11-19.
-    Бодлогын эх сурвалж: <url href="https://integral.mn/problems/topics/11">integral.mn бодлогын сан</url>.</p>
-  </section>
-  <section xml:id="L24">
-    <title>Хязгааргүй буурах геометр прогресс</title>
-    <p><em>Бэлтгэгдэж байна.</em> Хичээл орох огноо: 2027-11-22.
-    Бодлогын эх сурвалж: <url href="https://integral.mn/problems/topics/11">integral.mn бодлогын сан</url>.</p>
-  </section>
+<title>Геометр прогресс</title>
+<introduction>
+  <p>Геометр прогресс (ГП) нь арифметик прогрессийн <q>үржих</q> хувилбар: нэмэх үйлдлийг үржих, дундажийг геометр дундаж орлоно. Хүү тооцох, өсөлт, хязгааргүй нийлбэр зэрэг хэрэглээтэй. Бодлогууд <url href="https://integral.mn/problems/topics/11">integral.mn-ийн <q>Дараалал ба цуваа</q></url> сэдвээс; сангаас олдоогүй хэсэгт <q>(зохиосон)</q> гэж тэмдэглэсэн.</p>
+</introduction>
+
+<!-- ================================================================== -->
+<section xml:id="L22">
+<title>Тодорхойлолт, ерөнхий гишүүн</title>
+
+<subsection xml:id="L22-def">
+<title>Ерөнхий гишүүний томьёо</title>
+<p>Тэгээс ялгаатай <m>b_1</m>-ээс эхлээд гишүүн бүр нь өмнөхөө ижил <m>q\ne0</m> тоогоор үржүүлэхэд гардаг дарааллыг <term>геометр прогресс</term>, <m>q</m>-г <term>хуваарь</term> гэнэ: <m>b_{n+1}=b_nq</m>. Эндээс
+<md>b_n=b_1q^{n-1},\qquad b_m=b_kq^{m-k},\qquad q^{m-k}=\frac{b_m}{b_k}.</md>
+<m>q^{m-k}</m>-аас <m>q</m>-г олохдоо <m>m-k</m> тэгш бол <m>q=\pm\sqrt[m-k]{\,\cdot\,}</m> гэсэн хоёр боломжийг анхаар (гишүүд эерэг гэх мэт нөхцөл аль нэгийг нь хасна).</p>
+<p><m>q\lt0</m> бол гишүүдийн тэмдэг ээлжилнэ; <m>b_1\gt0</m>, <m>q\gt1</m> бол өсөх; <m>b_1\gt0</m>, <m>0\lt q\lt1</m> бол буурах.</p>
+
+<example xml:id="L22-ex1">
+  <statement><p>Геометр прогрессийн <m>b_{10}=100</m>, <m>b_{11}=1000</m> бол <m>b_{18}</m>-ийг ол. (integral.mn #4611)</p></statement>
+  <solution><p><m>q=10</m>, <m>b_{18}=b_{11}q^7=10^3\cdot10^7=10^{10}</m>.</p></solution>
+</example>
+<example xml:id="L22-ex2">
+  <statement><p>Геометр прогрессийн <m>b_3=2</m>, <m>b_6=16</m> бол <m>b_1</m>-ийг ол. (integral.mn #12232)</p></statement>
+  <solution><p><m>q^3=8</m>, <m>q=2</m> (сондгой зэрэг тул нэг шийд). <m>b_1=\frac{b_3}{q^2}=\frac12</m>.</p></solution>
+</example>
+</subsection>
+
+<subsection xml:id="L22-mean">
+<title>Геометр дундаж, тоо оруулах</title>
+<p>Гишүүн бүрийн квадрат нь хөршүүдийнхээ үржвэр: <m>b_n^2=b_{n-1}b_{n+1}</m>, ерөнхийдөө <m>b_n^2=b_{n-k}b_{n+k}</m>, мөн <m>k+m=p+q</m> бол <m>b_kb_m=b_pb_q</m>. Эерэг гишүүдтэй ГП-д <m>b_n=\sqrt{b_{n-1}b_{n+1}}</m> (<term>геометр дундаж</term>).</p>
+<p>ГП үүсгэх гурван тоог <m>\frac bq,\ b,\ bq</m> гэж авбал үржвэр нь <m>b^3</m>. <m>a</m> ба <m>c</m>-ийн хооронд <m>k</m> тоо оруулж ГП үүсгэвэл нийт <m>k+2</m> гишүүн, <m>q^{k+1}=\frac ca</m>.</p>
+
+<example xml:id="L22-ex3">
+  <statement><p>4, <m>x-4</m>, <m>x+4</m> тоонууд энэ дарааллаараа өсөх геометр прогресс үүсгэнэ. Хуваарийг ол. (integral.mn #11777)</p></statement>
+  <solution><p><m>(x-4)^2=4(x+4)\iff x^2-12x=0</m>. <m>x=0</m> бол 4, <m>-4</m>, 4 (өсөхгүй). <m>x=12</m>: 4, 8, 16; <m>q=2</m>.</p></solution>
+</example>
+<example xml:id="L22-ex4">
+  <statement><p>6 ба 18-ын хооронд орших ба тэдгээртэй хамт 5 гишүүнтэй (эерэг) геометр прогресс үүсгэх 3 тоог ол. (integral.mn #6977)</p></statement>
+  <solution><p><m>18=6q^4</m>, <m>q=\sqrt[4]3</m>. Тоонууд <m>6\sqrt[4]3</m>, <m>6\sqrt[4]9</m>, <m>6\sqrt[4]{27}</m>.</p></solution>
+</example>
+</subsection>
+
+<exercises xml:id="L22-hw">
+<title>Гэрийн даалгавар</title>
+<subexercises xml:id="L22-hw-test"><title>Тест</title>
+<exercise xml:id="L22-hw-1">
+  <statement><p>Геометр прогрессийн 2-р гишүүн 5, 10-р гишүүн 45 бол 6-р гишүүнийг ол. (integral.mn #13867)</p>
+  <p><ol marker="A." cols="5"><li><m>\sqrt[4]3</m></li><li><m>5\sqrt[4]3</m></li><li><m>12</m></li><li><m>15</m></li><li><m>18</m></li></ol></p></statement>
+  <hint><p><m>b_6^2=b_2b_{10}</m>.</p></hint>
+  <answer><p>D. <m>15</m></p></answer>
+  <solution><p><m>b_6^2=225</m>. <m>b_6=b_2q^4</m> ба <m>q^4\gt0</m> тул <m>b_6</m> нь <m>b_2</m>-тэй ижил тэмдэгтэй: <m>b_6=15</m>.</p></solution>
+</exercise>
+<exercise xml:id="L22-hw-2">
+  <statement><p><m>3^{x+2}</m>, <m>3^{2x+4}</m>, <m>3^{5x-2}</m> тоонууд геометр прогресс үүсгэх бол <m>x</m>-г ол. (integral.mn #5808)</p>
+  <p><ol marker="A." cols="5"><li><m>1</m></li><li><m>2</m></li><li><m>3</m></li><li><m>4</m></li><li><m>5</m></li></ol></p></statement>
+  <hint><p>Зэрэг илтгэгчид АП үүсгэнэ.</p></hint>
+  <answer><p>D. <m>4</m></p></answer>
+  <solution><p><m>2(2x+4)=(x+2)+(5x-2)</m>, <m>4x+8=6x</m>, <m>x=4</m>.</p></solution>
+</exercise>
+<exercise xml:id="L22-hw-3">
+  <statement><p><m>b_4=24</m>, <m>b_8=384</m> байх эерэг гишүүдтэй геометр прогрессийн 1-р гишүүнийг ол. (integral.mn #6975)</p>
+  <p><ol marker="A." cols="4"><li><m>2</m></li><li><m>4</m></li><li><m>6</m></li><li><m>3</m></li></ol></p></statement>
+  <hint><p><m>q^4=16</m>, <m>q\gt0</m>.</p></hint>
+  <answer><p>D. <m>3</m></p></answer>
+  <solution><p><m>q=2</m>, <m>b_1=\frac{24}8=3</m>.</p></solution>
+</exercise>
+<exercise xml:id="L22-hw-4">
+  <statement><p><m>\sqrt[3]2</m>, <m>\sqrt[3]{2x}</m>, 8 тоонууд өсөх геометр прогресс үүсгэх бол <m>q</m>-г ол. (integral.mn #19044, ЭЕШ 2019)</p>
+  <p><ol marker="A." cols="5"><li><m>\sqrt[3]4</m></li><li><m>2</m></li><li><m>4</m></li><li><m>2\sqrt[3]2</m></li><li><m>\sqrt[3]2</m></li></ol></p></statement>
+  <hint><p><m>q^2=\frac{8}{\sqrt[3]2}</m>.</p></hint>
+  <answer><p>D. <m>2\sqrt[3]2</m></p></answer>
+  <solution><p><m>q^2=2^3\cdot2^{-1/3}=2^{8/3}</m>, <m>q=2^{4/3}=2\sqrt[3]2</m>.</p></solution>
+</exercise>
+</subexercises>
+<subexercises xml:id="L22-hw-mid"><title>Дунд түвшний бодлого (бичиж бодох)</title>
+<exercise xml:id="L22-hw-5">
+  <statement><p>Геометр прогресс үүсгэх гурван тооны үржвэр 64, дунд гишүүн дээр нь 1-ийг нэмбэл арифметик прогресс үүсгэнэ. Тоонуудыг ол. (integral.mn #5700)</p></statement>
+  <hint><p><m>\frac4q, 4, 4q</m>.</p></hint>
+  <answer><p>2, 4, 8 (эсвэл 8, 4, 2)</p></answer>
+  <solution><p><m>b^3=64</m>, <m>b=4</m>. <m>\frac4q, 5, 4q</m> АП: <m>\frac4q+4q=10\iff2q^2-5q+2=0</m>, <m>q=2</m> эсвэл <m>\frac12</m>.</p></solution>
+</exercise>
+<exercise xml:id="L22-hw-6">
+  <statement><p>Геометр прогрессийн <m>b_1b_2b_3=81</m>, <m>b_5:b_2=3</m> бол <m>b_n</m>-ийн томьёог ол. (integral.mn #6994)</p></statement>
+  <hint><p><m>b_2^3=81</m>, <m>q^3=3</m>.</p></hint>
+  <answer><p><m>b_n=3^{\frac{n+2}3}</m></p></answer>
+  <solution><p><m>b_2=3^{4/3}</m>, <m>q=3^{1/3}</m>. <m>b_n=b_2q^{n-2}=3^{\frac43+\frac{n-2}3}=3^{\frac{n+2}3}</m>.</p></solution>
+</exercise>
+</subexercises>
+<subexercises xml:id="L22-hw-hard"><title>Хүнд бодлого (бичиж бодох)</title>
+<exercise xml:id="L22-hw-7">
+  <statement><p>Геометр прогресс үүсгэх 4 тооны эхний хоёрынх нь нийлбэр 44, сүүлийн хоёрынх нь 396. a) Хуваарь эерэг, b) хуваарь сөрөг үед эхний гишүүнийг ол. (integral.mn #4712, #12870)</p></statement>
+  <hint><p><m>b_3+b_4=q^2(b_1+b_2)</m>.</p></hint>
+  <answer><p>a) <m>11</m>; b) <m>-22</m>.</p></answer>
+  <solution><p><m>q^2=\frac{396}{44}=9</m>. a) <m>q=3</m>: <m>b_1(1+3)=44</m>, <m>b_1=11</m>. b) <m>q=-3</m>: <m>b_1(1-3)=44</m>, <m>b_1=-22</m>.</p></solution>
+</exercise>
+<exercise xml:id="L22-hw-8">
+  <statement><p>Өсөх геометр прогрессийн <m>b_1+b_2+b_3=42</m>, <m>\log_2b_1+\log_2b_2+\log_2b_3=9</m> бол <m>b_n</m>-г ол. (integral.mn #7027)</p></statement>
+  <hint><p>Хоёр дахь нөхцөл: <m>b_1b_2b_3=2^9</m>.</p></hint>
+  <answer><p><m>b_n=2^{2n-1}</m></p></answer>
+  <solution><p><m>b_2^3=2^9</m>, <m>b_2=8</m>. <m>\frac8q+8+8q=42\iff4q^2-17q+4=0</m>, <m>q=4</m> эсвэл <m>\frac14</m>; өсөх тул <m>q=4</m>, <m>b_1=2</m>. <m>b_n=2\cdot4^{n-1}=2^{2n-1}</m>.</p></solution>
+</exercise>
+</subexercises>
+</exercises>
+</section>
+
+<!-- ================================================================== -->
+<section xml:id="L23">
+<title>Эхний <m>n</m> гишүүний нийлбэр</title>
+
+<subsection xml:id="L23-sum">
+<title>Нийлбэрийн томьёо</title>
+<p><m>S_n=b_1+b_1q+\dots+b_1q^{n-1}</m>. <m>qS_n-S_n</m>-ийг бодвол дунд гишүүд хураагдаж
+<md>S_n=\frac{b_1(q^n-1)}{q-1}=\frac{b_nq-b_1}{q-1}\quad(q\ne1),\qquad S_n=nb_1\quad(q=1).</md>
+Түгээмэл: <m>1+2+4+\dots+2^{n-1}=2^n-1</m>.</p>
+<p><term>Хэсэгчилсэн нийлбэрийн чанар.</term> <m>S_k</m>, <m>S_{2k}-S_k</m>, <m>S_{3k}-S_{2k}</m> нь <m>q^k</m> хуваарьтай ГП үүсгэнэ, учир нь дараагийн <m>k</m> гишүүн бүр өмнөхөөсөө <m>q^k</m> дахин их.</p>
+
+<example xml:id="L23-ex1">
+  <statement><p>Эхний гишүүн 2, 6-р гишүүн 64, гишүүдийн нийлбэр 1022 байх геометр прогресс хэдэн гишүүнтэй вэ? (integral.mn #6981)</p></statement>
+  <solution><p><m>q^5=32</m>, <m>q=2</m>. <m>2(2^n-1)=1022</m>, <m>2^n=512</m>, <m>n=9</m>.</p></solution>
+</example>
+<example xml:id="L23-ex2">
+  <statement><p>Геометр прогрессийн <m>S_2=7</m>, <m>S_6=91</m> бол <m>S_4</m>-ийг ол. (integral.mn #4675)</p></statement>
+  <solution><p><m>7</m>, <m>S_4-7</m>, <m>91-S_4</m> нь <m>q^2</m> хуваарьтай ГП: <m>(S_4-7)^2=7(91-S_4)</m>, <m>S_4^2-7S_4-588=0</m>, <m>S_4=28</m> эсвэл <m>-21</m>. <m>S_4=-21</m> бол <m>q^2=\frac{-28}7\lt0</m> боломжгүй. Хариу 28.</p></solution>
+</example>
+</subsection>
+
+<subsection xml:id="L23-system">
+<title>Системээр бодох</title>
+<p>Нөхцөлүүдийг <m>b_1</m>, <m>q</m>-ээр бичээд <em>хуваах</em> нь ГП-ийн гол арга: <m>b_1</m> хураагдаж зөвхөн <m>q</m> үлдэнэ. Жишээ нь <m>b_1(q^3-1)=126</m> ба <m>b_1(1+q+q^2)=42</m> бол хуваавал <m>q-1=3</m>.</p>
+
+<example xml:id="L23-ex3">
+  <statement><p>Эерэг гишүүдтэй геометр прогрессийн <m>S_9=511</m>, <m>b_1=256</m> бол <m>b_8</m>-г ол. (integral.mn #4875)</p></statement>
+  <solution><p><m>511=2^9-1</m>, <m>256=2^8</m> тул <m>q=\frac12</m> гэж таавал <m>S_9=256\cdot\frac{1-2^{-9}}{1/2}=512-1=511</m> ✓. (<m>S_9</m> нь <m>q\gt0</m> дээр өсөх функц тул шийд цорын ганц.) <m>b_8=256\cdot2^{-7}=2</m>.</p></solution>
+</example>
+<example xml:id="L23-ex4">
+  <statement><p>Геометр прогрессийн <m>b_4-b_1=126</m>, <m>S_3=42</m> бол <m>b_1</m>-ийг ол. (integral.mn #6992)</p></statement>
+  <solution><p><m>b_1(q-1)(q^2+q+1)=126</m>, <m>b_1(q^2+q+1)=42</m>. Хуваавал <m>q-1=3</m>, <m>q=4</m>, <m>b_1=\frac{42}{21}=2</m>.</p></solution>
+</example>
+</subsection>
+
+<exercises xml:id="L23-hw">
+<title>Гэрийн даалгавар</title>
+<subexercises xml:id="L23-hw-test"><title>Тест</title>
+<exercise xml:id="L23-hw-1">
+  <statement><p>Геометр прогрессийн ерөнхий гишүүн <m>b_n=3\cdot2^n</m> бол эхний 10 гишүүний нийлбэрийг ол. (integral.mn #6983)</p>
+  <p><ol marker="A." cols="5"><li><m>3069</m></li><li><m>6138</m></li><li><m>6136</m></li><li><m>6132</m></li><li><m>2046</m></li></ol></p></statement>
+  <hint><p><m>b_1=6</m>, <m>q=2</m>.</p></hint>
+  <answer><p>B. <m>6138</m></p></answer>
+  <solution><p><m>6(2^{10}-1)=6138</m>.</p></solution>
+</exercise>
+<exercise xml:id="L23-hw-2">
+  <statement><p>Геометр прогрессийн <m>b_1=3</m>, <m>b_4=-81</m> бол <m>S_6</m>-г ол. (integral.mn #6995)</p>
+  <p><ol marker="A." cols="4"><li><m>540</m></li><li><m>-540</m></li><li><m>542</m></li><li><m>-546</m></li></ol></p></statement>
+  <hint><p><m>q^3=-27</m>.</p></hint>
+  <answer><p>D. <m>-546</m></p></answer>
+  <solution><p><m>q=-3</m>; <m>S_6=\frac{3((-3)^6-1)}{-3-1}=\frac{3\cdot728}{-4}=-546</m>.</p></solution>
+</exercise>
+<exercise xml:id="L23-hw-3">
+  <statement><p><m>S_n=1+4+4^2+\dots+4^n</m> нийлбэрийг ол. (integral.mn #7041)</p>
+  <p><ol marker="A." cols="3"><li><m>\frac{4^n-1}3</m></li><li><m>\frac{4^n+1}3</m></li><li><m>\frac{4^{n+1}-1}3</m></li><li><m>\frac{4^{n+1}+1}3</m></li><li><m>\frac{4^{n-1}+1}3</m></li></ol></p></statement>
+  <hint><p>Гишүүдийн тоо <m>n+1</m>.</p></hint>
+  <answer><p>C</p></answer>
+  <solution><p><m>\frac{4^{n+1}-1}{4-1}</m>.</p></solution>
+</exercise>
+<exercise xml:id="L23-hw-4">
+  <statement><p>Геометр прогрессийн <m>b_2=2</m>, <m>b_5=16</m> бол <m>S_n</m>-г ол. (integral.mn #6999)</p>
+  <p><ol marker="A." cols="5"><li><m>2^n+1</m></li><li><m>2^n-1</m></li><li><m>2^n</m></li><li><m>2^{n+1}-1</m></li><li><m>2^{n-1}+1</m></li></ol></p></statement>
+  <hint><p><m>q^3=8</m>.</p></hint>
+  <answer><p>B. <m>2^n-1</m></p></answer>
+  <solution><p><m>q=2</m>, <m>b_1=1</m>, <m>S_n=2^n-1</m>.</p></solution>
+</exercise>
+</subexercises>
+<subexercises xml:id="L23-hw-mid"><title>Дунд түвшний бодлого (бичиж бодох)</title>
+<exercise xml:id="L23-hw-5">
+  <statement><p>Өсөх геометр прогрессийн <m>S_4=20</m>, <m>S_8=340</m> бол <m>S_{12}</m>-ийг ол. (integral.mn #6986)</p></statement>
+  <hint><p><m>S_8-S_4=q^4S_4</m>.</p></hint>
+  <answer><p><m>5460</m></p></answer>
+  <solution><p><m>320=20q^4</m>, <m>q^4=16</m>. <m>S_{12}-S_8=q^4(S_8-S_4)=16\cdot320=5120</m>, <m>S_{12}=5460</m>.</p></solution>
+</exercise>
+<exercise xml:id="L23-hw-6">
+  <statement><p><m>S_n=2+5+13+\dots+(2^{n-1}+3^{n-1})</m> нийлбэрийг ол. (integral.mn #7043)</p></statement>
+  <hint><p>Хоёр ГП-ийн нийлбэрт задал.</p></hint>
+  <answer><p><m>S_n=\dfrac{2^{n+1}+3^n-3}2</m></p></answer>
+  <solution><p><m>(1+2+\dots+2^{n-1})+(1+3+\dots+3^{n-1})=2^n-1+\frac{3^n-1}2=\frac{2^{n+1}+3^n-3}2</m>.</p></solution>
+</exercise>
+</subexercises>
+<subexercises xml:id="L23-hw-hard"><title>Хүнд бодлого (бичиж бодох)</title>
+<exercise xml:id="L23-hw-7">
+  <statement><p>Буурах геометр прогрессийн <m>S_3=13</m>, <m>b_1^2+b_2^2+b_3^2=91</m> бол <m>b_n</m>-г ол. (integral.mn #7003)</p></statement>
+  <hint><p><m>b_1b_3=b_2^2</m> тул <m>b_1^2+b_2^2+b_3^2=(b_1+b_2+b_3)(b_1-b_2+b_3)</m>.</p></hint>
+  <answer><p><m>b_n=9\cdot3^{-(n-1)}=3^{3-n}</m></p></answer>
+  <solution><p><m>(b_1+b_3)^2-b_2^2=b_1^2+b_3^2+2b_1b_3-b_2^2=b_1^2+b_2^2+b_3^2</m>. Иймд <m>91=13(b_1-b_2+b_3)</m>, <m>b_1-b_2+b_3=7</m>. Нэмж хасвал <m>b_2=3</m>, <m>b_1+b_3=10</m>, <m>b_1b_3=9</m>: <m>\{9;1\}</m>. Буурах тул 9, 3, 1; <m>q=\frac13</m>.</p></solution>
+</exercise>
+<exercise xml:id="L23-hw-8">
+  <statement><p>Банкинд 1 000 000 төгрөгийг жилийн 10%-ийн нийлмэл хүүтэй хадгалуулав. a) 3 жилийн дараа хэдэн төгрөг болох вэ? b) Хэрэв жил бүрийн эхэнд 1 000 000 төгрөг нэмж хийвэл 3 дахь жилийн эцэст нийт хэд болох вэ? (зохиосон)</p></statement>
+  <hint><p>Жил бүр мөнгө 1.1 дахин өснө. b)-д 3 ГП гишүүний нийлбэр гарна.</p></hint>
+  <answer><p>a) 1 331 000; b) 3 641 000 төгрөг.</p></answer>
+  <solution><p>a) <m>10^6\cdot1.1^3=1\,331\,000</m>. b) Эхний хадгаламж 3 жил, хоёр дахь нь 2, гурав дахь нь 1 жил хүүжинэ: <m>10^6(1.1+1.1^2+1.1^3)=10^6\cdot1.1\cdot\frac{1.1^3-1}{0.1}=10^6\cdot1.1\cdot3.31=3\,641\,000</m>.</p></solution>
+</exercise>
+</subexercises>
+</exercises>
+</section>
+
+<!-- ================================================================== -->
+<section xml:id="L24">
+<title>Хязгааргүй буурах геометр прогресс</title>
+
+<subsection xml:id="L24-sum">
+<title>Хязгааргүй нийлбэр</title>
+<p><m>|q|\lt1</m> үед <m>n\to\infty</m> бол <m>q^n\to0</m>. Иймд <m>S_n=\frac{b_1(1-q^n)}{1-q}\to\frac{b_1}{1-q}</m>:
+<md>S=b_1+b_1q+b_1q^2+\dots=\frac{b_1}{1-q},\qquad |q|\lt1.</md>
+<m>|q|\ge1</m> (ба <m>b_1\ne0</m>) үед хязгааргүй нийлбэр оршихгүй. Бодлогод <m>|q|\lt1</m> нөхцөлийг заавал шалга.</p>
+<p>Хэрэглээ: <term>үечилсэн бутархай</term>-г энгийн бутархай болгох. <m>0.(27)=\frac{27}{100}+\frac{27}{100^2}+\dots=\frac{27/100}{1-1/100}=\frac{27}{99}=\frac3{11}</m>.</p>
+
+<example xml:id="L24-ex1">
+  <statement><p>Хязгааргүй буурах геометр прогрессийн нийлбэр 9, эхний гишүүн 3 бол хоёр дахь гишүүнийг ол. (integral.mn #4691)</p></statement>
+  <solution><p><m>\frac3{1-q}=9</m>, <m>q=\frac23</m>, <m>b_2=2</m>.</p></solution>
+</example>
+<example xml:id="L24-ex2">
+  <statement><p><m>1.2(3)</m> үечилсэн бутархайг энгийн бутархай болго. (зохиосон)</p></statement>
+  <solution><p><m>1.2(3)=1.2+0.03+0.003+\dots=1.2+\frac{0.03}{1-0.1}=\frac65+\frac1{30}=\frac{37}{30}</m>.</p></solution>
+</example>
+</subsection>
+
+<subsection xml:id="L24-apps">
+<title>Нийлмэл хэрэглээ</title>
+<p>Квадратуудын нийлбэр <m>b_1^2+b_2^2+\dots</m> нь <m>q^2</m> хуваарьтай ГП тул <m>\frac{b_1^2}{1-q^2}</m>. Ээлжлэх тэмдэгтэй нийлбэр <m>b_1-b_2+b_3-\dots</m> нь <m>-q</m> хуваарьтай. Геометрийн дүрсүүдийн дараалал (дотор нь багтсан квадрат, гурвалжин) ихэвчлэн ГП үүсгэдэг.</p>
+
+<example xml:id="L24-ex3">
+  <statement><p>Хязгааргүй буурах геометр прогрессийн эхний 2 гишүүний нийлбэр 2, эхний 3 гишүүнийх 3 бол бүх гишүүний нийлбэрийг ол. (integral.mn #4956)</p></statement>
+  <solution><p><m>b_3=1</m>, <m>b_1(1+q)=2</m>, <m>b_1q^2=1</m>. Хуваавал <m>\frac{1+q}{q^2}=2</m>, <m>2q^2-q-1=0</m>, <m>q=1</m> (тохирохгүй) эсвэл <m>q=-\frac12</m>. <m>b_1=4</m>, <m>S=\frac4{3/2}=\frac83</m>.</p></solution>
+</example>
+<example xml:id="L24-ex4">
+  <statement><p>Тал нь <m>a</m> квадратын талуудын дундажуудыг холбож шинэ квадрат, түүний талуудын дундажуудыг холбож дахин квадрат гэх мэтээр хязгааргүй үргэлжлүүлэв. Бүх квадратын талбайн нийлбэрийг ол. (зохиосон)</p></statement>
+  <solution><p>Шинэ квадратын тал <m>\frac{a}{\sqrt2}</m>, талбай хоёр дахин багасна. <m>S=a^2+\frac{a^2}2+\frac{a^2}4+\dots=\frac{a^2}{1-1/2}=2a^2</m>.</p></solution>
+</example>
+</subsection>
+
+<exercises xml:id="L24-hw">
+<title>Гэрийн даалгавар</title>
+<subexercises xml:id="L24-hw-test"><title>Тест</title>
+<exercise xml:id="L24-hw-1">
+  <statement><p>Хязгааргүй буурах геометр прогрессийн эхний гишүүн 2, хуваарь <m>\frac12</m> бол бүх гишүүний нийлбэрийг ол. (integral.mn #4996)</p>
+  <p><ol marker="A." cols="5"><li><m>1</m></li><li><m>2</m></li><li><m>3</m></li><li><m>4</m></li><li><m>5</m></li></ol></p></statement>
+  <hint><p><m>\frac{b_1}{1-q}</m>.</p></hint>
+  <answer><p>D. <m>4</m></p></answer>
+  <solution><p><m>\frac2{1/2}=4</m>.</p></solution>
+</exercise>
+<exercise xml:id="L24-hw-2">
+  <statement><p><m>\lim\limits_{n\to\infty}\left(1-\frac13+\frac19-\dots+\left(-\frac13\right)^n\right)</m> хязгаарыг ол. (integral.mn #4842)</p>
+  <p><ol marker="A." cols="5"><li><m>1</m></li><li><m>\frac34</m></li><li><m>\frac43</m></li><li><m>\frac45</m></li><li><m>\frac35</m></li></ol></p></statement>
+  <hint><p><m>q=-\frac13</m>.</p></hint>
+  <answer><p>B. <m>\frac34</m></p></answer>
+  <solution><p><m>\frac1{1+1/3}=\frac34</m>.</p></solution>
+</exercise>
+<exercise xml:id="L24-hw-3">
+  <statement><p><m>a_n=-\dfrac3{4^n}</m> ерөнхий гишүүнтэй дарааллын бүх гишүүний нийлбэрийг ол. (integral.mn #14314)</p>
+  <p><ol marker="A." cols="5"><li><m>3</m></li><li><m>-3</m></li><li><m>-4</m></li><li><m>-1</m></li><li><m>1</m></li></ol></p></statement>
+  <hint><p><m>b_1=-\frac34</m>, <m>q=\frac14</m>.</p></hint>
+  <answer><p>D. <m>-1</m></p></answer>
+  <solution><p><m>\frac{-3/4}{3/4}=-1</m>.</p></solution>
+</exercise>
+<exercise xml:id="L24-hw-4">
+  <statement><p><m>|q|\lt1</m> үед <m>\sum\limits_{n=0}^\infty q^n\lt\dfrac34</m> байх <m>q</m>-ийн мужийг ол. (integral.mn #11683)</p>
+  <p><ol marker="A." cols="3"><li><m>\left]-\infty;-\frac13\right[</m></li><li><m>\left]-1;-\frac13\right[</m></li><li><m>\left]-1;\frac13\right[</m></li><li><m>\left]\frac13;1\right[</m></li><li><m>\left]-\frac13;1\right[</m></li></ol></p></statement>
+  <hint><p><m>\frac1{1-q}\lt\frac34</m>, <m>1-q\gt0</m>.</p></hint>
+  <answer><p>B</p></answer>
+  <solution><p><m>1-q\gt\frac43</m>, <m>q\lt-\frac13</m>; <m>|q|\lt1</m>-тэй хамт <m>-1\lt q\lt-\frac13</m>.</p></solution>
+</exercise>
+</subexercises>
+<subexercises xml:id="L24-hw-mid"><title>Дунд түвшний бодлого (бичиж бодох)</title>
+<exercise xml:id="L24-hw-5">
+  <statement><p><m>16x^2+8x-1=0</m> тэгшитгэлийн шийдүүд <m>\alpha</m>, <m>\beta</m> бол <m>(1+\alpha+\alpha^2+\dots)(1+\beta+\beta^2+\dots)</m>-ийн утгыг ол. (integral.mn #12340)</p></statement>
+  <hint><p>Эхлээд <m>|\alpha|, |\beta|\lt1</m> болохыг шалга. Үржвэр <m>\frac1{(1-\alpha)(1-\beta)}</m>.</p></hint>
+  <answer><p><m>\frac{16}{23}</m></p></answer>
+  <solution><p>Шийдүүд <m>\frac{-1\pm\sqrt2}4</m>, модуль нь 1-ээс бага. <m>(1-\alpha)(1-\beta)=1-(\alpha+\beta)+\alpha\beta=1+\frac12-\frac1{16}=\frac{23}{16}</m>. Хариу <m>\frac{16}{23}</m>.</p></solution>
+</exercise>
+<exercise xml:id="L24-hw-6">
+  <statement><p><m>0.(36)</m> ба <m>2.1(6)</m> үечилсэн бутархайг энгийн бутархай болго. (зохиосон)</p></statement>
+  <hint><p><m>0.(36)=\frac{36}{100}+\frac{36}{100^2}+\dots</m></p></hint>
+  <answer><p><m>\frac4{11}</m>; <m>\frac{13}6</m></p></answer>
+  <solution><p><m>\frac{0.36}{1-0.01}=\frac{36}{99}=\frac4{11}</m>. <m>2.1(6)=2.1+\frac{0.06}{0.9}=\frac{21}{10}+\frac1{15}=\frac{65}{30}=\frac{13}6</m>.</p></solution>
+</exercise>
+</subexercises>
+<subexercises xml:id="L24-hw-hard"><title>Хүнд бодлого (бичиж бодох)</title>
+<exercise xml:id="L24-hw-7">
+  <statement><p>Хязгааргүй буурах геометр прогрессийн гишүүдийн нийлбэр 6, гишүүдийн квадратуудын нийлбэр 12 бол <m>b_1</m> ба <m>q</m>-г ол. (зохиосон)</p></statement>
+  <hint><p><m>\frac{b_1^2}{1-q^2}=12</m>-ийг <m>\frac{b_1}{1-q}=6</m>-д хуваа.</p></hint>
+  <answer><p><m>b_1=3</m>, <m>q=\frac12</m></p></answer>
+  <solution><p>Хуваавал <m>\frac{b_1}{1+q}=2</m>. <m>b_1=6(1-q)=2(1+q)</m>, <m>q=\frac12</m>, <m>b_1=3</m>. (<m>|q|\lt1</m> ✓)</p></solution>
+</exercise>
+<exercise xml:id="L24-hw-8">
+  <statement><p>Тал нь 1 зөв гурвалжны талуудын дундажуудыг холбож шинэ гурвалжин, түүнд мөн адил гэх мэтээр хязгааргүй үргэлжлүүлэв. Бүх гурвалжны a) периметрийн нийлбэр, b) талбайн нийлбэрийг ол. (зохиосон)</p></statement>
+  <hint><p>Дунд шугам нь талын хагас тул тал <m>\frac12</m>, талбай <m>\frac14</m> дахин багасна.</p></hint>
+  <answer><p>a) 6; b) <m>\frac{\sqrt3}3</m></p></answer>
+  <solution><p>a) <m>3+\frac32+\frac34+\dots=\frac3{1-1/2}=6</m>. b) Анхны талбай <m>\frac{\sqrt3}4</m>; <m>\frac{\sqrt3/4}{1-1/4}=\frac{\sqrt3}3</m>.</p></solution>
+</exercise>
+</subexercises>
+</exercises>
+</section>
 </chapter>

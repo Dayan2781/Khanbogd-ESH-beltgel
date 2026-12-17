@@ -1,19 +1,308 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <chapter xml:id="ch08">
-  <title>Арифметик прогресс</title>
-  <section xml:id="L19">
-    <title>Тодорхойлолт, ерөнхий гишүүн</title>
-    <p><em>Бэлтгэгдэж байна.</em> Хичээл орох огноо: 2027-11-10.
-    Бодлогын эх сурвалж: <url href="https://integral.mn/problems/topics/11">integral.mn бодлогын сан</url>.</p>
-  </section>
-  <section xml:id="L20">
-    <title>Эхний n гишүүний нийлбэр</title>
-    <p><em>Бэлтгэгдэж байна.</em> Хичээл орох огноо: 2027-11-12.
-    Бодлогын эх сурвалж: <url href="https://integral.mn/problems/topics/11">integral.mn бодлогын сан</url>.</p>
-  </section>
-  <section xml:id="L21">
-    <title>Арифметик прогрессийн чанарууд</title>
-    <p><em>Бэлтгэгдэж байна.</em> Хичээл орох огноо: 2027-11-15.
-    Бодлогын эх сурвалж: <url href="https://integral.mn/problems/topics/11">integral.mn бодлогын сан</url>.</p>
-  </section>
+<title>Арифметик прогресс</title>
+<introduction>
+  <p>Арифметик прогресс (АП) ЭЕШ-д жил бүр 2–3 бодлогоор орж ирдэг бөгөөд ихэнх нь <em>хоёр томьёо, гурван чанар</em> мэдэхэд бодогдоно. Бодлогууд <url href="https://integral.mn/problems/topics/11">integral.mn-ийн <q>Дараалал ба цуваа</q></url> сэдвээс; сангаас олдоогүй хэсэгт <q>(зохиосон)</q> гэж тэмдэглэсэн.</p>
+</introduction>
+
+<!-- ================================================================== -->
+<section xml:id="L19">
+<title>Тодорхойлолт, ерөнхий гишүүн</title>
+
+<subsection xml:id="L19-def">
+<title>Ерөнхий гишүүний томьёо</title>
+<p>Хоёр дахь гишүүнээс эхлэн гишүүн бүр нь өмнөх гишүүн дээрээ ижил <m>d</m> тоо нэмэхэд гардаг дарааллыг <term>арифметик прогресс</term>, <m>d</m>-г <term>ялгавар</term> гэнэ: <m>a_{n+1}=a_n+d</m>. Эндээс
+<md>a_n=a_1+(n-1)d,\qquad a_m=a_k+(m-k)d,\qquad d=\frac{a_m-a_k}{m-k}.</md>
+<m>d\gt0</m> бол өсөх, <m>d\lt0</m> бол буурах, <m>d=0</m> бол тогтмол прогресс. <m>a_n=dn+(a_1-d)</m> тул ерөнхий гишүүн нь <m>n</m>-ээс хамаарсан <em>шугаман</em> функц; эсрэгээр <m>a_n=kn+b</m> хэлбэрийн дараалал бүр <m>d=k</m> ялгавартай АП.</p>
+<p>Бодлогын ихэнх нь <m>a_1</m>, <m>d</m> хоёр үл мэдэгдэгчээр шугаман систем зохиож бодогдоно.</p>
+
+<example xml:id="L19-ex1">
+  <statement><p>Арифметик прогрессийн <m>a_8=17</m>, <m>a_{12}=25</m> бол ерөнхий гишүүний томьёог ол. (integral.mn #6957)</p></statement>
+  <solution><p><m>d=\frac{25-17}{12-8}=2</m>, <m>a_1=a_8-7d=3</m>. <m>a_n=3+2(n-1)=2n+1</m>.</p></solution>
+</example>
+<example xml:id="L19-ex2">
+  <statement><p><m>a_{100}=-201</m>, <m>a_{900}=-1801</m> байх арифметик прогрессийн ерөнхий гишүүнийг ол. (integral.mn #5694)</p></statement>
+  <solution><p><m>d=\frac{-1801+201}{800}=-2</m>. <m>a_n=a_{100}+(n-100)d=-201-2n+200=-2n-1</m>.</p></solution>
+</example>
+</subsection>
+
+<subsection xml:id="L19-count">
+<title>Гишүүдийн тоо, үлдэгдэлтэй тоонууд</title>
+<p><m>a_1</m>-ээс <m>a_n</m> хүртэлх <m>d</m> алхамтай гишүүдийн тоо <m>n=\dfrac{a_n-a_1}{d}+1</m>. <m>k</m>-д хуваахад <m>r</m> үлдэгдэл өгдөг тоонууд <m>d=k</m> ялгавартай АП үүсгэнэ, тиймээс эхний ба сүүлчийн тоог олоод энэ томьёог хэрэглэнэ.</p>
+<p>Хоёр прогрессийн <em>давхцах</em> гишүүд мөн АП үүсгэх ба ялгавар нь хоёр ялгаврын хамгийн бага ерөнхий хуваагдагч.</p>
+
+<example xml:id="L19-ex3">
+  <statement><p>5-д хуваахад 4 үлддэг гурван оронтой тоо хэд байх вэ? (integral.mn #11022, ЭЕШ 2015)</p></statement>
+  <solution><p>Хамгийн бага нь 104, хамгийн их нь 999. <m>n=\frac{999-104}5+1=180</m>.</p></solution>
+</example>
+<example xml:id="L19-ex4">
+  <statement><p>Арифметик прогрессийн 2 ба 4 дүгээр гишүүд 6 ба 16 бол 5 дугаар гишүүнийг ол. (integral.mn #2068)</p></statement>
+  <solution><p><m>2d=16-6</m>, <m>d=5</m>, <m>a_5=a_4+d=21</m>.</p></solution>
+</example>
+</subsection>
+
+<exercises xml:id="L19-hw">
+<title>Гэрийн даалгавар</title>
+<subexercises xml:id="L19-hw-test"><title>Тест</title>
+<exercise xml:id="L19-hw-1">
+  <statement><p><m>a_7=24</m>, <m>a_{12}=54</m> байх арифметик прогрессийн ялгаврыг ол. (integral.mn #11178)</p>
+  <p><ol marker="A." cols="5"><li><m>4</m></li><li><m>6</m></li><li><m>8</m></li><li><m>1.5</m></li><li><m>5</m></li></ol></p></statement>
+  <hint><p><m>5d=a_{12}-a_7</m>.</p></hint>
+  <answer><p>B. <m>6</m></p></answer>
+  <solution><p><m>d=\frac{30}5=6</m>.</p></solution>
+</exercise>
+<exercise xml:id="L19-hw-2">
+  <statement><p>Арифметик прогрессийн 50-р гишүүн 17, 60-р гишүүн 19 бол 2015-р гишүүнийг ол. (integral.mn #4995)</p>
+  <p><ol marker="A." cols="5"><li><m>410</m></li><li><m>411</m></li><li><m>412</m></li><li><m>413</m></li><li><m>414</m></li></ol></p></statement>
+  <hint><p><m>d=0.2</m>.</p></hint>
+  <answer><p>A. <m>410</m></p></answer>
+  <solution><p><m>a_{2015}=a_{60}+1955\cdot0.2=19+391=410</m>.</p></solution>
+</exercise>
+<exercise xml:id="L19-hw-3">
+  <statement><p>Арифметик прогрессийн <m>a_4=1</m>, <m>a_{12}=33</m> бол <m>a_6</m>-г ол. (integral.mn #12202)</p>
+  <p><ol marker="A." cols="5"><li><m>3</m></li><li><m>4</m></li><li><m>6</m></li><li><m>8</m></li><li><m>9</m></li></ol></p></statement>
+  <hint><p><m>8d=32</m>.</p></hint>
+  <answer><p>E. <m>9</m></p></answer>
+  <solution><p><m>d=4</m>, <m>a_6=a_4+2d=9</m>.</p></solution>
+</exercise>
+<exercise xml:id="L19-hw-4">
+  <statement><p><m>d</m> ялгавартай арифметик прогрессийн <m>a_2=7</m>, <m>a_7=2</m> бол <m>a_1-d</m>-г ол. (integral.mn #12104)</p>
+  <p><ol marker="A." cols="5"><li><m>7</m></li><li><m>8</m></li><li><m>9</m></li><li><m>10</m></li><li><m>11</m></li></ol></p></statement>
+  <hint><p><m>a_1-d=a_0</m> гэж үзэж болно.</p></hint>
+  <answer><p>C. <m>9</m></p></answer>
+  <solution><p><m>5d=-5</m>, <m>d=-1</m>, <m>a_1=8</m>, <m>a_1-d=9</m>.</p></solution>
+</exercise>
+</subexercises>
+<subexercises xml:id="L19-hw-mid"><title>Дунд түвшний бодлого (бичиж бодох)</title>
+<exercise xml:id="L19-hw-5">
+  <statement><p>Арифметик прогрессийн хувьд (integral.mn #10818)
+  <ol marker="a)">
+    <li><p><m>a_7=11</m>, <m>a_{12}=31</m> бол <m>a_1</m>, <m>d</m>, <m>a_{100}</m>, <m>a_n</m>-г ол.</p></li>
+    <li><p><m>a_1+a_3+a_5=-12</m>, <m>a_1a_3a_5=80</m> бол <m>a_1</m>, <m>d</m>-г ол.</p></li>
+  </ol></p></statement>
+  <hint><p>b) <m>a_1+a_5=2a_3</m> тул <m>a_3=-4</m>.</p></hint>
+  <answer><p>a) <m>d=4</m>, <m>a_1=-13</m>, <m>a_{100}=383</m>, <m>a_n=4n-17</m>. b) <m>a_1=-10, d=3</m> эсвэл <m>a_1=2, d=-3</m>.</p></answer>
+  <solution><p>a) <m>5d=20</m>; <m>a_1=11-24=-13</m>; <m>a_{100}=-13+396=383</m>.</p>
+  <p>b) <m>3a_3=-12</m>, <m>a_3=-4</m>. <m>(-4-2d)(-4)(-4+2d)=80\iff-4(16-4d^2)=80\iff d^2=9</m>. <m>d=3</m>: <m>a_1=-10</m>; <m>d=-3</m>: <m>a_1=2</m>.</p></solution>
+</exercise>
+<exercise xml:id="L19-hw-6">
+  <statement><p>Арифметик прогрессийн 3 ба 7-р гишүүдийн нийлбэр 24, үржвэр 128 бол ялгаврыг ол. (integral.mn #2081)</p></statement>
+  <hint><p><m>a_3, a_7</m> нь <m>t^2-24t+128=0</m>-ийн шийдүүд.</p></hint>
+  <answer><p><m>d=\pm2</m></p></answer>
+  <solution><p><m>t=8</m> эсвэл <m>16</m>. <m>4d=a_7-a_3=\pm8</m>, <m>d=\pm2</m>.</p></solution>
+</exercise>
+</subexercises>
+<subexercises xml:id="L19-hw-hard"><title>Хүнд бодлого (бичиж бодох)</title>
+<exercise xml:id="L19-hw-7">
+  <statement><p>Эхний гишүүн <m>a_1=-\frac12</m> ба <m>\frac32</m> тоо гишүүн нь болдог арифметик прогресс өгөгдөв. Хэрэв <m>a_n=5</m> бол <m>n</m>-ийн хамгийн бага утгыг ол. (integral.mn #12177)</p></statement>
+  <hint><p><m>\frac32=a_m</m> гэвэл <m>d=\frac2{m-1}</m>. <m>a_n=5</m>-аас <m>n-1</m>-г <m>m-1</m>-ээр илэрхийл.</p></hint>
+  <answer><p><m>n=12</m></p></answer>
+  <solution><p><m>\frac32=-\frac12+(m-1)d</m>, <m>d=\frac2{m-1}\gt0</m>. <m>5=-\frac12+(n-1)d</m>, <m>n-1=\frac{11}{2d}=\frac{11(m-1)}4</m>. <m>n</m> натурал тул <m>m-1</m> нь 4-т хуваагдана; хамгийн бага нь <m>m-1=4</m>, <m>n-1=11</m>, <m>n=12</m> (<m>d=\frac12</m>).</p></solution>
+</exercise>
+<exercise xml:id="L19-hw-8">
+  <statement><p><m>-2, 3, 8, 13, \dots, 1018</m> ба <m>-3, 1, 5, 9, \dots, 993</m> хоёр арифметик прогрессийн хэдэн гишүүн тэнцүү вэ? (integral.mn #7035)</p></statement>
+  <hint><p>Давхцах эхний гишүүнийг ол; давхцах гишүүд 20 ялгавартай АП.</p></hint>
+  <answer><p><m>50</m></p></answer>
+  <solution><p>Эхний давхцах гишүүн 13 (<m>13=-2+3\cdot5=-3+4\cdot4</m>). Давхцах гишүүд <m>13+20k</m>, хоёр прогрессийн аль алинд нь багтах ёстой: <m>13+20k\le993</m>, <m>k\le49</m>. <m>k=0,\dots,49</m>: 50 гишүүн.</p></solution>
+</exercise>
+</subexercises>
+</exercises>
+</section>
+
+<!-- ================================================================== -->
+<section xml:id="L20">
+<title>Эхний <m>n</m> гишүүний нийлбэр</title>
+
+<subsection xml:id="L20-sum">
+<title>Нийлбэрийн томьёо</title>
+<p>Гауссын санаа: <m>S_n=a_1+a_2+\dots+a_n</m>-ийг урвуу дарааллаар бичиж нэмбэл хос бүрийн нийлбэр <m>a_1+a_n</m> болно. Иймд
+<md>S_n=\frac{(a_1+a_n)\,n}{2}=\frac{\big(2a_1+(n-1)d\big)\,n}{2}.</md>
+Эхний томьёо нь <q>эхний ба сүүлчийн гишүүний дундаж үржих гишүүдийн тоо</q>.</p>
+<p>Түгээмэл нийлбэрүүд: <m>1+2+\dots+n=\frac{n(n+1)}2</m>, <m>1+3+\dots+(2n-1)=n^2</m>, <m>2+4+\dots+2n=n(n+1)</m>.</p>
+
+<example xml:id="L20-ex1">
+  <statement><p>3-т хуваагддаг бүх гурван оронтой тооны нийлбэрийг ол. (integral.mn #4913)</p></statement>
+  <solution><p>102, 105, ..., 999: <m>n=\frac{999-102}3+1=300</m>. <m>S=\frac{(102+999)\cdot300}2=165150</m>.</p></solution>
+</example>
+<example xml:id="L20-ex2">
+  <statement><p>Эхний гишүүн нь 4, сүүлчийн гишүүн нь 60, бүх гишүүдийн нийлбэр 1280 байх арифметик прогресс хэдэн гишүүнтэй вэ? (integral.mn #6965)</p></statement>
+  <solution><p><m>\frac{(4+60)n}2=1280</m>, <m>32n=1280</m>, <m>n=40</m>.</p></solution>
+</example>
+</subsection>
+
+<subsection xml:id="L20-minmax">
+<title>Нийлбэрийн хамгийн их, бага утга</title>
+<p><m>S_n=\frac d2n^2+\left(a_1-\frac d2\right)n</m> нь <m>n</m>-ийн квадрат функц. Гэхдээ хамгийн хялбар арга: <m>a_1\lt0</m>, <m>d\gt0</m> бол <em>сөрөг гишүүд бүгдийг нэмсэн</em> үед <m>S_n</m> хамгийн бага. Үүний тулд <m>a_n\le0</m> байх хамгийн их <m>n</m>-г олно. (Эсрэгээр <m>a_1\gt0</m>, <m>d\lt0</m> бол эерэг гишүүдийг бүгдийг нь нэмэхэд хамгийн их.)</p>
+
+<example xml:id="L20-ex3">
+  <statement><p>Арифметик прогрессийн эхний гишүүн <m>-27</m>, ялгавар 5 бол <m>S_n</m>-ийн хамгийн бага утгыг ол. (integral.mn #11327, ЭЕШ 2007)</p></statement>
+  <solution><p><m>a_n=-27+5(n-1)\le0\iff n\le6.4</m>: <m>a_6=-2</m>, <m>a_7=3</m>. Хамгийн бага нь <m>S_6=\frac{(-27-2)\cdot6}2=-87</m>.</p></solution>
+</example>
+<example xml:id="L20-ex4">
+  <statement><p>Биет эхний секундэд 4.9 м, дараагийн секунд бүрт өмнөхөөсөө 9.8 м-ээр илүү зам туулдаг бол 4410 м өндрөөс хэдэн секундэд унах вэ? (integral.mn #2079)</p></statement>
+  <solution><p><m>S_n=\frac{(2\cdot4.9+9.8(n-1))n}2=4.9n^2=4410</m>, <m>n^2=900</m>, <m>n=30</m> с.</p></solution>
+</example>
+</subsection>
+
+<exercises xml:id="L20-hw">
+<title>Гэрийн даалгавар</title>
+<subexercises xml:id="L20-hw-test"><title>Тест</title>
+<exercise xml:id="L20-hw-1">
+  <statement><p><m>S_n=1+3+5+\dots+(2n-1)</m> нийлбэрийг ол. (integral.mn #7038)</p>
+  <p><ol marker="A." cols="4"><li><m>(n-1)^2</m></li><li><m>(n+1)^2</m></li><li><m>n^2</m></li><li><m>n(n+1)</m></li></ol></p></statement>
+  <hint><p><m>a_1=1</m>, <m>a_n=2n-1</m>.</p></hint>
+  <answer><p>C. <m>n^2</m></p></answer>
+  <solution><p><m>\frac{(1+2n-1)n}2=n^2</m>.</p></solution>
+</exercise>
+<exercise xml:id="L20-hw-2">
+  <statement><p>Арифметик прогрессийн ерөнхий гишүүн <m>a_n=4n+3</m> бол эхний 100 гишүүний нийлбэрийг ол. (integral.mn #6984)</p>
+  <p><ol marker="A." cols="4"><li><m>20000</m></li><li><m>20500</m></li><li><m>10250</m></li><li><m>20150</m></li></ol></p></statement>
+  <hint><p><m>a_1=7</m>, <m>a_{100}=403</m>.</p></hint>
+  <answer><p>B. <m>20500</m></p></answer>
+  <solution><p><m>\frac{(7+403)\cdot100}2=20500</m>.</p></solution>
+</exercise>
+<exercise xml:id="L20-hw-3">
+  <statement><p><m>S_n=2+4+6+\dots+2n</m> нийлбэрийг ол. (integral.mn #7037)</p>
+  <p><ol marker="A." cols="4"><li><m>n(n-1)</m></li><li><m>n(n+1)</m></li><li><m>\frac{n(n-1)}2</m></li><li><m>\frac{n(n+1)}2</m></li></ol></p></statement>
+  <hint><p><m>2(1+2+\dots+n)</m>.</p></hint>
+  <answer><p>B. <m>n(n+1)</m></p></answer>
+  <solution><p><m>\frac{(2+2n)n}2=n(n+1)</m>.</p></solution>
+</exercise>
+<exercise xml:id="L20-hw-4">
+  <statement><p>Арифметик прогрессийн <m>a_2=-6</m>, <m>a_5=48</m> бол <m>S_{10}</m>-ийг ол. (integral.mn #6998)</p>
+  <p><ol marker="A." cols="4"><li><m>570</m></li><li><m>600</m></li><li><m>602</m></li><li><m>640</m></li></ol></p></statement>
+  <hint><p><m>3d=54</m>.</p></hint>
+  <answer><p>A. <m>570</m></p></answer>
+  <solution><p><m>d=18</m>, <m>a_1=-24</m>, <m>S_{10}=\frac{(2\cdot(-24)+9\cdot18)\cdot10}2=5\cdot114=570</m>.</p></solution>
+</exercise>
+</subexercises>
+<subexercises xml:id="L20-hw-mid"><title>Дунд түвшний бодлого (бичиж бодох)</title>
+<exercise xml:id="L20-hw-5">
+  <statement><p>2007 тоог дараалсан 18 натурал тооны нийлбэрт задалж болох уу? Болох бол тэдгээрийн хамгийн ихийг ол. (integral.mn #4155, ЭЕШ 2007)</p></statement>
+  <hint><p>Тоонууд <m>a, a+1, \dots, a+17</m>.</p></hint>
+  <answer><p>Болно: <m>103+104+\dots+120</m>; хамгийн их нь 120.</p></answer>
+  <solution><p><m>S=\frac{(2a+17)\cdot18}2=18a+153=2007</m>, <m>a=103</m>. Хамгийн их <m>a+17=120</m>.</p></solution>
+</exercise>
+<exercise xml:id="L20-hw-6">
+  <statement><p>Өсөх арифметик прогрессийн <m>S_{20}=230</m>, <m>S_{45}-S_{20}=850</m> бол <m>S_{80}</m>-ийг ол. (integral.mn #6985)</p></statement>
+  <hint><p><m>a_1</m>, <m>d</m>-ээр систем зохио.</p></hint>
+  <answer><p><m>3320</m></p></answer>
+  <solution><p><m>10(2a_1+19d)=230</m>, <m>\frac{45}2(2a_1+44d)=1080</m>: <m>2a_1+19d=23</m>, <m>2a_1+44d=48</m>. <m>d=1</m>, <m>a_1=2</m>. <m>S_{80}=40(4+79)=3320</m>.</p></solution>
+</exercise>
+</subexercises>
+<subexercises xml:id="L20-hw-hard"><title>Хүнд бодлого (бичиж бодох)</title>
+<exercise xml:id="L20-hw-7">
+  <statement><p>Арифметик прогресс 20 гишүүнтэй. Тэгш дугаартай гишүүдийн нийлбэр 250, сондгой дугаартай гишүүдийнх 220 бол 10-р гишүүнийг ол. (integral.mn #2080)</p></statement>
+  <hint><p><m>(a_2-a_1)+(a_4-a_3)+\dots</m> нь <m>10d</m>.</p></hint>
+  <answer><p><m>a_{10}=22</m></p></answer>
+  <solution><p><m>10d=250-220</m>, <m>d=3</m>. <m>S_{20}=470=10(2a_1+57)</m>, <m>a_1=-5</m>. <m>a_{10}=-5+27=22</m>.</p></solution>
+</exercise>
+<exercise xml:id="L20-hw-8">
+  <statement><p>11-д хуваахад 9 үлдэгдэл өгдөг бүх гурван оронтой тооны нийлбэрийг ол. (integral.mn #4648)</p></statement>
+  <hint><p>Хамгийн бага нь <m>11\cdot9+9=108</m>.</p></hint>
+  <answer><p><m>45387</m></p></answer>
+  <solution><p>Тоонууд <m>11k+9</m>: <m>100\le11k+9\le999\iff9\le k\le90</m>. 108-аас 999 хүртэл, <m>n=82</m>. <m>S=\frac{(108+999)\cdot82}2=1107\cdot41=45387</m>.</p>
+  </solution>
+</exercise>
+</subexercises>
+</exercises>
+</section>
+
+<!-- ================================================================== -->
+<section xml:id="L21">
+<title>Арифметик прогрессийн чанарууд</title>
+
+<subsection xml:id="L21-props">
+<title>Дундаж ба тэгш хэмтэй гишүүд</title>
+<p><term>Чанар 1.</term> Гишүүн бүр хөршүүдийнхээ арифметик дундаж: <m>a_n=\dfrac{a_{n-1}+a_{n+1}}2</m>. Ерөнхийдөө <m>a_n=\dfrac{a_{n-k}+a_{n+k}}2</m>. Эсрэгээр <m>2b=a+c</m> бол <m>a, b, c</m> нь АП-ийн дараалсан гишүүд.</p>
+<p><term>Чанар 2.</term> <m>k+m=p+q</m> бол <m>a_k+a_m=a_p+a_q</m>. Тухайлбал <m>a_1+a_n=a_2+a_{n-1}=\dots</m>.</p>
+<p><term>Чанар 3.</term> Сондгой тооны гишүүний нийлбэр: <m>S_{2k-1}=(2k-1)\,a_k</m> (дунд гишүүн үржих гишүүдийн тоо).</p>
+<p>АП үүсгэх гурван тоог <m>a-d,\ a,\ a+d</m> гэж авбал нийлбэр нь <m>3a</m> болж тооцоо их хялбарчлагдана.</p>
+
+<example xml:id="L21-ex1">
+  <statement><p><m>\{a_n\}</m> арифметик прогрессийн <m>a_4+a_5=7</m> бол эхний 8 гишүүний нийлбэрийг ол. (integral.mn #4671)</p></statement>
+  <solution><p><m>S_8=\frac{(a_1+a_8)\cdot8}2=4(a_4+a_5)=28</m>.</p></solution>
+</example>
+<example xml:id="L21-ex2">
+  <statement><p>Арифметик прогресс үүсгэх гурван тооны нийлбэр 189, эхний гишүүн гурав дахиасаа 2 дахин их бол хамгийн бага тоог ол. (integral.mn #11311)</p></statement>
+  <solution><p><m>a-d, a, a+d</m>; <m>3a=189</m>, <m>a=63</m>. <m>63-d=2(63+d)</m>, <m>d=-21</m>. Тоонууд 84, 63, 42; хамгийн бага нь 42.</p></solution>
+</example>
+</subsection>
+
+<subsection xml:id="L21-sn">
+<title><m>S_n</m> ба <m>a_n</m>-ийн холбоо</title>
+<p><m>a_n=S_n-S_{n-1}</m> (<m>n\ge2</m>), <m>a_1=S_1</m>. Дараалал АП байх нь <m>S_n=An^2+Bn</m> (сул гишүүнгүй квадрат функц) байхтай тэнцүү; энэ үед <m>d=2A</m>.</p>
+
+<example xml:id="L21-ex3">
+  <statement><p>Арифметик прогрессийн <m>S_n=4n(n-2)</m> бол <m>a_n</m>-г ол. (integral.mn #7002)</p></statement>
+  <solution><p><m>a_n=S_n-S_{n-1}=4n^2-8n-4(n-1)^2+8(n-1)=8n-12</m>. (Шалгалт: <m>a_1=S_1=-4</m> ✓.)</p></solution>
+</example>
+<example xml:id="L21-ex4">
+  <statement><p><m>\lg x</m>, <m>\lg(x+6)</m>, <m>\lg(2x+7)</m> нь арифметик прогрессийн дараалсан гишүүд байх <m>x</m>-г ол. (integral.mn #7009)</p></statement>
+  <solution><p><m>2\lg(x+6)=\lg x+\lg(2x+7)\iff(x+6)^2=x(2x+7)</m>, <m>x\gt0</m>. <m>x^2-5x-36=0</m>, <m>x=9</m> (<m>x=-4</m> тохирохгүй).</p></solution>
+</example>
+</subsection>
+
+<exercises xml:id="L21-hw">
+<title>Гэрийн даалгавар</title>
+<subexercises xml:id="L21-hw-test"><title>Тест</title>
+<exercise xml:id="L21-hw-1">
+  <statement><p>Арифметик прогрессийн 9-р гишүүн 2 бол эхний 17 гишүүний нийлбэрийг ол. (integral.mn #12050)</p>
+  <p><ol marker="A." cols="5"><li><m>34</m></li><li><m>9\cdot17</m></li><li><m>18</m></li><li><m>0</m></li><li>олох боломжгүй</li></ol></p></statement>
+  <hint><p><m>S_{17}=17a_9</m>.</p></hint>
+  <answer><p>A. <m>34</m></p></answer>
+  <solution><p><m>S_{17}=17\cdot2=34</m>.</p></solution>
+</exercise>
+<exercise xml:id="L21-hw-2">
+  <statement><p><m>\{a_n\}</m> арифметик прогрессийн <m>a_3=2</m>, <m>a_{15}=23</m> бол <m>a_9</m>-г ол. (integral.mn #11930)</p>
+  <p><ol marker="A." cols="5"><li><m>12.5</m></li><li><m>10.5</m></li><li><m>25</m></li><li><m>15.5</m></li><li><m>14.25</m></li></ol></p></statement>
+  <hint><p>9 нь 3 ба 15-ын дундаж.</p></hint>
+  <answer><p>A. <m>12.5</m></p></answer>
+  <solution><p><m>a_9=\frac{a_3+a_{15}}2=12.5</m>.</p></solution>
+</exercise>
+<exercise xml:id="L21-hw-3">
+  <statement><p>Арифметик прогрессийн <m>a_5=8</m> бол эхний 9 гишүүний нийлбэрийг ол. (integral.mn #11724)</p>
+  <p><ol marker="A." cols="5"><li><m>45</m></li><li><m>50</m></li><li><m>72</m></li><li><m>80</m></li><li><m>90</m></li></ol></p></statement>
+  <hint><p><m>S_9=9a_5</m>.</p></hint>
+  <answer><p>C. <m>72</m></p></answer>
+  <solution><p><m>9\cdot8=72</m>.</p></solution>
+</exercise>
+<exercise xml:id="L21-hw-4">
+  <statement><p>Гүдгэр дөрвөн өнцөгтийн хамгийн бага өнцөг <m>18^\circ</m>, өнцгүүдийг бага өнцгөөс эхлэн цагийн зүүний дагуу бичихэд АП үүсгэнэ. Бага өнцгийн эсрэг өнцгийг ол. (integral.mn #11755)</p>
+  <p><ol marker="A." cols="5"><li><m>90^\circ</m></li><li><m>126^\circ</m></li><li><m>152^\circ</m></li><li><m>114^\circ</m></li><li><m>162^\circ</m></li></ol></p></statement>
+  <hint><p>Өнцгүүдийн нийлбэр <m>360^\circ</m>; эсрэг өнцөг нь 3 дахь гишүүн.</p></hint>
+  <answer><p>D. <m>114^\circ</m></p></answer>
+  <solution><p><m>4\cdot18+6d=360</m>, <m>d=48</m>. Өнцгүүд 18, 66, 114, 162; эсрэг өнцөг <m>114^\circ</m>.</p></solution>
+</exercise>
+</subexercises>
+<subexercises xml:id="L21-hw-mid"><title>Дунд түвшний бодлого (бичиж бодох)</title>
+<exercise xml:id="L21-hw-5">
+  <statement><p>Өсөх арифметик прогрессийн эхний гурван гишүүний нийлбэр 3, эхний гишүүний квадрат нь гуравдугаар гишүүнтэй тэнцүү бол 100-р гишүүнийг ол. (integral.mn #7021)</p></statement>
+  <hint><p><m>a_2=1</m>.</p></hint>
+  <answer><p><m>295</m></p></answer>
+  <solution><p><m>3a_2=3</m>, <m>a_2=1</m>. <m>(1-d)^2=1+d\iff d^2-3d=0</m>; өсөх тул <m>d=3</m>, <m>a_1=-2</m>. <m>a_{100}=-2+297=295</m>.</p></solution>
+</exercise>
+<exercise xml:id="L21-hw-6">
+  <statement><p>Хоёр арифметик прогресс <m>2; 7; 12; \dots</m> ба <m>3; 10; 17; \dots</m>-ийн давхцах эхний 50 гишүүний нийлбэрийг ол. (integral.mn #2108)</p></statement>
+  <hint><p>Давхцах эхний гишүүн 17, ялгавар <m>5\cdot7=35</m>.</p></hint>
+  <answer><p><m>43725</m></p></answer>
+  <solution><p>Нэг дэх нь <m>5k+2</m>, хоёр дахь нь <m>7m+3</m>; хамгийн бага давхцал 17. Давхцах гишүүд <m>17+35(j-1)</m>. <m>S_{50}=\frac{(2\cdot17+49\cdot35)\cdot50}2=25\cdot1749=43725</m>.</p></solution>
+</exercise>
+</subexercises>
+<subexercises xml:id="L21-hw-hard"><title>Хүнд бодлого (бичиж бодох)</title>
+<exercise xml:id="L21-hw-7">
+  <statement><p><m>x^3-3x^2-6x+a=0</m> тэгшитгэлийн шийдүүд арифметик прогрессийн дараалсан гишүүд бол <m>a</m> ба хамгийн их шийдийг ол. (integral.mn #11793)</p></statement>
+  <hint><p>Шийдүүд <m>m-t, m, m+t</m>; Виетийн теоремоор нийлбэр <m>3m=3</m>.</p></hint>
+  <answer><p>Шийдүүд <m>-2, 1, 4</m>; хамгийн их нь <m>4</m>, <m>a=8</m>.</p></answer>
+  <solution><p>Гуравдугаар зэргийн тэгшитгэлийн Виет: <m>x_1+x_2+x_3=3</m>, <m>x_1x_2+x_2x_3+x_3x_1=-6</m>, <m>x_1x_2x_3=-a</m>. <m>3m=3</m>, <m>m=1</m>. <m>(1-t)+(1+t)+(1-t^2)=3-t^2=-6</m>, <m>t=3</m>. Шийдүүд <m>-2, 1, 4</m>; <m>a=-(-2\cdot1\cdot4)=8</m>.</p></solution>
+</exercise>
+<exercise xml:id="L21-hw-8">
+  <statement><p><m>\sqrt{x+4}</m>, <m>\sqrt{5x}</m>, <m>\sqrt{9x+4}</m> гурван тоо арифметик прогрессийн дараалсан гурван гишүүн бол ялгаврыг ол. (integral.mn #11030, ЭЕШ 2015)</p></statement>
+  <hint><p><m>2\sqrt{5x}=\sqrt{x+4}+\sqrt{9x+4}</m>-ийг квадрат зэрэгт хоёр удаа дэвшүүл.</p></hint>
+  <answer><p><m>d=2</m> (<m>x=5</m>: 3, 5, 7)</p></answer>
+  <solution><p><m>20x=10x+8+2\sqrt{(x+4)(9x+4)}</m>, <m>5x-4=\sqrt{9x^2+40x+16}</m> (<m>5x\ge4</m>). <m>25x^2-40x+16=9x^2+40x+16</m>, <m>16x^2=80x</m>, <m>x=5</m> (<m>x=0</m> нь <m>5x\ge4</m>-ийг хангахгүй). Тоонууд 3, 5, 7.</p></solution>
+</exercise>
+</subexercises>
+</exercises>
+</section>
 </chapter>
