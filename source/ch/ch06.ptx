@@ -1,19 +1,331 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <chapter xml:id="ch06">
-  <title>Тэнцэтгэл биш</title>
-  <section xml:id="L13">
-    <title>Шугаман тэнцэтгэл биш ба систем</title>
-    <p><em>Бэлтгэгдэж байна.</em> Хичээл орох огноо: 2027-10-27.
-    Бодлогын эх сурвалж: <url href="https://integral.mn/problems/topics/8">integral.mn бодлогын сан</url>.</p>
-  </section>
-  <section xml:id="L14">
-    <title>Интервалын арга</title>
-    <p><em>Бэлтгэгдэж байна.</em> Хичээл орох огноо: 2027-10-29.
-    Бодлогын эх сурвалж: <url href="https://integral.mn/problems/topics/8">integral.mn бодлогын сан</url>.</p>
-  </section>
-  <section xml:id="L15">
-    <title>Модультай тэнцэтгэл биш</title>
-    <p><em>Бэлтгэгдэж байна.</em> Хичээл орох огноо: 2027-11-01.
-    Бодлогын эх сурвалж: <url href="https://integral.mn/problems/topics/8">integral.mn бодлогын сан</url>.</p>
-  </section>
+<title>Тэнцэтгэл биш</title>
+<introduction>
+  <p>Тэнцэтгэл биш ЭЕШ-ийн бараг бүх хувилбарт дангаараа, эсвэл функцийн тодорхойлогдох муж, параметртэй бодлогын алхам болж орж ирдэг. Энэ бүлэгт шугаман тэнцэтгэл биш ба систем, рационал тэнцэтгэл бишийг бодох <term>интервалын арга</term>, модультай тэнцэтгэл бишийг үзнэ. Бодлогууд <url href="https://integral.mn/problems/topics/8">integral.mn-ийн <q>Тэнцэтгэл биш</q></url> сэдвээс; сангаас олдоогүй хэсэгт <q>(зохиосон)</q> гэж тэмдэглэсэн бодлого нэмсэн.</p>
+</introduction>
+
+<!-- ================================================================== -->
+<section xml:id="L13">
+<title>Шугаман тэнцэтгэл биш ба систем</title>
+
+<subsection xml:id="L13-linear">
+<title>Тэнцэтгэл бишийн чанар, шугаман тэнцэтгэл биш</title>
+<p>Тэнцэтгэл бишийг тэнцүү чанартай хувиргахдаа дараах дүрмийг баримтална.
+<ul>
+  <li><p>Хоёр талд ижил тоо (илэрхийлэл) нэмж, хасаж болно: <m>a\lt b\iff a+c\lt b+c</m>. Иймд гишүүнийг тэмдгийг нь өөрчлөөд нөгөө тал руу шилжүүлж болно.</p></li>
+  <li><p><em>Эерэг</em> тоогоор үржүүлж, хуваахад тэмдэг хэвээр: <m>c\gt0</m> бол <m>a\lt b\iff ac\lt bc</m>.</p></li>
+  <li><p><em>Сөрөг</em> тоогоор үржүүлж, хуваахад тэмдэг <em>эсрэгээрээ эргэнэ</em>: <m>c\lt0</m> бол <m>a\lt b\iff ac\gt bc</m>.</p></li>
+  <li><p>Ижил чиглэлтэй тэнцэтгэл бишийг гишүүнчлэн нэмж болно: <m>a\lt b</m>, <m>c\lt d</m> бол <m>a+c\lt b+d</m>. Харин гишүүнчлэн <em>хасаж болохгүй</em>.</p></li>
+</ul></p>
+<p><m>ax\gt b</m> шугаман тэнцэтгэл биш: <m>a\gt0</m> бол <m>x\gt\frac ba</m>; <m>a\lt0</m> бол <m>x\lt\frac ba</m>; <m>a=0</m> бол <m>0\gt b</m> үнэн эсэхээс хамаарч шийд нь <m>\R</m> эсвэл хоосон олонлог.</p>
+<p><term>Хариуг завсраар бичих</term>: <m>x\gt3</m> нь <m>]3;+\infty[</m>, <m>x\le-1</m> нь <m>]-\infty;-1]</m>. Хаалт <m>[\,]</m> нь төгсгөлийн цэг орно, <m>]\,[</m> нь орохгүй гэсэн үг. ЭЕШ-ийн хувилбарт <m>(3;+\infty)</m> гэж бас бичдэг.</p>
+
+<example xml:id="L13-ex1">
+  <statement><p><m>-2(x+5)\lt-4</m> тэнцэтгэл бишийг бод. (integral.mn #5704)</p></statement>
+  <solution><p><m>-2</m>-д хуваахад тэмдэг эргэнэ: <m>x+5\gt2</m>, <m>x\gt-3</m>.</p></solution>
+</example>
+<example xml:id="L13-ex2">
+  <statement><p><m>(x-2)^2+3\gt(x+5)^2</m> тэнцэтгэл бишийн хамгийн их бүхэл шийдийг ол. (integral.mn #1435)</p></statement>
+  <solution><p>Задалбал <m>x^2-4x+7\gt x^2+10x+25</m>; <m>x^2</m> хураагдаж шугаман болно: <m>-14x\gt18</m>, <m>x\lt-\frac97\approx-1.29</m>. Хамгийн их бүхэл шийд <m>-2</m>.</p></solution>
+</example>
+</subsection>
+
+<subsection xml:id="L13-system">
+<title>Систем, олонлог, давхар тэнцэтгэл биш</title>
+<p><term>Систем</term> <m>\left\{\begin{array}{l}f(x)\gt0\\ g(x)\gt0\end{array}\right.</m>-ийн шийд нь тэнцэтгэл биш тус бүрийн шийдийн <em>огтлолцол</em> (<q>ба</q>). <term>Олонлог</term> (квадрат хаалт) <m>\left[\begin{array}{l}f(x)\gt0\\ g(x)\gt0\end{array}\right.</m>-ийн шийд нь <em>нэгдэл</em> (<q>эсвэл</q>).</p>
+<p>Тэнцэтгэл бишүүдийг тус тусад нь бодоод шийдийг тоон шулуун дээр нэг дор тэмдэглэх нь алдаа гаргахгүй хамгийн найдвартай арга.</p>
+<p><term>Давхар тэнцэтгэл биш</term> <m>A\lt B\lt C</m> нь <m>\left\{\begin{array}{l}A\lt B\\ B\lt C\end{array}\right.</m> систем. Хэрэв <m>x</m> зөвхөн дунд хэсэгт байвал гурван талд нь зэрэг үйлдэл хийж болно.</p>
+<p><term>Утгын мужийг үнэлэх</term>: <m>-3\lt x\lt5</m>, <m>-1\lt y\lt4</m> бол <m>x-y</m>-ийн мужийг олохдоо <m>x+(-y)</m> гэж үзнэ: <m>-4\lt-y\lt1</m> тул <m>-7\lt x-y\lt6</m>. Тэнцэтгэл бишийг шууд хасах нь буруу.</p>
+
+<example xml:id="L13-ex3">
+  <statement><p><m>-2x+1\lt3x+4\lt2(3x-4)</m> давхар тэнцэтгэл бишийг бод. (integral.mn #19583)</p></statement>
+  <solution><p><m>x</m> гурван хэсэгт байгаа тул систем болгоно: <m>-2x+1\lt3x+4\iff x\gt-\frac35</m>; <m>3x+4\lt6x-8\iff x\gt4</m>. Огтлолцол: <m>x\gt4</m>.</p></solution>
+</example>
+<example xml:id="L13-ex4">
+  <statement><p><m>-3\lt x\lt5</m>, <m>-1\lt y\lt4</m> бол <m>2x-3y</m>-ийн утгын мужийг ол. (integral.mn #11080)</p></statement>
+  <solution><p><m>-6\lt2x\lt10</m>, <m>-12\lt-3y\lt3</m>. Гишүүнчлэн нэмбэл <m>-18\lt2x-3y\lt13</m>.</p></solution>
+</example>
+</subsection>
+
+<exercises xml:id="L13-hw">
+<title>Гэрийн даалгавар</title>
+<subexercises xml:id="L13-hw-test"><title>Тест</title>
+<exercise xml:id="L13-hw-1">
+  <statement><p><m>\dfrac38x\gt(1.125+3)\cdot\dfrac4{11}</m> тэнцэтгэл бишийг бод. (integral.mn #11314)</p>
+  <p><ol marker="A." cols="5"><li><m>x\gt4</m></li><li><m>x\le4</m></li><li><m>x\gt4.5</m></li><li><m>x\lt4.5</m></li><li><m>x\ge4.5</m></li></ol></p></statement>
+  <hint><p>Баруун тал: <m>4.125\cdot\frac4{11}=\frac{33}8\cdot\frac4{11}</m>.</p></hint>
+  <answer><p>A. <m>x\gt4</m></p></answer>
+  <solution><p>Баруун тал <m>\frac{33}{8}\cdot\frac4{11}=\frac32</m>. <m>\frac38x\gt\frac32\iff x\gt4</m>.</p></solution>
+</exercise>
+<exercise xml:id="L13-hw-2">
+  <statement><p><m>\left\{\begin{array}{l}x^2-4\lt0\\ x+1\gt0\\ \frac12-x\gt0\end{array}\right.</m> системийг бод. (integral.mn #6219)</p>
+  <p><ol marker="A." cols="4"><li><m>\left[-\frac12;\frac23\right]</m></li><li><m>\left]-1;\frac12\right[</m></li><li><m>\left[0;\frac12\right]</m></li><li><m>[-1;1]</m></li></ol></p></statement>
+  <hint><p>Гурван шийдийн огтлолцлыг тоон шулуун дээр ол.</p></hint>
+  <answer><p>B. <m>\left]-1;\frac12\right[</m></p></answer>
+  <solution><p><m>-2\lt x\lt2</m>, <m>x\gt-1</m>, <m>x\lt\frac12</m>. Огтлолцол <m>-1\lt x\lt\frac12</m>.</p></solution>
+</exercise>
+<exercise xml:id="L13-hw-3">
+  <statement><p><m>-2\lt\dfrac15(x+7)\lt1</m> тэнцэтгэл биш биелэх завсрын дундаж цэгийг ол. (integral.mn #6106)</p>
+  <p><ol marker="A." cols="5"><li><m>-9.4</m></li><li><m>-9.3</m></li><li><m>-9.5</m></li><li><m>-9</m></li><li><m>-10</m></li></ol></p></statement>
+  <hint><p>Гурван хэсгийг 5-аар үржүүлээд 7-г хас.</p></hint>
+  <answer><p>C. <m>-9.5</m></p></answer>
+  <solution><p><m>-10\lt x+7\lt5</m>, <m>-17\lt x\lt-2</m>. Дундаж <m>\frac{-17-2}2=-9.5</m>.</p></solution>
+</exercise>
+<exercise xml:id="L13-hw-4">
+  <statement><p><m>\left\{\begin{array}{l}2x+10\lt1.5x+20\\ 3x+4\lt2x+16\end{array}\right.</m> системийн хамгийн их бүхэл шийдийг ол. (integral.mn #1516)</p>
+  <p><ol marker="A." cols="5"><li><m>10</m></li><li><m>11</m></li><li><m>12</m></li><li><m>19</m></li><li><m>20</m></li></ol></p></statement>
+  <hint><p>Тэнцэтгэл биш бүрийг бодоод огтлолцлыг ол.</p></hint>
+  <answer><p>B. <m>11</m></p></answer>
+  <solution><p><m>0.5x\lt10\iff x\lt20</m>; <m>x\lt12</m>. Огтлолцол <m>x\lt12</m>, хамгийн их бүхэл шийд <m>11</m>.</p></solution>
+</exercise>
+</subexercises>
+<subexercises xml:id="L13-hw-mid"><title>Дунд түвшний бодлого (бичиж бодох)</title>
+<exercise xml:id="L13-hw-5">
+  <statement><p>Бод. (integral.mn #11085)
+  <ol marker="a)">
+    <li><p><m>\left\{\begin{array}{l}2(1-x)\gt-6-x\\ 2x-3\gt-9\end{array}\right.</m></p></li>
+    <li><p><m>\left[\begin{array}{l}3(x-4)\le x-3\\ 6x-2(x+1)\lt10\end{array}\right.</m></p></li>
+    <li><p><m>x+9\le3-5x\le2(x-2)</m></p></li>
+  </ol></p></statement>
+  <hint><p>a) огтлолцол, b) нэгдэл, c) систем болгож бич.</p></hint>
+  <answer><p>a) <m>]-3;8[</m>; b) <m>]-\infty;4.5]</m>; c) шийдгүй.</p></answer>
+  <solution><p>a) <m>x\lt8</m> ба <m>x\gt-3</m>. b) <m>2x\le9\iff x\le4.5</m> эсвэл <m>4x\lt12\iff x\lt3</m>; нэгдэл <m>x\le4.5</m>. c) <m>6x\le-6\iff x\le-1</m> ба <m>7\le7x\iff x\ge1</m>: огтлолцол хоосон.</p></solution>
+</exercise>
+<exercise xml:id="L13-hw-6">
+  <statement><p><m>-1\lt x\lt2</m>, <m>1\lt y\lt3</m> бол <m>-\dfrac x5</m> ба <m>5x-3y</m> илэрхийллүүдийн утгын мужийг ол. (integral.mn #11081)</p></statement>
+  <hint><p>Сөрөг тоогоор үржүүлэхэд тэмдэг эргэнэ; <m>5x-3y=5x+(-3y)</m>.</p></hint>
+  <answer><p><m>-\frac25\lt-\frac x5\lt\frac15</m>; <m>-14\lt5x-3y\lt7</m>.</p></answer>
+  <solution><p><m>-\frac15</m>-ээр үржүүлбэл <m>\frac15\gt-\frac x5\gt-\frac25</m>. <m>-5\lt5x\lt10</m>, <m>-9\lt-3y\lt-3</m>; нэмбэл <m>-14\lt5x-3y\lt7</m>.</p></solution>
+</exercise>
+</subexercises>
+<subexercises xml:id="L13-hw-hard"><title>Хүнд бодлого (бичиж бодох)</title>
+<exercise xml:id="L13-hw-7">
+  <statement><p><m>a</m> параметрийн утга бүрийн хувьд <m>ax+1\gt x+a</m> тэнцэтгэл бишийг бод. (зохиосон)</p></statement>
+  <hint><p><m>(a-1)x\gt a-1</m> болгоод <m>a-1</m>-ийн тэмдгээр салга.</p></hint>
+  <answer><p><m>a\gt1</m>: <m>x\gt1</m>; <m>a\lt1</m>: <m>x\lt1</m>; <m>a=1</m>: шийдгүй.</p></answer>
+  <solution><p><m>(a-1)x\gt a-1</m>. <m>a-1\gt0</m> бол хуваахад <m>x\gt1</m>. <m>a-1\lt0</m> бол тэмдэг эргэж <m>x\lt1</m>. <m>a=1</m> бол <m>0\gt0</m> худал, шийдгүй.</p></solution>
+</exercise>
+<exercise xml:id="L13-hw-8">
+  <statement><p>Бод: <m>\left\{\begin{array}{l}\dfrac x8-\dfrac{5x-4}{12}\lt\dfrac{x-2}6-\dfrac{x+1}3-\dfrac{3x}4+6\\[2mm] x-\dfrac{x-1}2-\dfrac{x+2}3\gt\dfrac{x-3}4\end{array}\right.</m> (integral.mn #1517)</p></statement>
+  <hint><p>Эхнийхийг 24-өөр, хоёр дахийг 12-оор үржүүл.</p></hint>
+  <answer><p><m>x\lt7</m></p></answer>
+  <solution><p>1) <m>3x-2(5x-4)\lt4(x-2)-8(x+1)-18x+144</m>: <m>-7x+8\lt-22x+128</m>, <m>15x\lt120</m>, <m>x\lt8</m>. 2) <m>12x-6(x-1)-4(x+2)\gt3(x-3)</m>: <m>2x-2\gt3x-9</m>, <m>x\lt7</m>. Огтлолцол <m>x\lt7</m>.</p></solution>
+</exercise>
+</subexercises>
+</exercises>
+</section>
+
+<!-- ================================================================== -->
+<section xml:id="L14">
+<title>Интервалын арга</title>
+
+<subsection xml:id="L14-method">
+<title>Олон гишүүнтийн тэнцэтгэл биш</title>
+<p><m>P(x)=(x-x_1)(x-x_2)\cdots(x-x_n)\gt0</m> хэлбэрийн тэнцэтгэл бишийг бодох <term>интервалын арга</term>:
+<ol>
+  <li><p>Бүх гишүүнийг нэг тал руу шилжүүлж, нөгөө талд 0 үлдээ.</p></li>
+  <li><p>Үржигдэхүүнд задал; ахлах коэффициент сөрөг үржигдэхүүнийг (жишээ нь <m>(2-x)</m>) <m>-1</m> гаргаж <m>(x-2)</m> болго.</p></li>
+  <li><p>Тэг болгох цэгүүдийг тоон шулуун дээр тэмдэглэ.</p></li>
+  <li><p>Хамгийн баруун завсарт тэмдэг <q>+</q>. Цэг давах бүрт тэмдэг солигдоно; харин <em>тэгш зэрэгтэй</em> (<m>(x-a)^2</m>, <m>(x-a)^4</m>) цэгт тэмдэг <em>солигдохгүй</em>.</p></li>
+  <li><p>Хэрэгтэй тэмдэгтэй завсруудыг сонго. Сул тэнцэтгэл бишид (<m>\ge</m>, <m>\le</m>) тэг цэгүүд орно.</p></li>
+</ol>
+Үргэлж эерэг үржигдэхүүнийг (<m>x^2+1</m>, <m>x^2+x+1</m> зэрэг <m>D\lt0</m>, <m>a\gt0</m>) зүгээр орхиж болно.</p>
+
+<example xml:id="L14-ex1">
+  <statement><p><m>(x^3-1)(x^4-16)\lt0</m> тэнцэтгэл бишийг бод. (integral.mn #1441)</p></statement>
+  <solution><p><m>x^3-1=(x-1)(x^2+x+1)</m>, <m>x^4-16=(x-2)(x+2)(x^2+4)</m>. Эерэг хүчин зүйлийг орхивол <m>(x-1)(x-2)(x+2)\lt0</m>. Цэгүүд <m>-2, 1, 2</m>; тэмдэг баруунаас: <m>+,-,+,-</m>. Хариу: <m>]-\infty;-2[\,\cup\,]1;2[</m>.</p></solution>
+</example>
+<example xml:id="L14-ex2">
+  <statement><p><m>(x^2-4)(x+2)(x-4)\le0</m> хэдэн бүхэл шийдтэй вэ? (integral.mn #14649)</p></statement>
+  <solution><p><m>(x-2)(x+2)^2(x-4)\le0</m>. <m>x=-2</m> цэгт тэмдэг солигдохгүй (квадрат). <m>(x-2)(x-4)\le0\iff2\le x\le4</m>, нэмээд <m>x=-2</m> (тэг болгоно). Бүхэл шийд <m>-2, 2, 3, 4</m>: 4 ширхэг.</p></solution>
+</example>
+</subsection>
+
+<subsection xml:id="L14-rational">
+<title>Рационал тэнцэтгэл биш</title>
+<p><m>\dfrac{P(x)}{Q(x)}\gt0\iff P(x)Q(x)\gt0</m>, учир нь бутархай ба үржвэрийн тэмдэг ижил. Сул тэнцэтгэл бишид <m>\dfrac{P}{Q}\ge0\iff\left\{\begin{array}{l}PQ\ge0\\ Q\ne0\end{array}\right.</m>: <em>хуваарийн тэгийг үргэлж хасна</em>.</p>
+<p>Анхаарах алдаа: <m>\dfrac2{x-1}\gt\dfrac17</m>-ийг <m>(x-1)</m>-ээр үржүүлж болохгүй, учир нь түүний тэмдэг мэдэгдэхгүй. Үргэлж нэг тал руу шилжүүлж ерөнхий хуваарьт оруул.</p>
+
+<example xml:id="L14-ex3">
+  <statement><p><m>\dfrac{(x-2)(x+3)}{1+x}\ge0</m> тэнцэтгэл бишийг бод. (integral.mn #13749)</p></statement>
+  <solution><p>Цэгүүд <m>-3, -1, 2</m>; тэмдэг баруунаас <m>+,-,+,-</m>. Эерэг завсрууд <m>]-3;-1[</m>, <m>]2;+\infty[</m>. Тоологчийн тэгүүд <m>-3</m>, <m>2</m> орно, хуваарийн тэг <m>-1</m> орохгүй: <m>[-3;-1[\,\cup\,[2;+\infty[</m>.</p></solution>
+</example>
+<example xml:id="L14-ex4">
+  <statement><p><m>\dfrac{2}{x-1}\gt\dfrac{1}{7}</m> тэнцэтгэл бишийн шийдийн олонлогийг ол. (integral.mn #12044)</p></statement>
+  <solution><p><m>\dfrac2{x-1}-\dfrac17=\dfrac{14-(x-1)}{7(x-1)}=\dfrac{15-x}{7(x-1)}\gt0\iff\dfrac{x-15}{x-1}\lt0</m>. Хариу <m>]1;15[</m>.</p></solution>
+</example>
+</subsection>
+
+<exercises xml:id="L14-hw">
+<title>Гэрийн даалгавар</title>
+<subexercises xml:id="L14-hw-test"><title>Тест</title>
+<exercise xml:id="L14-hw-1">
+  <statement><p><m>\dfrac{(x-3)(2x-3)}{x+5}\le0</m> тэнцэтгэл бишийг бод. (integral.mn #11161, ЭЕШ 2011)</p>
+  <p><ol marker="A." cols="2"><li><m>]-\infty;-5]\cup\left[\frac32;3\right]</m></li><li><m>]-\infty;-5[\,\cup\left[\frac32;3\right]</m></li><li><m>\left]-5;\frac32\right]\cup[3;+\infty[</m></li><li><m>\left[-5;\frac32\right]\cup[3;+\infty[</m></li><li>Шийдгүй</li></ol></p></statement>
+  <hint><p>Цэгүүд <m>-5, \frac32, 3</m>; <m>-5</m> нь хуваарийн тэг.</p></hint>
+  <answer><p>B</p></answer>
+  <solution><p>Тэмдэг баруунаас <m>+,-,+,-</m>. Сөрөг: <m>x\lt-5</m> ба <m>\frac32\lt x\lt3</m>. Тоологчийн тэгүүдийг нэмж, <m>-5</m>-ийг хасна.</p></solution>
+</exercise>
+<exercise xml:id="L14-hw-2">
+  <statement><p><m>\dfrac2x\ge1</m> тэнцэтгэл бишийг бод. (integral.mn #11769)</p>
+  <p><ol marker="A." cols="5"><li><m>(-\infty;2)</m></li><li><m>(0;2]</m></li><li><m>[2;+\infty)</m></li><li><m>(-\infty;0)\cup[2;+\infty)</m></li><li><m>(0;2)</m></li></ol></p></statement>
+  <hint><p><m>\frac{2-x}{x}\ge0</m>.</p></hint>
+  <answer><p>B. <m>(0;2]</m></p></answer>
+  <solution><p><m>\frac{2-x}x\ge0\iff\frac{x-2}x\le0</m>: <m>0\lt x\le2</m>.</p></solution>
+</exercise>
+<exercise xml:id="L14-hw-3">
+  <statement><p><m>(x^2-9)(x+2)(x+3)\le0</m> тэнцэтгэл биш хэдэн бүхэл шийдтэй вэ? (integral.mn #13028)</p>
+  <p><ol marker="A." cols="5"><li><m>1</m></li><li><m>2</m></li><li><m>3</m></li><li><m>7</m></li><li><m>9</m></li></ol></p></statement>
+  <hint><p><m>(x-3)(x+3)^2(x+2)\le0</m>.</p></hint>
+  <answer><p>D. <m>7</m></p></answer>
+  <solution><p><m>(x-3)(x+2)\le0\iff-2\le x\le3</m> (6 бүхэл тоо), нэмээд <m>x=-3</m>. Нийт 7.</p></solution>
+</exercise>
+<exercise xml:id="L14-hw-4">
+  <statement><p><m>\dfrac{(2-x)^2}{x+3}\ge0</m> тэнцэтгэл бишийн хамгийн бага бүхэл шийдийг ол. (integral.mn #12204)</p>
+  <p><ol marker="A." cols="5"><li><m>0</m></li><li><m>-1</m></li><li><m>-2</m></li><li><m>1</m></li><li><m>2</m></li></ol></p></statement>
+  <hint><p>Тоологч үргэлж <m>\ge0</m>.</p></hint>
+  <answer><p>C. <m>-2</m></p></answer>
+  <solution><p><m>x\gt-3</m> бүх цэгт (мөн <m>x=2</m>-т) биелнэ. Хамгийн бага бүхэл шийд <m>-2</m>.</p></solution>
+</exercise>
+</subexercises>
+<subexercises xml:id="L14-hw-mid"><title>Дунд түвшний бодлого (бичиж бодох)</title>
+<exercise xml:id="L14-hw-5">
+  <statement><p><m>P(x)=x^3-5x^2+2x+8</m> байв. a) <m>P(x)=0</m> тэгшитгэлийг бод. b) <m>P(x)\le0</m> тэнцэтгэл бишийг бод. (integral.mn #10443)</p></statement>
+  <hint><p>8-ын хуваагчдаас язгуур хай: <m>P(-1)</m>.</p></hint>
+  <answer><p>a) <m>-1, 2, 4</m>; b) <m>]-\infty;-1]\cup[2;4]</m>.</p></answer>
+  <solution><p><m>P(-1)=-1-5-2+8=0</m>. Хуваавал <m>P(x)=(x+1)(x^2-6x+8)=(x+1)(x-2)(x-4)</m>. Тэмдэг баруунаас <m>+,-,+,-</m>.</p></solution>
+</exercise>
+<exercise xml:id="L14-hw-6">
+  <statement><p><m>\dfrac1x-\dfrac1{x-1}\lt1</m> тэнцэтгэл бишийг бод. (integral.mn #12299)</p></statement>
+  <hint><p>Ерөнхий хуваарь <m>x(x-1)</m>; тоологч <m>D\lt0</m> болно.</p></hint>
+  <answer><p><m>]-\infty;0[\,\cup\,]1;+\infty[</m></p></answer>
+  <solution><p><m>\frac{(x-1)-x-x(x-1)}{x(x-1)}\lt0\iff\frac{-(x^2-x+1)}{x(x-1)}\lt0\iff\frac{x^2-x+1}{x(x-1)}\gt0</m>. <m>x^2-x+1\gt0</m> үргэлж, тэгэхээр <m>x(x-1)\gt0</m>.</p></solution>
+</exercise>
+</subexercises>
+<subexercises xml:id="L14-hw-hard"><title>Хүнд бодлого (бичиж бодох)</title>
+<exercise xml:id="L14-hw-7">
+  <statement><p><m>\dfrac{1}{5-x}+\dfrac{2}{1+x}\lt1</m> тэнцэтгэл бишийн хамгийн бага эерэг бүхэл шийдийг ол. (integral.mn #12758)</p></statement>
+  <hint><p>Бүгдийг нэг тал руу шилжүүлээд тоологчийг задал.</p></hint>
+  <answer><p><m>6</m> (шийд <m>]-\infty;-1[\,\cup\,]2;3[\,\cup\,]5;+\infty[</m>).</p></answer>
+  <solution><p><m>\frac{(1+x)+2(5-x)-(5-x)(1+x)}{(5-x)(1+x)}\lt0</m>. Тоологч <m>11-x-(5+4x-x^2)=x^2-5x+6=(x-2)(x-3)</m>. Хуваарь <m>-(x-5)(x+1)</m> тул <m>\frac{(x-2)(x-3)}{(x-5)(x+1)}\gt0</m>. Цэгүүд <m>-1, 2, 3, 5</m>: <m>]-\infty;-1[\,\cup\,]2;3[\,\cup\,]5;+\infty[</m>. <m>]2;3[</m>-д бүхэл тоо алга, тэгэхээр хамгийн бага эерэг бүхэл шийд <m>6</m>.</p></solution>
+</exercise>
+<exercise xml:id="L14-hw-8">
+  <statement><p><m>\left\{\begin{array}{l}\dfrac{2x+23}{x+3}\lt5\\ (4-x)(x+6)\le16\end{array}\right.</m> системийг бод. (integral.mn #6196)</p></statement>
+  <hint><p>Эхнийх: <m>\frac{8-3x}{x+3}\lt0</m>. Хоёр дахь: <m>x^2+2x-8\ge0</m>.</p></hint>
+  <answer><p><m>]-\infty;-4]\cup\left]\frac83;+\infty\right[</m></p></answer>
+  <solution><p>1) <m>\frac{2x+23-5x-15}{x+3}=\frac{8-3x}{x+3}\lt0\iff\frac{3x-8}{x+3}\gt0</m>: <m>x\lt-3</m> эсвэл <m>x\gt\frac83</m>. 2) <m>24-2x-x^2\le16\iff(x+4)(x-2)\ge0</m>: <m>x\le-4</m> эсвэл <m>x\ge2</m>. Огтлолцол <m>x\le-4</m> эсвэл <m>x\gt\frac83</m>.</p></solution>
+</exercise>
+</subexercises>
+</exercises>
+</section>
+
+<!-- ================================================================== -->
+<section xml:id="L15">
+<title>Модультай тэнцэтгэл биш</title>
+
+<subsection xml:id="L15-basic">
+<title>Үндсэн хэлбэрүүд</title>
+<p><m>|x-a|</m> нь тоон шулуун дээрх <m>x</m> ба <m>a</m> цэгийн хоорондох зай. Иймд (<m>b\gt0</m>):
+<ul>
+  <li><p><m>|x-a|\lt b\iff a-b\lt x\lt a+b</m> (<m>a</m>-аас <m>b</m>-ээс бага зайтай цэгүүд);</p></li>
+  <li><p><m>|x-a|\gt b\iff x\lt a-b</m> эсвэл <m>x\gt a+b</m>.</p></li>
+</ul>
+Баруун тал нь илэрхийлэл байхад ч ижил:
+<md>|f|\lt g\iff -g\lt f\lt g,\qquad |f|\gt g\iff\left[\begin{array}{l}f\gt g\\ f\lt-g\end{array}\right.</md>
+Хоёр тал модультай бол квадрат зэрэгт дэвшүүлнэ: <m>|f|\le|g|\iff f^2\le g^2\iff(f-g)(f+g)\le0</m>.</p>
+
+<example xml:id="L15-ex1">
+  <statement><p><m>|4x+1|\lt3</m> тэнцэтгэл бишийг бод. (integral.mn #2977)</p></statement>
+  <solution><p><m>-3\lt4x+1\lt3</m>, <m>-4\lt4x\lt2</m>, <m>-1\lt x\lt\frac12</m>.</p></solution>
+</example>
+<example xml:id="L15-ex2">
+  <statement><p><m>\dfrac{3}{1+|x+3|}\lt1</m> тэнцэтгэл бишийг бод. (integral.mn #12383)</p></statement>
+  <solution><p>Хуваарь эерэг тул үржүүлж болно: <m>3\lt1+|x+3|\iff|x+3|\gt2</m>. <m>x+3\gt2</m> эсвэл <m>x+3\lt-2</m>: <m>]-\infty;-5[\,\cup\,]-1;+\infty[</m>.</p></solution>
+</example>
+</subsection>
+
+<subsection xml:id="L15-intervals">
+<title>Хэд хэдэн модультай: завсарт хуваах арга</title>
+<p>Олон модуль байвал модуль доторх илэрхийлэл бүрийг тэг болгох цэгүүдээр тоон шулууныг завсруудад хуваана. Завсар бүрт модуль бүрийн тэмдэг тодорхой болж, модулийг тайлж бодно. Олдсон шийдийг <em>тухайн завсартай огтлолцуулах</em>-ыг мартаж болохгүй. Эцэст нь завсар бүрийн хариуг нэгтгэнэ.</p>
+
+<example xml:id="L15-ex3">
+  <statement><p><m>|x-4|\lt3x</m> тэнцэтгэл бишийг бод. (integral.mn #11088)</p></statement>
+  <solution><p><m>-3x\lt x-4\lt3x</m>. Зүүн тал: <m>4\lt4x\iff x\gt1</m>; баруун тал: <m>-4\lt2x\iff x\gt-2</m>. Хариу <m>x\gt1</m>. (<m>3x\le0</m> үед шийд байхгүй нь автоматаар тусгагдсан.)</p></solution>
+</example>
+<example xml:id="L15-ex4">
+  <statement><p><m>|x-1|+2|x-3|\le11</m> тэнцэтгэл бишийг бод. (integral.mn #11088)</p></statement>
+  <solution><p>Цэгүүд 1, 3.
+  <ul>
+    <li><p><m>x\lt1</m>: <m>1-x+6-2x\le11\iff x\ge-\frac43</m>; <m>\left[-\frac43;1\right[</m>.</p></li>
+    <li><p><m>1\le x\lt3</m>: <m>x-1+6-2x\le11\iff x\ge-6</m>; бүх завсар <m>[1;3[</m>.</p></li>
+    <li><p><m>x\ge3</m>: <m>x-1+2x-6\le11\iff x\le6</m>; <m>[3;6]</m>.</p></li>
+  </ul>
+  Нэгтгэвэл <m>\left[-\frac43;6\right]</m>.</p></solution>
+</example>
+</subsection>
+
+<exercises xml:id="L15-hw">
+<title>Гэрийн даалгавар</title>
+<subexercises xml:id="L15-hw-test"><title>Тест</title>
+<exercise xml:id="L15-hw-1">
+  <statement><p><m>|x-5|\lt3</m> тэнцэтгэл бишийг бод. (integral.mn #11255)</p>
+  <p><ol marker="A." cols="5"><li><m>]-2;8[</m></li><li><m>]-8;2[</m></li><li><m>]2;8[</m></li><li><m>]-\infty;8[</m></li><li><m>]2;+\infty[</m></li></ol></p></statement>
+  <hint><p>5-аас 3-аас бага зайтай цэгүүд.</p></hint>
+  <answer><p>C. <m>]2;8[</m></p></answer>
+  <solution><p><m>-3\lt x-5\lt3\iff2\lt x\lt8</m>.</p></solution>
+</exercise>
+<exercise xml:id="L15-hw-2">
+  <statement><p><m>|5x-3|\lt1</m> тэнцэтгэл бишийг бод. (integral.mn #11723)</p>
+  <p><ol marker="A." cols="5"><li><m>]-0.8;0.8[</m></li><li><m>]0.4;1[</m></li><li><m>]0.2;0.8[</m></li><li><m>]0.4;0.8[</m></li><li><m>]0.6;0.8[</m></li></ol></p></statement>
+  <hint><p><m>-1\lt5x-3\lt1</m>.</p></hint>
+  <answer><p>D. <m>]0.4;0.8[</m></p></answer>
+  <solution><p><m>2\lt5x\lt4\iff0.4\lt x\lt0.8</m>.</p></solution>
+</exercise>
+<exercise xml:id="L15-hw-3">
+  <statement><p><m>|x-4|\gt3</m> тэнцэтгэл бишийг бод. (integral.mn #11089)</p>
+  <p><ol marker="A." cols="3"><li><m>]1;7[</m></li><li><m>]-\infty;1[\,\cup\,]7;+\infty[</m></li><li><m>]7;+\infty[</m></li><li><m>]-\infty;-1[\,\cup\,]7;+\infty[</m></li><li><m>]-7;-1[</m></li></ol></p></statement>
+  <hint><p><m>x-4\gt3</m> эсвэл <m>x-4\lt-3</m>.</p></hint>
+  <answer><p>B</p></answer>
+  <solution><p><m>x\gt7</m> эсвэл <m>x\lt1</m>.</p></solution>
+</exercise>
+<exercise xml:id="L15-hw-4">
+  <statement><p><m>\left\{\begin{array}{l}|x|\ge1\\ |x-1|\lt3\end{array}\right.</m> системийн бүхэл шийдийн тоог ол. (integral.mn #1526)</p>
+  <p><ol marker="A." cols="5"><li><m>3</m></li><li><m>4</m></li><li><m>5</m></li><li><m>6</m></li><li><m>7</m></li></ol></p></statement>
+  <hint><p>Хоёр дахь нь <m>-2\lt x\lt4</m>.</p></hint>
+  <answer><p>B. <m>4</m></p></answer>
+  <solution><p>Шийд <m>]-2;-1]\cup[1;4[</m>; бүхэл шийд <m>-1, 1, 2, 3</m>.</p></solution>
+</exercise>
+</subexercises>
+<subexercises xml:id="L15-hw-mid"><title>Дунд түвшний бодлого (бичиж бодох)</title>
+<exercise xml:id="L15-hw-5">
+  <statement><p><m>3|x+1|\lt x+5</m> тэнцэтгэл бишийг бод. (integral.mn #11089)</p></statement>
+  <hint><p><m>-(x+5)\lt3(x+1)\lt x+5</m>.</p></hint>
+  <answer><p><m>]-2;1[</m></p></answer>
+  <solution><p><m>3x+3\lt x+5\iff x\lt1</m>; <m>3x+3\gt-x-5\iff x\gt-2</m>.</p></solution>
+</exercise>
+<exercise xml:id="L15-hw-6">
+  <statement><p><m>|x-5|\le\dfrac23|x|+1</m> тэнцэтгэл бишийг бод. (integral.mn #11089)</p></statement>
+  <hint><p>Цэгүүд 0 ба 5-аар гурван завсарт хуваа.</p></hint>
+  <answer><p><m>\left[\frac{12}5;18\right]</m></p></answer>
+  <solution><p><m>x\lt0</m>: <m>5-x\le-\frac23x+1\iff x\ge12</m>, завсартай огтлолцохгүй. <m>0\le x\lt5</m>: <m>5-x\le\frac23x+1\iff x\ge\frac{12}5</m>; <m>\left[\frac{12}5;5\right[</m>. <m>x\ge5</m>: <m>x-5\le\frac23x+1\iff x\le18</m>; <m>[5;18]</m>. Нэгтгэвэл <m>\left[\frac{12}5;18\right]</m>.</p></solution>
+</exercise>
+</subexercises>
+<subexercises xml:id="L15-hw-hard"><title>Хүнд бодлого (бичиж бодох)</title>
+<exercise xml:id="L15-hw-7">
+  <statement><p><m>|2x+1|+|3x+2|\le5x+3</m> тэнцэтгэл бишийг бод. (integral.mn #17292)</p></statement>
+  <hint><p>Цэгүүд <m>-\frac23</m>, <m>-\frac12</m>. Эсвэл: зүүн тал <m>\ge|(2x+1)+(3x+2)|</m>.</p></hint>
+  <answer><p><m>\left[-\frac12;+\infty\right[</m></p></answer>
+  <solution><p><m>x\ge-\frac12</m>: хоёр модуль эерэг, <m>5x+3\le5x+3</m> үргэлж үнэн. <m>-\frac23\le x\lt-\frac12</m>: <m>-2x-1+3x+2=x+1\le5x+3\iff x\ge-\frac12</m>, шийдгүй. <m>x\lt-\frac23</m>: <m>-5x-3\le5x+3\iff x\ge-\frac35</m>, шийдгүй. Хариу <m>x\ge-\frac12</m>.</p>
+  <p>Өөр арга: <m>|a|+|b|\ge|a+b|=|5x+3|\ge5x+3</m>. Тэнцэтгэл биелэх нь <m>a, b\ge0</m> ба <m>5x+3\ge0</m> үед л.</p></solution>
+</exercise>
+<exercise xml:id="L15-hw-8">
+  <statement><p><m>|x^2-4|-|9-x^2|\ge5</m> тэнцэтгэл бишийг бод. (integral.mn #1543)</p></statement>
+  <hint><p><m>t=x^2\ge0</m> гэж <m>|t-4|-|t-9|\ge5</m> бод.</p></hint>
+  <answer><p><m>]-\infty;-3]\cup[3;+\infty[</m></p></answer>
+  <solution><p><m>t=x^2</m>. <m>|t-4|-|t-9|</m> нь <m>t</m> цэгээс 4 ба 9 хүртэлх зайн ялгавар бөгөөд хамгийн ихдээ <m>9-4=5</m>, энэ нь <m>t\ge9</m> үед биелнэ. (Шалгалт: <m>t\lt4</m> үед <m>-5</m>; <m>4\le t\lt9</m> үед <m>2t-13\lt5</m>.) Иймд <m>x^2\ge9</m>, <m>|x|\ge3</m>.</p></solution>
+</exercise>
+</subexercises>
+</exercises>
+</section>
 </chapter>
