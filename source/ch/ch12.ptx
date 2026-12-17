@@ -1,19 +1,312 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <chapter xml:id="ch12">
-  <title>Косинусын теорем</title>
-  <section xml:id="L31">
-    <title>Косинусын теорем (Пифагорын теоремын ерөнхийлөл)</title>
-    <p><em>Бэлтгэгдэж байна.</em> Хичээл орох огноо: 2027-12-08.
-    Бодлогын эх сурвалж: <url href="https://integral.mn/problems/topics/15">integral.mn бодлогын сан</url>.</p>
-  </section>
-  <section xml:id="L32">
-    <title>Медиан, биссектрисийн урт</title>
-    <p><em>Бэлтгэгдэж байна.</em> Хичээл орох огноо: 2027-12-10.
-    Бодлогын эх сурвалж: <url href="https://integral.mn/problems/topics/15">integral.mn бодлогын сан</url>.</p>
-  </section>
-  <section xml:id="L33">
-    <title>Синус, косинусын теорем хамт</title>
-    <p><em>Бэлтгэгдэж байна.</em> Хичээл орох огноо: 2027-12-13.
-    Бодлогын эх сурвалж: <url href="https://integral.mn/problems/topics/15">integral.mn бодлогын сан</url>.</p>
-  </section>
+<title>Косинусын теорем</title>
+<introduction>
+  <p>Косинусын теорем нь Пифагорын теоремыг дурын гурвалжинд ерөнхийлсөн хэлбэр бөгөөд <em>гурван тал</em> эсвэл <em>хоёр тал ба хоорондох өнцөг</em> мэдэгдэх үед хэрэглэгдэнэ. Медиан, биссектрисийн уртын томьёо, параллелограммын диагоналийн чанар бүгд эндээс гарна. Бодлогууд <url href="https://integral.mn/problems/topics/15">integral.mn-ийн <q>Гурвалжин</q></url> сэдвээс; сангаас олдоогүй хэсэгт <q>(зохиосон)</q> гэж тэмдэглэсэн.</p>
+</introduction>
+
+<!-- ================================================================== -->
+<section xml:id="L31">
+<title>Косинусын теорем (Пифагорын теоремын ерөнхийлөл)</title>
+
+<subsection xml:id="L31-thm">
+<title>Теорем ба гурвалжин бодох</title>
+<p><term>Теорем.</term> Гурвалжны талын квадрат нь нөгөө хоёр талын квадратуудын нийлбэрээс тэдгээрийн хоорондох өнцгийн косинусаар үржүүлсэн хоёрчилсан үржвэрийг хассантай тэнцүү:
+<md>c^2=a^2+b^2-2ab\cos\gamma.</md>
+<m>\gamma=90^\circ</m> үед <m>\cos\gamma=0</m> тул Пифагорын теорем гарна.</p>
+<p><term>Баталгаа (санаа).</term> <m>\vec c=\vec a-\vec b</m> гэж векторын квадратыг задлах; эсвэл <m>A</m>-аас <m>BC</m> руу өндөр буулгаж хоёр тэгш өнцөгт гурвалжинд Пифагорын теорем хэрэглэх.</p>
+<p>Хэрэглэх үе: <em>хоёр тал ба хоорондох өнцөг</em> өгвөл гурав дахь тал; <em>гурван тал</em> өгвөл өнцөг: <m>\cos\gamma=\dfrac{a^2+b^2-c^2}{2ab}</m>. Мохоо өнцөг (<m>120^\circ</m>) үед <m>-2ab\cos\gamma=+ab</m> болж нэмэгдэнэ.</p>
+
+<example xml:id="L31-ex1">
+  <statement><p><m>AB=3</m>, <m>AC=8</m>, <m>\angle A=60^\circ</m> бол <m>BC</m>-г ол. (integral.mn #11244, ЭЕШ 2015)</p></statement>
+  <solution><p><m>BC^2=9+64-2\cdot3\cdot8\cdot\frac12=49</m>, <m>BC=7</m>.</p></solution>
+</example>
+<example xml:id="L31-ex2">
+  <statement><p><m>AB=3</m>, <m>BC=7</m>, <m>\angle BAC=120^\circ</m> бол <m>AC</m>-г ол. (integral.mn #11643)</p></statement>
+  <solution><p><m>BC</m> нь <m>A</m>-гийн эсрэг: <m>49=9+x^2-2\cdot3x\cdot\left(-\frac12\right)=9+x^2+3x</m>. <m>x^2+3x-40=0</m>, <m>x=5</m>.</p></solution>
+</example>
+</subsection>
+
+<subsection xml:id="L31-shape">
+<title>Гурвалжны хэлбэр тогтоох</title>
+<p><m>c</m> нь хамгийн урт тал бол <m>\gamma</m> хамгийн их өнцөг ба <m>\cos\gamma</m>-ийн тэмдэг нь <m>a^2+b^2-c^2</m>-ийнхтэй ижил:
+<ul>
+  <li><p><m>c^2\lt a^2+b^2</m>: хурц өнцөгт;</p></li>
+  <li><p><m>c^2=a^2+b^2</m>: тэгш өнцөгт;</p></li>
+  <li><p><m>c^2\gt a^2+b^2</m>: мохоо өнцөгт.</p></li>
+</ul></p>
+
+<example xml:id="L31-ex3">
+  <statement><p>Талууд нь 5, 6, 7 бол их талын эсрэг өнцгийн косинусыг ол. (integral.mn #11235)</p></statement>
+  <solution><p><m>\cos\gamma=\frac{25+36-49}{2\cdot5\cdot6}=\frac{12}{60}=\frac15</m>.</p></solution>
+</example>
+<example xml:id="L31-ex4">
+  <statement><p>5, 7, 9 талуудтай гурвалжны хэлбэрийг тогтоо. (integral.mn #12923)</p></statement>
+  <solution><p><m>25+49=74\lt81</m>: их өнцөг мохоо, гурвалжин мохоо өнцөгт.</p></solution>
+</example>
+</subsection>
+
+<exercises xml:id="L31-hw">
+<title>Гэрийн даалгавар</title>
+<subexercises xml:id="L31-hw-test"><title>Тест</title>
+<exercise xml:id="L31-hw-1">
+  <statement><p><m>AB=6</m>, <m>AC=16</m>, <m>\angle A=60^\circ</m> бол <m>BC</m>-г ол. (integral.mn #11406, ЭЕШ 2015)</p>
+  <p><ol marker="A." cols="5"><li><m>\sqrt{244}</m></li><li><m>16</m></li><li><m>14</m></li><li><m>8</m></li><li><m>82</m></li></ol></p></statement>
+  <hint><p><m>36+256-96</m>.</p></hint>
+  <answer><p>C. <m>14</m></p></answer>
+  <solution><p><m>BC^2=196</m>.</p></solution>
+</exercise>
+<exercise xml:id="L31-hw-2">
+  <statement><p>Талууд нь 6, 7, 9 бол хамгийн бага өнцгийн косинусыг ол. (integral.mn #11627)</p>
+  <p><ol marker="A." cols="5"><li><m>\frac{47}{63}</m></li><li><m>-\frac{47}{63}</m></li><li><m>\frac{\sqrt{17}}{36}</m></li><li><m>-\frac{\sqrt{17}}{36}</m></li><li><m>\frac16</m></li></ol></p></statement>
+  <hint><p>Бага өнцөг нь 6-ын эсрэг.</p></hint>
+  <answer><p>A. <m>\frac{47}{63}</m></p></answer>
+  <solution><p><m>\frac{49+81-36}{2\cdot7\cdot9}=\frac{94}{126}=\frac{47}{63}</m>.</p></solution>
+</exercise>
+<exercise xml:id="L31-hw-3">
+  <statement><p><m>AB=7</m>, <m>BC=4</m>, <m>\cos\angle ACB=-0.2</m> бол <m>AC</m>-г ол. (integral.mn #13597, ЭЕШ 2017)</p>
+  <p><ol marker="A." cols="5"><li><m>4</m></li><li><m>5</m></li><li><m>6</m></li><li><m>7</m></li><li><m>10</m></li></ol></p></statement>
+  <hint><p><m>49=x^2+16+1.6x</m>.</p></hint>
+  <answer><p>B. <m>5</m></p></answer>
+  <solution><p><m>x^2+1.6x-33=0</m>, <m>5x^2+8x-165=0</m>, <m>x=5</m>.</p></solution>
+</exercise>
+<exercise xml:id="L31-hw-4">
+  <statement><p>5, 12, 13 талуудтай гурвалжны хэлбэрийг тогтоо. (integral.mn #13667, ЭЕШ 2010)</p>
+  <p><ol marker="A." cols="2"><li>Хурц өнцөгт</li><li>Мохоо өнцөгт</li><li>Зөв гурвалжин</li><li>Адил хажуут</li><li>Тэгш өнцөгт</li></ol></p></statement>
+  <hint><p><m>25+144</m> ба <m>169</m>.</p></hint>
+  <answer><p>E. Тэгш өнцөгт</p></answer>
+  <solution><p><m>5^2+12^2=13^2</m>.</p></solution>
+</exercise>
+</subexercises>
+<subexercises xml:id="L31-hw-mid"><title>Дунд түвшний бодлого (бичиж бодох)</title>
+<exercise xml:id="L31-hw-5">
+  <statement><p>a) <m>\angle BAC=30^\circ</m>, <m>AB=\sqrt3</m>, <m>AC=1</m> бол <m>BC</m>-г ол. (integral.mn #2382) b) 10, 14, 17 талуудтай гурвалжинд мохоо өнцөг бий юу? (integral.mn #2315)</p></statement>
+  <hint><p>b) Их талын квадратыг бусдын квадратуудын нийлбэртэй харьцуул.</p></hint>
+  <answer><p>a) <m>BC=1</m>; b) үгүй, хурц өнцөгт.</p></answer>
+  <solution><p>a) <m>BC^2=3+1-2\sqrt3\cdot\frac{\sqrt3}2=1</m>. b) <m>100+196=296\gt289</m>.</p></solution>
+</exercise>
+<exercise xml:id="L31-hw-6">
+  <statement><p>Хоёр машин нэг цэгээс хоорондоо <m>60^\circ</m> өнцөг үүсгэх шулуун замаар 60 ба 80 км/ц хурдтай зэрэг хөдлөв. 2 цагийн дараа хоорондоо хэдэн км зайтай байх вэ? (зохиосон)</p></statement>
+  <hint><p>Талууд 120 ба 160 км.</p></hint>
+  <answer><p><m>40\sqrt{13}\approx144</m> км</p></answer>
+  <solution><p><m>d^2=120^2+160^2-2\cdot120\cdot160\cdot\frac12=14400+25600-19200=20800</m>, <m>d=40\sqrt{13}</m>.</p></solution>
+</exercise>
+</subexercises>
+<subexercises xml:id="L31-hw-hard"><title>Хүнд бодлого (бичиж бодох)</title>
+<exercise xml:id="L31-hw-7">
+  <statement><p><m>AD\parallel BC</m> трапецийн <m>AB=5</m>, <m>BC=8</m>, <m>BD=7</m>, <m>\angle A=120^\circ</m>. Трапецийн талбайг ол. (integral.mn #11677)</p></statement>
+  <hint><p><m>ABD</m> гурвалжинд косинусын теоремоор <m>AD</m>-г ол; өндөр <m>AB\sin60^\circ</m>.</p></hint>
+  <answer><p><m>S=\frac{55\sqrt3}4</m></p></answer>
+  <solution><p><m>49=25+AD^2+5AD</m>, <m>AD^2+5AD-24=0</m>, <m>AD=3</m>. <m>\angle B=60^\circ</m> тул өндөр <m>h=5\sin60^\circ=\frac{5\sqrt3}2</m>. <m>S=\frac{3+8}2\cdot\frac{5\sqrt3}2=\frac{55\sqrt3}4</m>.</p></solution>
+</exercise>
+<exercise xml:id="L31-hw-8">
+  <statement><p>Хурц өнцөгт <m>ABC</m> гурвалжинд <m>AD=5</m>, <m>CE=3</m> өндрүүд татжээ. <m>AD</m>, <m>CE</m> шулуунуудын хоорондох өнцөг <m>60^\circ</m> бол <m>AC</m>-г ол. (integral.mn #2349)</p></statement>
+  <hint><p>Хоёр өндрийн хоорондох өнцөг <m>\angle B</m>-тэй тэнцүү (дөрвөн өнцөгт <m>BEHD</m>-д хоёр тэгш өнцөг бий).</p></hint>
+  <answer><p><m>AC=\sqrt{\frac{76}3}=\frac{2\sqrt{57}}3</m></p></answer>
+  <solution><p><m>BEHD</m> дөрвөн өнцөгтөд <m>\angle E=\angle D=90^\circ</m> тул <m>\angle EHD=180^\circ-B</m>; өндрүүдийн хоорондох хурц өнцөг <m>B</m> (гурвалжин хурц өнцөгт), <m>B=60^\circ</m>. <m>AB=\frac{AD}{\sin B}=\frac{10}{\sqrt3}</m>, <m>BC=\frac{CE}{\sin B}=\frac6{\sqrt3}=2\sqrt3</m>. <m>AC^2=\frac{100}3+12-2\cdot\frac{10}{\sqrt3}\cdot2\sqrt3\cdot\frac12=\frac{100}3-8=\frac{76}3</m>.</p></solution>
+</exercise>
+</subexercises>
+</exercises>
+</section>
+
+<!-- ================================================================== -->
+<section xml:id="L32">
+<title>Медиан, биссектрисийн урт</title>
+
+<subsection xml:id="L32-median">
+<title>Медианы урт, параллелограммын диагональ</title>
+<p><m>A</m> оройн медиан <m>m_a</m>-г <m>AD</m> гэе. <m>ABD</m> ба <m>ACD</m> гурвалжинд косинусын теорем бичиж нэмбэл (<m>\cos\angle ADB=-\cos\angle ADC</m>):
+<md>m_a^2=\frac{2b^2+2c^2-a^2}4.</md>
+Медианыг 2 дахин уртасгавал параллелограмм үүсэх тул энэ нь <term>параллелограммын диагоналийн чанар</term>-тай ижил: <m>d_1^2+d_2^2=2(a^2+b^2)</m>.</p>
+<p>Медиануудын огтлолцол (хүндийн төв) <m>G</m> медиан бүрийг оройгоос <m>2:1</m> харьцаагаар хуваана.</p>
+
+<example xml:id="L32-ex1">
+  <statement><p><m>AB=3</m>, <m>AC=4</m>, <m>BC=\sqrt{34}</m> бол <m>AD</m> медианы уртыг ол. (integral.mn #11716)</p></statement>
+  <solution><p><m>AD^2=\frac{2\cdot16+2\cdot9-34}4=\frac{16}4=4</m>, <m>AD=2</m>.</p></solution>
+</example>
+<example xml:id="L32-ex2">
+  <statement><p>Параллелограммын талууд 2 ба 7, нэг диагональ 8 бол нөгөө диагоналийг ол. (integral.mn #11983, ЭЕШ 2008)</p></statement>
+  <solution><p><m>64+d^2=2(4+49)=106</m>, <m>d=\sqrt{42}</m>.</p></solution>
+</example>
+</subsection>
+
+<subsection xml:id="L32-bisector">
+<title>Биссектрисийн чанар ба урт</title>
+<p><term>Биссектрисийн чанар.</term> <m>A</m> оройн биссектрис <m>AL</m> эсрэг талыг налсан талуудтай пропорциональ хуваана: <m>\dfrac{BL}{LC}=\dfrac cb</m>. Иймд <m>BL=\frac{ac}{b+c}</m>, <m>LC=\frac{ab}{b+c}</m>.</p>
+<p><term>Урт.</term> Талбайг хоёр хэсгийн нийлбэрээр бичвэл <m>\frac12bc\sin\alpha=\frac12c\,l\sin\frac\alpha2+\frac12b\,l\sin\frac\alpha2</m>, эндээс
+<md>l_a=\frac{2bc\cos\frac\alpha2}{b+c}.</md>
+Талуудаар илэрхийлсэн хэлбэр: <m>l_a^2=bc-BL\cdot LC</m>.</p>
+
+<example xml:id="L32-ex3">
+  <statement><p><m>AB=4</m>, <m>AC=6</m>, <m>\angle BAC=60^\circ</m> бол <m>A</m> оройн биссектрисийн уртыг ол. (integral.mn #11654)</p></statement>
+  <solution><p><m>l=\frac{2\cdot4\cdot6\cos30^\circ}{10}=\frac{48\cdot\frac{\sqrt3}2}{10}=\frac{12\sqrt3}5</m>.</p></solution>
+</example>
+<example xml:id="L32-ex4">
+  <statement><p><m>AC=4</m>, <m>AB=5</m> гурвалжны <m>A</m> оройн биссектрис <m>BC</m>-тэй <m>D</m> цэгт огтлолцох ба <m>AD=DB</m>. <m>BC</m>-г ол. (integral.mn #11334, ЭЕШ 2007)</p></statement>
+  <solution><p><m>\angle A=2t</m> гэвэл <m>ABD</m> адил хажуут тул <m>\angle B=t</m>, <m>\angle C=180^\circ-3t</m>. Синусын теорем: <m>\frac4{\sin t}=\frac5{\sin3t}</m>, <m>4(3-4\sin^2t)=5</m>, <m>\sin^2t=\frac7{16}</m>, <m>\cos t=\frac34</m>. <m>\frac{BC}{\sin2t}=\frac{AC}{\sin t}</m>, <m>BC=8\cos t=6</m>.</p></solution>
+</example>
+</subsection>
+
+<exercises xml:id="L32-hw">
+<title>Гэрийн даалгавар</title>
+<subexercises xml:id="L32-hw-test"><title>Тест</title>
+<exercise xml:id="L32-hw-1">
+  <statement><p><m>ABC</m> гурвалжинд <m>BD</m> медиан. <m>AB=3</m>, <m>AC=8</m>, <m>\cos\angle ABD=-\frac14</m> бол <m>BC</m>-г ол. (integral.mn #12946)</p>
+  <p><ol marker="A." cols="5"><li><m>4\sqrt2</m></li><li><m>\sqrt{31}</m></li><li><m>5</m></li><li><m>6</m></li><li><m>3\sqrt5</m></li></ol></p></statement>
+  <hint><p><m>ABD</m>-д <m>AD=4</m>; эхлээд <m>BD</m>-г ол.</p></hint>
+  <answer><p>B. <m>\sqrt{31}</m></p></answer>
+  <solution><p><m>16=9+BD^2+\frac32BD</m>, <m>BD=2</m>. <m>4=\frac{2a^2+18-64}4</m>, <m>a^2=31</m>.</p></solution>
+</exercise>
+<exercise xml:id="L32-hw-2">
+  <statement><p><m>AB=15</m>, <m>BC=6</m>, <m>AC</m> талын медиан <m>3\sqrt{11}</m> бол <m>\angle ABC</m>-г ол. (integral.mn #7733)</p>
+  <p><ol marker="A." cols="4"><li><m>60^\circ</m></li><li><m>\arccos\frac34</m></li><li><m>\arcsin0.4</m></li><li><m>\arccos0.3</m></li></ol></p></statement>
+  <hint><p>Медианы томьёогоор <m>AC^2</m>-г ол.</p></hint>
+  <answer><p>B. <m>\arccos\frac34</m></p></answer>
+  <solution><p><m>99=\frac{72+450-b^2}4</m>, <m>b^2=126</m>. <m>\cos B=\frac{225+36-126}{180}=\frac34</m>.</p></solution>
+</exercise>
+<exercise xml:id="L32-hw-3">
+  <statement><p>5, 12, 13 талуудтай гурвалжны тэгш өнцгийн биссектрис гипотенузыг ямар хэсгүүдэд хуваах вэ? (integral.mn #5049-ийн санаагаар)</p>
+  <p><ol marker="A." cols="3"><li><m>\frac{65}{17}</m> ба <m>\frac{156}{17}</m></li><li><m>5</m> ба <m>8</m></li><li><m>6.5</m> ба <m>6.5</m></li><li><m>4</m> ба <m>9</m></li><li><m>\frac{25}{13}</m> ба <m>\frac{144}{13}</m></li></ol></p></statement>
+  <hint><p><m>BD:DC=5:12</m>.</p></hint>
+  <answer><p>A</p></answer>
+  <solution><p><m>13\cdot\frac5{17}=\frac{65}{17}</m>, <m>13\cdot\frac{12}{17}=\frac{156}{17}</m>.</p></solution>
+</exercise>
+<exercise xml:id="L32-hw-4">
+  <statement><p>Талууд нь 6, 8, 10 гурвалжны хамгийн урт талд татсан медианы уртыг ол. (зохиосон)</p>
+  <p><ol marker="A." cols="5"><li><m>4</m></li><li><m>5</m></li><li><m>6</m></li><li><m>\sqrt{73}</m></li><li><m>\sqrt{52}</m></li></ol></p></statement>
+  <hint><p>Тэгш өнцөгт гурвалжны гипотенузын медиан.</p></hint>
+  <answer><p>B. <m>5</m></p></answer>
+  <solution><p><m>\frac{2\cdot36+2\cdot64-100}4=25</m>. (Гипотенузын медиан нь гипотенузын хагас.)</p></solution>
+</exercise>
+</subexercises>
+<subexercises xml:id="L32-hw-mid"><title>Дунд түвшний бодлого (бичиж бодох)</title>
+<exercise xml:id="L32-hw-5">
+  <statement><p><m>ABC</m> гурвалжинд <m>BD</m> медиан. <m>AB=2</m>, <m>AC=8</m>, <m>\cos\angle ABD=-\frac14</m> бол <m>BC</m>-г ол. (integral.mn #13026)</p></statement>
+  <hint><p><m>16=4+BD^2+BD</m>.</p></hint>
+  <answer><p><m>BC=\sqrt{46}</m></p></answer>
+  <solution><p><m>BD^2+BD-12=0</m>, <m>BD=3</m>. <m>9=\frac{2a^2+8-64}4</m>, <m>2a^2=92</m>, <m>a=\sqrt{46}</m>.</p></solution>
+</exercise>
+<exercise xml:id="L32-hw-6">
+  <statement><p><m>AB=6</m>, <m>AC=3</m>, <m>\angle A=120^\circ</m>. <m>A</m> оройн биссектрис <m>AD</m>, мөн <m>BD</m>, <m>DC</m>-г олж <m>AD^2=AB\cdot AC-BD\cdot DC</m> биелэхийг шалга. (зохиосон)</p></statement>
+  <hint><p><m>l=\frac{2bc\cos60^\circ}{b+c}</m>.</p></hint>
+  <answer><p><m>AD=2</m>, <m>BC=3\sqrt7</m>, <m>BD=2\sqrt7</m>, <m>DC=\sqrt7</m>.</p></answer>
+  <solution><p><m>AD=\frac{2\cdot18\cdot\frac12}9=2</m>. <m>BC^2=36+9+18=63</m>. <m>BD:DC=6:3</m>. <m>18-2\sqrt7\cdot\sqrt7=18-14=4=AD^2</m> ✓.</p></solution>
+</exercise>
+</subexercises>
+<subexercises xml:id="L32-hw-hard"><title>Хүнд бодлого (бичиж бодох)</title>
+<exercise xml:id="L32-hw-7">
+  <statement><p>Гурвалжны нэг тал 10, нөгөө хоёр талд татсан медианууд 9 ба 12 бол талбайг ол. (integral.mn #7712)</p></statement>
+  <hint><p>Хүндийн төв <m>G</m>: <m>GB=6</m>, <m>GC=8</m>, <m>BC=10</m>.</p></hint>
+  <answer><p><m>72</m></p></answer>
+  <solution><p><m>BC=10</m> талд налсан оройнуудын медианууд <m>BM=9</m>, <m>CN=12</m>. <m>GB=\frac23\cdot9=6</m>, <m>GC=8</m>; <m>6^2+8^2=10^2</m> тул <m>\angle BGC=90^\circ</m>, <m>S_{BGC}=24</m>. Хүндийн төв гурвалжныг <m>S_{BGC}=\frac13S</m> байхаар хуваана: <m>S=72</m>.</p></solution>
+</exercise>
+<exercise xml:id="L32-hw-8">
+  <statement><p>Медианы томьёо <m>m_a^2=\frac{2b^2+2c^2-a^2}4</m>-г косинусын теорем ашиглан батал. Үүнийг ашиглан медиануудын квадратуудын нийлбэр <m>m_a^2+m_b^2+m_c^2=\frac34(a^2+b^2+c^2)</m> болохыг харуул. (зохиосон)</p></statement>
+  <hint><p><m>\angle ADB+\angle ADC=180^\circ</m>.</p></hint>
+  <answer><p>Баталгааг бодолтоос хар.</p></answer>
+  <solution><p><m>D</m> нь <m>BC</m>-ийн дундаж, <m>\varphi=\angle ADB</m>. <m>c^2=m_a^2+\frac{a^2}4-a\,m_a\cos\varphi</m>, <m>b^2=m_a^2+\frac{a^2}4+a\,m_a\cos\varphi</m>. Нэмбэл <m>b^2+c^2=2m_a^2+\frac{a^2}2</m>, эндээс томьёо. Гурван медианы томьёог нэмбэл <m>\frac{4(a^2+b^2+c^2)-(a^2+b^2+c^2)}4=\frac34(a^2+b^2+c^2)</m>.</p></solution>
+</exercise>
+</subexercises>
+</exercises>
+</section>
+
+<!-- ================================================================== -->
+<section xml:id="L33">
+<title>Синус, косинусын теорем хамт</title>
+
+<subsection xml:id="L33-choose">
+<title>Аль теоремыг сонгох вэ?</title>
+<p><ul>
+  <li><p><em>Хоёр өнцөг ба тал</em>, <em>тал ба эсрэг өнцөг</em>, <m>R</m> оролцсон: синусын теорем.</p></li>
+  <li><p><em>Гурван тал</em>, <em>хоёр тал ба хоорондох өнцөг</em>: косинусын теорем.</p></li>
+  <li><p>Синусуудын харьцаа өгсөн бол талуудын харьцаа болгоод косинусын теоремоор өнцгийг ол.</p></li>
+  <li><p>Тойрогт багтсан дөрвөн өнцөгтөд эсрэг өнцгүүд <m>180^\circ</m> нийлбэртэй тул <m>\cos</m>-ийн тэмдэг эсрэг; диагональ нь хоёр гурвалжинд нийтлэг тал.</p></li>
+</ul></p>
+
+<example xml:id="L33-ex1">
+  <statement><p><m>\dfrac{\sin\alpha}{\sqrt7}=\dfrac{\sin\beta}{\sqrt3}=\sin\gamma</m> бол гурвалжны хамгийн их өнцгийг ол. (integral.mn #11673)</p></statement>
+  <solution><p><m>a:b:c=\sqrt7:\sqrt3:1</m>. Их өнцөг <m>\alpha</m>: <m>\cos\alpha=\frac{3+1-7}{2\sqrt3}=-\frac{\sqrt3}2</m>, <m>\alpha=150^\circ</m>.</p></solution>
+</example>
+<example xml:id="L33-ex2">
+  <statement><p><m>ABCD</m> дөрвөн өнцөгт тойрогт багтжээ. <m>BC=8</m>, <m>CD=7</m>, <m>\angle BAD=60^\circ</m> бол <m>BD</m>-г ол. (integral.mn #19199, ЭЕШ 2019)</p></statement>
+  <solution><p><m>\angle BCD=120^\circ</m>. <m>BD^2=64+49-2\cdot56\cdot\left(-\frac12\right)=169</m>, <m>BD=13</m>.</p></solution>
+</example>
+</subsection>
+
+<subsection xml:id="L33-combined">
+<title>Нийлмэл бодлого</title>
+<p>Нийлмэл бодлогод эхлээд <em>бүрэн мэдэгдэх</em> гурвалжныг олж (гурван элемент нь мэдэгдэх), түүнийг бод; гарсан элементийг дараагийн гурвалжинд ашигла. Талбай, <m>r</m>, <m>p</m> өгсөн бол <m>S=\frac12ab\sin\gamma=pr</m> гэх мэт тэгшитгэлүүдийг систем болгож бод.</p>
+
+<example xml:id="L33-ex3">
+  <statement><p>Гурвалжны талууд <m>a=7</m>, <m>b=8</m>, <m>c=5</m> бол <m>\alpha</m> ба <m>R</m>-ийг ол. (зохиосон)</p></statement>
+  <solution><p><m>\cos\alpha=\frac{64+25-49}{80}=\frac12</m>, <m>\alpha=60^\circ</m>. <m>R=\frac7{2\sin60^\circ}=\frac7{\sqrt3}=\frac{7\sqrt3}3</m>.</p></solution>
+</example>
+<example xml:id="L33-ex4">
+  <statement><p><m>a\cos\beta=b\cos\alpha</m> бол гурвалжны хэлбэрийг тогтоо. (зохиосон)</p></statement>
+  <solution><p>Синусын теоремоор <m>a=2R\sin\alpha</m>, <m>b=2R\sin\beta</m>: <m>\sin\alpha\cos\beta-\cos\alpha\sin\beta=\sin(\alpha-\beta)=0</m>. <m>|\alpha-\beta|\lt180^\circ</m> тул <m>\alpha=\beta</m>: адил хажуут.</p></solution>
+</example>
+</subsection>
+
+<exercises xml:id="L33-hw">
+<title>Гэрийн даалгавар</title>
+<subexercises xml:id="L33-hw-test"><title>Тест</title>
+<exercise xml:id="L33-hw-1">
+  <statement><p>Тойрогт багтсан <m>ABCD</m>-ийн <m>BC=12</m>, <m>CD=20</m>, <m>\angle BAD=60^\circ</m> бол <m>BD</m>-г ол. (integral.mn #19052, ЭЕШ 2019)</p>
+  <p><ol marker="A." cols="5"><li><m>24</m></li><li><m>28</m></li><li><m>26</m></li><li><m>32</m></li><li><m>30</m></li></ol></p></statement>
+  <hint><p><m>\angle C=120^\circ</m>.</p></hint>
+  <answer><p>B. <m>28</m></p></answer>
+  <solution><p><m>144+400+240=784</m>.</p></solution>
+</exercise>
+<exercise xml:id="L33-hw-2">
+  <statement><p><m>AB=7.5</m>, <m>AC=20</m>, <m>\angle A=60^\circ</m> бол <m>BC</m>-г ол. (integral.mn #11365, ЭЕШ 2015)</p>
+  <p><ol marker="A." cols="5"><li><m>27.5</m></li><li><m>7.5</m></li><li><m>20</m></li><li><m>10.5</m></li><li><m>17.5</m></li></ol></p></statement>
+  <hint><p><m>56.25+400-150</m>.</p></hint>
+  <answer><p>E. <m>17.5</m></p></answer>
+  <solution><p><m>BC^2=306.25</m>.</p></solution>
+</exercise>
+<exercise xml:id="L33-hw-3">
+  <statement><p><m>\sin^2\alpha=\sin^2\beta+\sin^2\gamma</m> бол гурвалжин ямар хэлбэртэй вэ? (зохиосон)</p>
+  <p><ol marker="A." cols="2"><li>Хурц өнцөгт</li><li>Мохоо өнцөгт</li><li><m>\alpha=90^\circ</m> тэгш өнцөгт</li><li>Зөв гурвалжин</li><li>Тодорхойлох боломжгүй</li></ol></p></statement>
+  <hint><p><m>\sin\alpha=\frac a{2R}</m>.</p></hint>
+  <answer><p>C</p></answer>
+  <solution><p><m>a^2=b^2+c^2</m> тул <m>\alpha=90^\circ</m>.</p></solution>
+</exercise>
+<exercise xml:id="L33-hw-4">
+  <statement><p>Талууд нь 3, 5, 7 гурвалжныг багтаасан тойргийн радиусыг ол. (зохиосон)</p>
+  <p><ol marker="A." cols="5"><li><m>\frac7{\sqrt3}</m></li><li><m>\frac72</m></li><li><m>\frac{7\sqrt3}2</m></li><li><m>7</m></li><li><m>\frac{14}{\sqrt3}</m></li></ol></p></statement>
+  <hint><p>Их өнцгийн косинусыг ол.</p></hint>
+  <answer><p>A. <m>\frac7{\sqrt3}</m></p></answer>
+  <solution><p><m>\cos\gamma=\frac{9+25-49}{30}=-\frac12</m>, <m>\gamma=120^\circ</m>. <m>R=\frac{7}{2\sin120^\circ}=\frac7{\sqrt3}</m>.</p></solution>
+</exercise>
+</subexercises>
+<subexercises xml:id="L33-hw-mid"><title>Дунд түвшний бодлого (бичиж бодох)</title>
+<exercise xml:id="L33-hw-5">
+  <statement><p>Гурвалжны <m>a=2</m>, <m>b=1+\sqrt3</m>, <m>\gamma=60^\circ</m> бол <m>c</m>, <m>\alpha</m>, <m>\beta</m>-г ол. (зохиосон)</p></statement>
+  <hint><p>Эхлээд косинусын теоремоор <m>c</m>, дараа нь синусын теоремоор бага өнцөг.</p></hint>
+  <answer><p><m>c=\sqrt6</m>, <m>\alpha=45^\circ</m>, <m>\beta=75^\circ</m>.</p></answer>
+  <solution><p><m>c^2=4+(4+2\sqrt3)-2\cdot2(1+\sqrt3)\cdot\frac12=8+2\sqrt3-2-2\sqrt3=6</m>. <m>\sin\alpha=\frac{2\sin60^\circ}{\sqrt6}=\frac{\sqrt3}{\sqrt6}=\frac{\sqrt2}2</m>; <m>a\lt c</m> тул <m>\alpha</m> хурц, <m>45^\circ</m>. <m>\beta=75^\circ</m>.</p></solution>
+</exercise>
+<exercise xml:id="L33-hw-6">
+  <statement><p>Тойрогт багтсан <m>ABCD</m> дөрвөн өнцөгтийн <m>AB=3</m>, <m>BC=5</m>, <m>CD=5</m>, <m>DA=8</m> бол <m>\angle B</m> ба <m>AC</m>-г ол. (зохиосон)</p></statement>
+  <hint><p><m>AC</m>-г <m>ABC</m> ба <m>ADC</m> гурвалжинд косинусын теоремоор бичээд <m>\cos D=-\cos B</m>.</p></hint>
+  <answer><p><m>\angle B=120^\circ</m>, <m>AC=7</m>.</p></answer>
+  <solution><p><m>AC^2=9+25-30\cos B=25+64+80\cos B</m>. <m>-55=110\cos B</m>, <m>\cos B=-\frac12</m>. <m>AC^2=34+15=49</m>.</p></solution>
+</exercise>
+</subexercises>
+<subexercises xml:id="L33-hw-hard"><title>Хүнд бодлого (бичиж бодох)</title>
+<exercise xml:id="L33-hw-7">
+  <statement><p>Гурвалжинд багтсан тойргийн радиус <m>\frac{10}3</m>, <m>C</m> өнцгийн косинус <m>\frac5{13}</m>, талбай 60 бол талуудыг ол. (integral.mn #2685)</p></statement>
+  <hint><p><m>S=pr</m>-ээс <m>p</m>; <m>S=\frac12ab\sin C</m>-ээс <m>ab</m>; косинусын теоремоор <m>c</m>.</p></hint>
+  <answer><p>10, 13, 13 (<m>c=13</m>, <m>\{a;b\}=\{10;13\}</m>).</p></answer>
+  <solution><p><m>p=\frac{60}{10/3}=18</m>, <m>a+b+c=36</m>. <m>\sin C=\frac{12}{13}</m>, <m>ab=\frac{2\cdot60}{12/13}=130</m>. <m>c^2=(a+b)^2-2ab-2ab\cdot\frac5{13}=(36-c)^2-260-100</m>. <m>0=1296-72c-360</m>, <m>c=13</m>. <m>a+b=23</m>, <m>ab=130</m>: 10 ба 13.</p></solution>
+</exercise>
+<exercise xml:id="L33-hw-8">
+  <statement><p>Тойргийн нэг цэгээс 9 ба 17 см урттай хоёр хөвч татав. Хөвчүүдийн дундаж цэгүүд хоорондоо 5 см зайтай бол тойргийн радиусыг ол. (integral.mn #2616)</p></statement>
+  <hint><p>Дундаж цэгүүдийг холбосон хэрчим нь гурвалжны дундаж шугам; гурав дахь тал 10. Талууд 9, 10, 17 гурвалжныг багтаасан тойрог.</p></hint>
+  <answer><p><m>R=\frac{85}8</m> см</p></answer>
+  <solution><p>Хөвчүүд <m>AB=9</m>, <m>AC=17</m>; дундаж шугам <m>=\frac12BC=5</m>, <m>BC=10</m>. <m>\cos A=\frac{81+289-100}{2\cdot9\cdot17}=\frac{270}{306}=\frac{15}{17}</m>, <m>\sin A=\frac8{17}</m>. <m>R=\frac{BC}{2\sin A}=\frac{10}{16/17}=\frac{85}8</m>.</p></solution>
+</exercise>
+</subexercises>
+</exercises>
+</section>
 </chapter>
