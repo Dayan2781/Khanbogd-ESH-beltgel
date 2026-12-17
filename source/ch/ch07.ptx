@@ -1,19 +1,332 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <chapter xml:id="ch07">
-  <title>Квадрат тэнцэтгэл биш ба шийдийн байршил</title>
-  <section xml:id="L16">
-    <title>Квадрат тэнцэтгэл биш</title>
-    <p><em>Бэлтгэгдэж байна.</em> Хичээл орох огноо: 2027-11-03.
-    Бодлогын эх сурвалж: <url href="https://integral.mn/problems/topics/8">integral.mn бодлогын сан</url>.</p>
-  </section>
-  <section xml:id="L17">
-    <title>Шийдийн байршил (тоотой харьцуулах)</title>
-    <p><em>Бэлтгэгдэж байна.</em> Хичээл орох огноо: 2027-11-05.
-    Бодлогын эх сурвалж: <url href="https://integral.mn/problems/topics/8">integral.mn бодлогын сан</url>.</p>
-  </section>
-  <section xml:id="L18">
-    <title>Параметртэй квадрат тэнцэтгэл биш</title>
-    <p><em>Бэлтгэгдэж байна.</em> Хичээл орох огноо: 2027-11-08.
-    Бодлогын эх сурвалж: <url href="https://integral.mn/problems/topics/8">integral.mn бодлогын сан</url>.</p>
-  </section>
+<title>Квадрат тэнцэтгэл биш ба шийдийн байршил</title>
+<introduction>
+  <p>Квадрат гурван гишүүнтийн тэмдгийг параболоор <q>харж</q> тогтоох нь энэ бүлгийн гол санаа. Үүнийг ашиглан квадрат тэнцэтгэл биш, квадрат тэгшитгэлийн шийдийг өгсөн тоотой харьцуулах, параметртэй бодлогыг бодно. Бодлогууд <url href="https://integral.mn/problems/topics/8">integral.mn-ийн <q>Тэнцэтгэл биш</q></url> ба <url href="https://integral.mn/problems/topics/7"><q>Тэгшитгэл</q></url> сэдвээс; сангаас олдоогүй хэсэгт <q>(зохиосон)</q> гэж тэмдэглэсэн бодлого нэмсэн.</p>
+</introduction>
+
+<!-- ================================================================== -->
+<section xml:id="L16">
+<title>Квадрат тэнцэтгэл биш</title>
+
+<subsection xml:id="L16-sign">
+<title>Квадрат гурван гишүүнтийн тэмдэг</title>
+<p><m>f(x)=ax^2+bx+c</m>-ийн тэмдгийг параболын байрлалаар тогтооно. <m>a\gt0</m> гэж үзье (<m>a\lt0</m> бол тэнцэтгэл бишийг <m>-1</m>-ээр үржүүлж, тэмдгийг эргүүл).
+<ul>
+  <li><p><m>D\gt0</m>, шийдүүд <m>x_1\lt x_2</m>: <m>f(x)\lt0\iff x_1\lt x\lt x_2</m> (шийдүүдийн <em>хооронд</em>); <m>f(x)\gt0\iff x\lt x_1</m> эсвэл <m>x\gt x_2</m> (шийдүүдийн <em>гадна</em>).</p></li>
+  <li><p><m>D=0</m>: <m>f(x)=a(x-x_0)^2</m>. <m>f\gt0</m> нь <m>x\ne x_0</m>; <m>f\ge0</m> нь <m>\R</m>; <m>f\lt0</m> шийдгүй; <m>f\le0</m> нь зөвхөн <m>x=x_0</m>.</p></li>
+  <li><p><m>D\lt0</m>: парабол Ox-ээс бүхэлдээ дээр, <m>f(x)\gt0</m> бүх <m>x</m>-д.</p></li>
+</ul>
+Санах: <q>а-тай ижил тэмдэг гадна, эсрэг тэмдэг дотор</q>.</p>
+
+<example xml:id="L16-ex1">
+  <statement><p><m>x^2-8x+15\lt0</m> тэнцэтгэл бишийг бод. (integral.mn #13748)</p></statement>
+  <solution><p><m>x^2-8x+15=(x-3)(x-5)</m>. <m>a\gt0</m>, сөрөг утга шийдүүдийн хооронд: <m>]3;5[</m>.</p></solution>
+</example>
+<example xml:id="L16-ex2">
+  <statement><p><m>x^2+8x\lt20</m> тэнцэтгэл бишийн бүхэл шийдийн тоог ол. (integral.mn #1437)</p></statement>
+  <solution><p><m>x^2+8x-20=(x+10)(x-2)\lt0\iff-10\lt x\lt2</m>. Бүхэл шийд <m>-9, -8, \dots, 1</m>: <m>11</m> ширхэг.</p></solution>
+</example>
+</subsection>
+
+<subsection xml:id="L16-always">
+<title>Бүх <m>x</m>-д биелэх нөхцөл, систем</title>
+<p>Ахлах коэффициент параметртэй үед <m>a=0</m> тохиолдлыг тусад нь шалга. <m>a\ne0</m> үед
+<md>ax^2+bx+c\gt0\ \forall x\iff\left\{\begin{array}{l}a\gt0\\ D\lt0\end{array}\right.,\qquad ax^2+bx+c\lt0\ \forall x\iff\left\{\begin{array}{l}a\lt0\\ D\lt0\end{array}\right.</md>
+Сул тэнцэтгэл биш (<m>\ge</m>, <m>\le</m>) бол <m>D\le0</m>.</p>
+<p>Квадрат тэнцэтгэл бишийн системийг өмнөх хичээлийн адил тус бүрийг бодож, тоон шулуун дээр огтлолцуулна. Шийдүүд иррационал бол тэдгээрийг <em>харьцуулах</em> шаардлага гарна: квадрат зэрэгт дэвшүүлэх эсвэл функцийн утгаар тэмдгийг шалгах.</p>
+
+<example xml:id="L16-ex3">
+  <statement><p><m>x^2-mx+m+3\gt0</m> тэнцэтгэл биш бүх <m>x</m>-д биелэх <m>m</m>-ийн утгыг ол. (зохиосон)</p></statement>
+  <solution><p><m>a=1\gt0</m> тул <m>D=m^2-4(m+3)=m^2-4m-12=(m-6)(m+2)\lt0</m>: <m>-2\lt m\lt6</m>.</p></solution>
+</example>
+<example xml:id="L16-ex4">
+  <statement><p><m>\left\{\begin{array}{l}x^2-5x-6\lt0\\ x^2-3x\gt0\end{array}\right.</m> системийг бод. (integral.mn #1522)</p></statement>
+  <solution><p><m>(x-6)(x+1)\lt0\iff-1\lt x\lt6</m>. <m>x(x-3)\gt0\iff x\lt0</m> эсвэл <m>x\gt3</m>. Огтлолцол: <m>]-1;0[\,\cup\,]3;6[</m>.</p></solution>
+</example>
+</subsection>
+
+<exercises xml:id="L16-hw">
+<title>Гэрийн даалгавар</title>
+<subexercises xml:id="L16-hw-test"><title>Тест</title>
+<exercise xml:id="L16-hw-1">
+  <statement><p><m>x^2-9x+14\le0</m> тэнцэтгэл бишийн хамгийн их бүхэл шийдийг ол. (integral.mn #1436)</p>
+  <p><ol marker="A." cols="5"><li><m>9</m></li><li><m>7</m></li><li><m>5</m></li><li><m>2</m></li><li><m>0</m></li></ol></p></statement>
+  <hint><p><m>(x-2)(x-7)\le0</m>.</p></hint>
+  <answer><p>B. <m>7</m></p></answer>
+  <solution><p>Шийд <m>[2;7]</m>, хамгийн их бүхэл шийд <m>7</m>.</p></solution>
+</exercise>
+<exercise xml:id="L16-hw-2">
+  <statement><p><m>x^2+2x-5\ge x+7</m> тэнцэтгэл бишийг бод. (integral.mn #1438)</p>
+  <p><ol marker="A." cols="2"><li><m>[3;+\infty)</m></li><li><m>(-\infty;-4)\cup(3;+\infty)</m></li><li><m>\{-4;3\}</m></li><li><m>[-4;3]</m></li><li><m>(-\infty;-4]\cup[3;+\infty)</m></li></ol></p></statement>
+  <hint><p><m>x^2+x-12\ge0</m>.</p></hint>
+  <answer><p>E</p></answer>
+  <solution><p><m>(x+4)(x-3)\ge0</m>: шийдүүдийн гадна, төгсгөлүүд орно.</p></solution>
+</exercise>
+<exercise xml:id="L16-hw-3">
+  <statement><p><m>x^2+7x\lt18</m> тэнцэтгэл бишийн бүхэл шийдийн тоог ол. (integral.mn #12922)</p>
+  <p><ol marker="A." cols="5"><li><m>10</m></li><li><m>11</m></li><li><m>12</m></li><li><m>13</m></li><li>Бүхэл шийдгүй</li></ol></p></statement>
+  <hint><p><m>(x+9)(x-2)\lt0</m>.</p></hint>
+  <answer><p>A. <m>10</m></p></answer>
+  <solution><p><m>-9\lt x\lt2</m>: <m>-8, \dots, 1</m> нь 10 тоо.</p></solution>
+</exercise>
+<exercise xml:id="L16-hw-4">
+  <statement><p><m>-x^2+4x-5\lt0</m> тэнцэтгэл бишийн шийд аль нь вэ? (зохиосон)</p>
+  <p><ol marker="A." cols="5"><li><m>\varnothing</m></li><li><m>\R</m></li><li><m>]1;5[</m></li><li><m>x\ne2</m></li><li><m>]-5;1[</m></li></ol></p></statement>
+  <hint><p><m>-1</m>-ээр үржүүлээд <m>D</m>-г шалга.</p></hint>
+  <answer><p>B. <m>\R</m></p></answer>
+  <solution><p><m>x^2-4x+5\gt0</m>, <m>D=16-20\lt0</m>, <m>a\gt0</m>: бүх <m>x</m>-д биелнэ.</p></solution>
+</exercise>
+</subexercises>
+<subexercises xml:id="L16-hw-mid"><title>Дунд түвшний бодлого (бичиж бодох)</title>
+<exercise xml:id="L16-hw-5">
+  <statement><p>Системийг бод. (integral.mn #1520)
+  <md>\left\{\begin{array}{l}x(x+5)\gt6\\ 1-\dfrac x3\gt0.1-0.25x\end{array}\right.</md></p></statement>
+  <hint><p>Хоёр дахийг 12-оор үржүүл.</p></hint>
+  <answer><p><m>]-\infty;-6[\,\cup\,]1;10.8[</m></p></answer>
+  <solution><p><m>x^2+5x-6=(x+6)(x-1)\gt0</m>: <m>x\lt-6</m> эсвэл <m>x\gt1</m>. <m>12-4x\gt1.2-3x\iff x\lt10.8</m>. Огтлолцол.</p></solution>
+</exercise>
+<exercise xml:id="L16-hw-6">
+  <statement><p><m>\left\{\begin{array}{l}x^2+6x+5\lt0\\ x^2+4x+3\gt0\end{array}\right.</m> системийн бүхэл шийдүүдийг ол. (integral.mn #1519)</p></statement>
+  <hint><p><m>(x+1)(x+5)</m>, <m>(x+1)(x+3)</m>.</p></hint>
+  <answer><p><m>x=-4</m></p></answer>
+  <solution><p><m>-5\lt x\lt-1</m> ба (<m>x\lt-3</m> эсвэл <m>x\gt-1</m>). Огтлолцол <m>]-5;-3[</m>, бүхэл шийд <m>-4</m>.</p></solution>
+</exercise>
+</subexercises>
+<subexercises xml:id="L16-hw-hard"><title>Хүнд бодлого (бичиж бодох)</title>
+<exercise xml:id="L16-hw-7">
+  <statement><p><m>(m-1)x^2-2(m+1)x+m-3\lt0</m> тэнцэтгэл биш бүх <m>x</m>-д биелэх <m>m</m>-ийн утгыг ол. (зохиосон)</p></statement>
+  <hint><p><m>m=1</m> үед шугаман. <m>m\ne1</m> үед <m>m-1\lt0</m>, <m>\frac D4\lt0</m>.</p></hint>
+  <answer><p><m>m\lt\frac13</m></p></answer>
+  <solution><p><m>m=1</m>: <m>-4x-2\lt0</m> нь бүх <m>x</m>-д биелэхгүй. <m>m\ne1</m>: <m>m\lt1</m> ба <m>\frac D4=(m+1)^2-(m-1)(m-3)=6m-2\lt0\iff m\lt\frac13</m>. Хариу <m>m\lt\frac13</m>.</p></solution>
+</exercise>
+<exercise xml:id="L16-hw-8">
+  <statement><p><m>\left\{\begin{array}{l}2x^2-10x+5\lt0\\ x^2+3x-2\lt0\end{array}\right.</m> системийг бод. (integral.mn #1521)</p></statement>
+  <hint><p>Шийдүүд <m>\frac{5\pm\sqrt{15}}2</m> ба <m>\frac{-3\pm\sqrt{17}}2</m>. <m>\frac{5-\sqrt{15}}2</m> ба <m>\frac{-3+\sqrt{17}}2</m>-г харьцуул.</p></hint>
+  <answer><p>Шийдгүй.</p></answer>
+  <solution><p>1) <m>\frac{5-\sqrt{15}}2\lt x\lt\frac{5+\sqrt{15}}2</m>. 2) <m>\frac{-3-\sqrt{17}}2\lt x\lt\frac{-3+\sqrt{17}}2</m>. Огтлолцол хоосон эсэх нь <m>-3+\sqrt{17}</m> ба <m>5-\sqrt{15}</m>-ийн харьцаанаас хамаарна, өөрөөр хэлбэл <m>\sqrt{17}+\sqrt{15}</m> ба <m>8</m>. <m>(\sqrt{17}+\sqrt{15})^2=32+2\sqrt{255}\lt32+2\cdot16=64</m>, тэгэхээр <m>\sqrt{17}+\sqrt{15}\lt8</m>, <m>\frac{-3+\sqrt{17}}2\lt\frac{5-\sqrt{15}}2</m>. Завсрууд огтлолцохгүй: шийдгүй. (Ойролцоо утгаар <m>0.5616</m> ба <m>0.5635</m>, маш ойрхон тул заавал нарийн харьцуулна.)</p></solution>
+</exercise>
+</subexercises>
+</exercises>
+</section>
+
+<!-- ================================================================== -->
+<section xml:id="L17">
+<title>Шийдийн байршил (тоотой харьцуулах)</title>
+
+<subsection xml:id="L17-between">
+<title>Тоо шийдүүдийн хооронд орших</title>
+<p><m>f(x)=ax^2+bx+c</m>, <m>M</m> өгсөн тоо. Квадрат тэгшитгэлийн шийдийг олохгүйгээр <m>M</m>-тэй харьцуулахдаа параболын зургийг ашиглана.</p>
+<p><term>Нөхцөл 1.</term> <m>M</m> нь шийдүүдийн хооронд (<m>x_1\lt M\lt x_2</m>)
+<md>\iff a\cdot f(M)\lt0.</md>
+Энэ үед <m>D\gt0</m> автоматаар биелнэ, тусад нь шалгах шаардлагагүй. Онцгой тохиолдол <m>M=0</m>: шийдүүд ялгаатай тэмдэгтэй <m>\iff ac\lt0</m>.</p>
+<p>Ахлах коэффициент параметртэй бол <m>a\cdot f(M)\lt0</m> нөхцөл хоёр тохиолдлыг (<m>a\gt0</m>, <m>a\lt0</m>) нэг дор хамарна.</p>
+
+<example xml:id="L17-ex1">
+  <statement><p><m>x^2-2ax+2a^2-5=0</m> тэгшитгэлийн нэг шийд 1-ээс их, нөгөө нь 1-ээс бага байх <m>a</m>-г ол. (integral.mn #10179)</p></statement>
+  <solution><p><m>f(1)=1-2a+2a^2-5=2(a^2-a-2)=2(a-2)(a+1)\lt0</m>: <m>-1\lt a\lt2</m>.</p></solution>
+</example>
+<example xml:id="L17-ex2">
+  <statement><p><m>x^2+(4-a)x-4a=0</m> тэгшитгэлийн нэг шийд <m>-3</m>-аас бага, нөгөө нь <m>3</m>-аас их байх <m>a</m>-г ол. (integral.mn #13651, ЭЕШ 2017)</p></statement>
+  <solution><p>I арга: <m>f(-3)\lt0</m> ба <m>f(3)\lt0</m>. <m>f(-3)=9-12+3a-4a=-3-a\lt0\iff a\gt-3</m>; <m>f(3)=9+12-3a-4a=21-7a\lt0\iff a\gt3</m>. Хариу <m>a\gt3</m>.</p>
+  <p>II арга: <m>x^2+(4-a)x-4a=(x+4)(x-a)</m>, шийдүүд <m>-4</m> ба <m>a</m>. <m>-4\lt-3</m> тул <m>a\gt3</m> байх ёстой.</p></solution>
+</example>
+</subsection>
+
+<subsection xml:id="L17-oneside">
+<title>Хоёр шийд хоёулаа тооны нэг талд</title>
+<p><m>a\gt0</m> үед (параболын салаа дээшээ):
+<md>x_1\le x_2\lt M\iff\left\{\begin{array}{l}D\ge0\\ x_0=-\frac b{2a}\lt M\\ f(M)\gt0\end{array}\right.,\qquad M\lt x_1\le x_2\iff\left\{\begin{array}{l}D\ge0\\ x_0\gt M\\ f(M)\gt0\end{array}\right.</md>
+Гурван нөхцөлийн утга: шийд байна (<m>D\ge0</m>); <m>M</m> цэгт парабол Ox-ээс дээр, өөрөөр хэлбэл <m>M</m> нь шийдүүдийн гадна (<m>f(M)\gt0</m>); аль талын гадна байгааг орой заана (<m>x_0</m>). <m>a</m> параметртэй бол <m>f(M)\gt0</m>-ийг <m>a\cdot f(M)\gt0</m> гэж бичнэ.</p>
+<p>Хоёр шийд хоёулаа <m>(M;N)</m> завсарт: <m>D\ge0</m>, <m>M\lt x_0\lt N</m>, <m>a f(M)\gt0</m>, <m>a f(N)\gt0</m>.</p>
+
+<example xml:id="L17-ex3">
+  <statement><p><m>x^2-2ax+2a^2-5=0</m> тэгшитгэлийн шийдүүд хоёулаа 1-ээс их байх <m>a</m>-г ол. (integral.mn #10179)</p></statement>
+  <solution><p><m>\frac D4=a^2-2a^2+5=5-a^2\ge0\iff|a|\le\sqrt5</m>. <m>x_0=a\gt1</m>. <m>f(1)=2(a-2)(a+1)\gt0\iff a\lt-1</m> эсвэл <m>a\gt2</m>. Огтлолцол: <m>2\lt a\le\sqrt5</m>.</p></solution>
+</example>
+<example xml:id="L17-ex4">
+  <statement><p><m>x^2-2px+p+2=0</m> тэгшитгэлийн шийдүүд 5-аас бага байх <m>p</m>-г ол. (integral.mn #10431)</p></statement>
+  <solution><p><m>\frac D4=p^2-p-2=(p-2)(p+1)\ge0\iff p\le-1</m> эсвэл <m>p\ge2</m>. <m>x_0=p\lt5</m>. <m>f(5)=27-9p\gt0\iff p\lt3</m>. Огтлолцол: <m>p\le-1</m> эсвэл <m>2\le p\lt3</m>.</p></solution>
+</example>
+</subsection>
+
+<exercises xml:id="L17-hw">
+<title>Гэрийн даалгавар</title>
+<subexercises xml:id="L17-hw-test"><title>Тест</title>
+<exercise xml:id="L17-hw-1">
+  <statement><p><m>x^2+(3-a)x-3a=0</m> тэгшитгэлийн нэг шийд <m>-2</m>-оос бага, нөгөө нь <m>2</m>-оос их байх <m>a</m>-ийн мужийг ол. (integral.mn #13611, ЭЕШ 2017)</p>
+  <p><ol marker="A." cols="5"><li><m>a\lt-2</m></li><li><m>a\gt2</m></li><li><m>a\gt0</m></li><li><m>a\lt0</m></li><li><m>\varnothing</m></li></ol></p></statement>
+  <hint><p>Үржигдэхүүнд задал.</p></hint>
+  <answer><p>B. <m>a\gt2</m></p></answer>
+  <solution><p><m>(x+3)(x-a)=0</m>, шийдүүд <m>-3</m> ба <m>a</m>. <m>-3\lt-2</m> тул <m>a\gt2</m>.</p></solution>
+</exercise>
+<exercise xml:id="L17-hw-2">
+  <statement><p><m>(-2m-2)x^2+(-2m-2)x-m-2</m> гурван гишүүнт <m>m</m>-ийн ямар утгад <m>x_1\lt0\lt x_2</m> шийдтэй байх вэ? (integral.mn #6145)</p>
+  <p><ol marker="A." cols="5"><li><m>]-3;-2[</m></li><li><m>]-2;-1[</m></li><li><m>]-2;0[</m></li><li><m>[-2;-1]</m></li><li><m>m=0</m></li></ol></p></statement>
+  <hint><p>Ялгаатай тэмдэгтэй шийд <m>\iff ac\lt0</m>.</p></hint>
+  <answer><p>B. <m>]-2;-1[</m></p></answer>
+  <solution><p><m>(-2m-2)(-m-2)=2(m+1)(m+2)\lt0\iff-2\lt m\lt-1</m>.</p></solution>
+</exercise>
+<exercise xml:id="L17-hw-3">
+  <statement><p><m>x^2-2px+p+2=0</m> тэгшитгэлийн нэг шийд 3-аас их, нөгөө нь 3-аас бага байх <m>p</m>-г ол. (integral.mn #10431)</p>
+  <p><ol marker="A." cols="5"><li><m>p\gt2</m></li><li><m>p\gt\frac{11}5</m></li><li><m>p\lt\frac{11}5</m></li><li><m>p\gt3</m></li><li><m>-1\lt p\lt2</m></li></ol></p></statement>
+  <hint><p><m>f(3)\lt0</m>.</p></hint>
+  <answer><p>B. <m>p\gt\frac{11}5</m></p></answer>
+  <solution><p><m>f(3)=9-6p+p+2=11-5p\lt0\iff p\gt\frac{11}5</m>.</p></solution>
+</exercise>
+<exercise xml:id="L17-hw-4">
+  <statement><p><m>ax^2-(a^2+3)x+2=0</m> тэгшитгэл ялгаатай тэмдэгтэй хоёр шийдтэй байх <m>a</m>-г ол. (integral.mn #19719)</p>
+  <p><ol marker="A." cols="5"><li><m>a\gt0</m></li><li><m>a\lt0</m></li><li><m>a\gt3</m></li><li><m>a\lt-3</m></li><li><m>a\ne0</m></li></ol></p></statement>
+  <hint><p><m>ac\lt0</m>.</p></hint>
+  <answer><p>B. <m>a\lt0</m></p></answer>
+  <solution><p><m>a\cdot2\lt0\iff a\lt0</m>.</p></solution>
+</exercise>
+</subexercises>
+<subexercises xml:id="L17-hw-mid"><title>Дунд түвшний бодлого (бичиж бодох)</title>
+<exercise xml:id="L17-hw-5">
+  <statement><p><m>x^2+ax-1=0</m> тэгшитгэлийн хоёр шийд хоёулаа 3-аас бага байх <m>a</m>-г ол. (integral.mn #19720)</p></statement>
+  <hint><p><m>D=a^2+4\gt0</m> үргэлж. <m>x_0\lt3</m>, <m>f(3)\gt0</m>.</p></hint>
+  <answer><p><m>a\gt-\frac83</m></p></answer>
+  <solution><p><m>x_0=-\frac a2\lt3\iff a\gt-6</m>. <m>f(3)=3a+8\gt0\iff a\gt-\frac83</m>. Огтлолцол <m>a\gt-\frac83</m>.</p></solution>
+</exercise>
+<exercise xml:id="L17-hw-6">
+  <statement><p><m>ax^2-(3a-3)x+4a-4=0</m> тэгшитгэлийн нэг бодит шийд 1-ээс их, нөгөө нь 1-ээс бага байх <m>a</m>-г ол. (integral.mn #19719)</p></statement>
+  <hint><p><m>a\cdot f(1)\lt0</m>.</p></hint>
+  <answer><p><m>0\lt a\lt\frac12</m></p></answer>
+  <solution><p><m>f(1)=a-3a+3+4a-4=2a-1</m>. <m>a(2a-1)\lt0\iff0\lt a\lt\frac12</m>.</p></solution>
+</exercise>
+</subexercises>
+<subexercises xml:id="L17-hw-hard"><title>Хүнд бодлого (бичиж бодох)</title>
+<exercise xml:id="L17-hw-7">
+  <statement><p><m>(a-1)x^2-(a+1)x+2a-1=0</m> тэгшитгэлийн хоёр бодит шийд хоёулаа 1-ээс бага байх <m>a</m>-г ол. (integral.mn #436)</p></statement>
+  <hint><p><m>a\ne1</m>; <m>D\ge0</m>, <m>(a-1)f(1)\gt0</m>, <m>x_0\lt1</m>.</p></hint>
+  <answer><p><m>1-\frac{2\sqrt7}7\le a\lt1</m></p></answer>
+  <solution><p><m>a=1</m> үед тэгшитгэл шугаман, нэг шийдтэй тул хасна.</p>
+  <p>1) <m>D=(a+1)^2-4(a-1)(2a-1)=-7a^2+14a-3\ge0\iff7a^2-14a+3\le0\iff1-\frac{2\sqrt7}7\le a\le1+\frac{2\sqrt7}7</m>.</p>
+  <p>2) <m>f(1)=a-1-a-1+2a-1=2a-3</m>; <m>(a-1)(2a-3)\gt0\iff a\lt1</m> эсвэл <m>a\gt\frac32</m>.</p>
+  <p>3) <m>x_0=\frac{a+1}{2(a-1)}\lt1\iff\frac{3-a}{2(a-1)}\lt0\iff a\lt1</m> эсвэл <m>a\gt3</m>.</p>
+  <p>Огтлолцол: <m>1-\frac{2\sqrt7}7\le a\lt1</m> (<m>1+\frac{2\sqrt7}7\approx1.76\lt3</m> тул баруун хэсэг үлдэхгүй).</p></solution>
+</exercise>
+<exercise xml:id="L17-hw-8">
+  <statement><p><m>x^2-2ax+a^2-1=0</m> тэгшитгэлийн хоёр шийд хоёулаа <m>]-2;4[</m> завсарт орших <m>a</m>-г ол. (зохиосон)</p></statement>
+  <hint><p>Шийдүүд нь <m>a\pm1</m> болохыг анзаар. Эсвэл ерөнхий нөхцөлөөр шалга.</p></hint>
+  <answer><p><m>-1\lt a\lt3</m></p></answer>
+  <solution><p><m>(x-a)^2=1</m>, шийдүүд <m>a-1</m> ба <m>a+1</m>. <m>-2\lt a-1</m> ба <m>a+1\lt4</m>: <m>-1\lt a\lt3</m>.</p>
+  <p>Ерөнхий аргаар: <m>D=4\gt0</m>; <m>-2\lt x_0=a\lt4</m>; <m>f(-2)=(a+2)^2-1\gt0\iff a\lt-3</m> эсвэл <m>a\gt-1</m>; <m>f(4)=(a-4)^2-1\gt0\iff a\lt3</m> эсвэл <m>a\gt5</m>. Огтлолцол <m>-1\lt a\lt3</m>.</p></solution>
+</exercise>
+</subexercises>
+</exercises>
+</section>
+
+<!-- ================================================================== -->
+<section xml:id="L18">
+<title>Параметртэй квадрат тэнцэтгэл биш</title>
+
+<subsection xml:id="L18-segment">
+<title>Завсар дээр биелэх нөхцөл</title>
+<p>Параметртэй тэнцэтгэл бишийн хамгийн түгээмэл асуултууд:</p>
+<p><term>1. Хэрчмийн бүх цэг шийд болох.</term> <m>a\gt0</m> бол <m>f(x)\le0</m> нь шийдүүдийн хооронд биелдэг тул
+<md>f(x)\le0\ \ \forall x\in[p;q]\iff\left\{\begin{array}{l}f(p)\le0\\ f(q)\le0\end{array}\right.</md>
+(салаа дээшээ парабол хэрчмийн хамгийн их утгаа төгсгөлд авдаг). Ахлах коэффициент параметртэй бол <m>a\gt0</m>, <m>a=0</m>, <m>a\lt0</m> тохиолдлыг салгана; <m>a\lt0</m> үед хамгийн их утга оройд байж болно.</p>
+<p><term>2. Ядаж нэг шийд завсарт орох.</term> Эсрэг асуулт буюу <q>нэг ч шийд завсарт орохгүй</q> байх нөхцөлийг олоод хасах нь заримдаа хялбар. Эсвэл функцийн завсар дээрх хамгийн их (бага) утгыг ашиглана: <m>f(x)\gt0</m> ядаж нэг цэгт <m>\iff</m> <m>\max f\gt0</m>.</p>
+
+<example xml:id="L18-ex1">
+  <statement><p><m>[1;2]</m> хэрчмийн тоо бүр <m>x^2+(a-2)x-a\le0</m> тэнцэтгэл бишийн шийд болох <m>a</m>-г ол. (integral.mn #19719)</p></statement>
+  <solution><p><m>f(1)=1+a-2-a=-1\le0</m> үргэлж. <m>f(2)=4+2a-4-a=a\le0</m>. Хариу <m>a\le0</m>.</p></solution>
+</example>
+<example xml:id="L18-ex2">
+  <statement><p><m>2x^2+ax-5\gt0</m> тэнцэтгэл бишийн ядаж нэг шийд <m>|x|\lt1</m> нөхцөлийг хангах <m>a</m>-г ол. (integral.mn #19719)</p></statement>
+  <solution><p><m>f</m>-ийн салаа дээшээ тул <m>[-1;1]</m> дээрх хамгийн их утга нь төгсгөлд: <m>f(1)=a-3</m>, <m>f(-1)=-a-3</m>. <m>]-1;1[</m> нээлттэй завсарт <m>f\gt0</m> цэг олдох нь төгсгөлүүдийн аль нэгэнд <m>f\gt0</m> байхтай тэнцүү (тасралтгүй чанар): <m>a-3\gt0</m> эсвэл <m>-a-3\gt0</m>. Хариу <m>|a|\gt3</m>.</p></solution>
+</example>
+</subsection>
+
+<subsection xml:id="L18-factor">
+<title>Задардаг гурван гишүүнт, параметрийн тохиолдлууд</title>
+<p>Гурван гишүүнт шийдүүд нь параметрээр илэрхийлэгдэж задардаг бол (Виетийн теоремоор шалгах) шийдүүдийг шууд олоод, аль нь их болохоор тохиолдлуудад хуваана. Жишээ нь <m>(x-a)(x-1)\lt0</m>: <m>a\gt1</m> бол <m>]1;a[</m>; <m>a\lt1</m> бол <m>]a;1[</m>; <m>a=1</m> бол шийдгүй.</p>
+
+<example xml:id="L18-ex3">
+  <statement><p>Дурын <m>a\ne0</m>-ийн хувьд <m>x^2-3\le\left(a-\dfrac3a\right)x</m> тэнцэтгэл бишийг бод. (integral.mn #1835)</p></statement>
+  <solution><p><m>x^2-\left(a-\frac3a\right)x-3\le0</m>. Шийдүүдийн нийлбэр <m>a-\frac3a</m>, үржвэр <m>-3=a\cdot\left(-\frac3a\right)</m> тул <m>(x-a)\left(x+\frac3a\right)\le0</m>.
+  <ul>
+    <li><p><m>a\gt0</m>: <m>-\frac3a\lt0\lt a</m>, шийд <m>\left[-\frac3a;a\right]</m>.</p></li>
+    <li><p><m>a\lt0</m>: <m>a\lt0\lt-\frac3a</m>, шийд <m>\left[a;-\frac3a\right]</m>.</p></li>
+  </ul></p></solution>
+</example>
+<example xml:id="L18-ex4">
+  <statement><p><m>x^2-ax+2a\le0</m> тэнцэтгэл биш 1-ээс их ядаж нэг шийдтэй байх <m>a</m>-г ол. (integral.mn #19720)</p></statement>
+  <solution><p>Шийдийн олонлог <m>[x_1;x_2]</m> тул <m>x_2\gt1</m> байх хэрэгтэй. <m>D=a^2-8a\ge0\iff a\le0</m> эсвэл <m>a\ge8</m>. <m>x_2=\frac{a+\sqrt{a^2-8a}}2</m>.
+  <ul>
+    <li><p><m>a\ge8</m>: <m>x_2\ge\frac a2\ge4\gt1</m>, биелнэ.</p></li>
+    <li><p><m>a\le0</m>: <m>\sqrt{a^2-8a}\gt2-a</m> (<m>2-a\gt0</m>) <m>\iff a^2-8a\gt4-4a+a^2\iff a\lt-1</m>.</p></li>
+  </ul>
+  Хариу <m>a\lt-1</m> эсвэл <m>a\ge8</m>.</p></solution>
+</example>
+</subsection>
+
+<exercises xml:id="L18-hw">
+<title>Гэрийн даалгавар</title>
+<subexercises xml:id="L18-hw-test"><title>Тест</title>
+<exercise xml:id="L18-hw-1">
+  <statement><p><m>x^2+2x+m\gt0</m> тэнцэтгэл биш бүх <m>x</m>-д биелэх <m>m</m>-ийг ол. (зохиосон)</p>
+  <p><ol marker="A." cols="5"><li><m>m\gt0</m></li><li><m>m\gt1</m></li><li><m>m\ge1</m></li><li><m>m\lt1</m></li><li><m>m\gt2</m></li></ol></p></statement>
+  <hint><p><m>\frac D4=1-m\lt0</m>.</p></hint>
+  <answer><p>B. <m>m\gt1</m></p></answer>
+  <solution><p><m>a=1\gt0</m>, <m>\frac D4=1-m\lt0\iff m\gt1</m>.</p></solution>
+</exercise>
+<exercise xml:id="L18-hw-2">
+  <statement><p><m>mx^2+4x+m\lt0</m> тэнцэтгэл биш бүх <m>x</m>-д биелэх <m>m</m>-ийг ол. (зохиосон)</p>
+  <p><ol marker="A." cols="5"><li><m>m\lt0</m></li><li><m>m\lt-2</m></li><li><m>-2\lt m\lt2</m></li><li><m>m\gt2</m></li><li><m>m\le-2</m></li></ol></p></statement>
+  <hint><p><m>m=0</m> үед шугаман. <m>m\lt0</m>, <m>\frac D4=4-m^2\lt0</m>.</p></hint>
+  <answer><p>B. <m>m\lt-2</m></p></answer>
+  <solution><p><m>m=0</m>: <m>4x\lt0</m> бүх <m>x</m>-д биш. <m>m\lt0</m> ба <m>m^2\gt4</m>: <m>m\lt-2</m>.</p></solution>
+</exercise>
+<exercise xml:id="L18-hw-3">
+  <statement><p><m>a\gt1</m> үед <m>x^2-(a+1)x+a\le0</m> тэнцэтгэл бишийн шийдийн олонлог (хэрчим)-ын урт 3 бол <m>a</m>-г ол. (зохиосон)</p>
+  <p><ol marker="A." cols="5"><li><m>2</m></li><li><m>3</m></li><li><m>4</m></li><li><m>5</m></li><li><m>6</m></li></ol></p></statement>
+  <hint><p><m>(x-1)(x-a)\le0</m>.</p></hint>
+  <answer><p>C. <m>4</m></p></answer>
+  <solution><p>Шийд <m>[1;a]</m>, урт <m>a-1=3</m>, <m>a=4</m>.</p></solution>
+</exercise>
+<exercise xml:id="L18-hw-4">
+  <statement><p><m>[0;1]</m> хэрчмийн тоо бүр <m>x^2-3x+a\lt0</m> тэнцэтгэл бишийн шийд болох <m>a</m>-г ол. (зохиосон)</p>
+  <p><ol marker="A." cols="5"><li><m>a\lt0</m></li><li><m>a\lt2</m></li><li><m>a\lt\frac94</m></li><li><m>0\lt a\lt2</m></li><li><m>a\le0</m></li></ol></p></statement>
+  <hint><p><m>f(0)\lt0</m>, <m>f(1)\lt0</m>.</p></hint>
+  <answer><p>A. <m>a\lt0</m></p></answer>
+  <solution><p><m>f(0)=a\lt0</m>, <m>f(1)=a-2\lt0</m>. Огтлолцол <m>a\lt0</m>.</p></solution>
+</exercise>
+</subexercises>
+<subexercises xml:id="L18-hw-mid"><title>Дунд түвшний бодлого (бичиж бодох)</title>
+<exercise xml:id="L18-hw-5">
+  <statement><p><m>a</m>-ийн утга бүрд <m>x^2-(a+2)x+2a\lt0</m> тэнцэтгэл бишийг бод. (зохиосон)</p></statement>
+  <hint><p><m>(x-2)(x-a)\lt0</m>.</p></hint>
+  <answer><p><m>a\gt2</m>: <m>]2;a[</m>; <m>a\lt2</m>: <m>]a;2[</m>; <m>a=2</m>: шийдгүй.</p></answer>
+  <solution><p>Шийдүүдийн нийлбэр <m>a+2</m>, үржвэр <m>2a</m> тул шийдүүд 2 ба <m>a</m>. Сөрөг утга шийдүүдийн хооронд; <m>a=2</m> үед <m>(x-2)^2\lt0</m> шийдгүй.</p></solution>
+</exercise>
+<exercise xml:id="L18-hw-6">
+  <statement><p><m>x^2+ax+4\gt0</m> тэнцэтгэл биш <m>[1;3]</m> хэрчмийн бүх цэгт биелэх <m>a</m>-г ол. (зохиосон)</p></statement>
+  <hint><p>Хувьсагчийг салга: <m>x\gt0</m> тул <m>a\gt-\left(x+\frac4x\right)</m>.</p></hint>
+  <answer><p><m>a\gt-4</m></p></answer>
+  <solution><p><m>[1;3]</m> дээр <m>x\gt0</m> тул <m>x</m>-д хуваавал <m>a\gt-\left(x+\frac4x\right)</m>. Энэ нь хэрчмийн бүх цэгт биелэхийн тулд <m>a\gt\max\left(-\left(x+\frac4x\right)\right)=-\min\left(x+\frac4x\right)</m>. <m>x+\frac4x\ge2\sqrt4=4</m>, тэнцэл <m>x=2\in[1;3]</m> үед. Иймд <m>a\gt-4</m>.</p></solution>
+</exercise>
+</subexercises>
+<subexercises xml:id="L18-hw-hard"><title>Хүнд бодлого (бичиж бодох)</title>
+<exercise xml:id="L18-hw-7">
+  <statement><p><m>[-1;1]</m> хэрчмийн тоо бүр <m>ax^2+2(a+1)x+a-4\le0</m> тэнцэтгэл бишийн шийд болох <m>a</m>-г ол. (integral.mn #19720)</p></statement>
+  <hint><p><m>a\gt0</m>, <m>a=0</m>, <m>a\lt0</m> гэж салга. <m>a\lt0</m> үед оройн утгыг шалга.</p></hint>
+  <answer><p><m>a\le\frac12</m></p></answer>
+  <solution><p><m>f(-1)=a-2a-2+a-4=-6</m>, <m>f(1)=4a-2</m>.</p>
+  <p><m>a\gt0</m>: салаа дээшээ, төгсгөлүүд хангалттай: <m>4a-2\le0</m>, <m>0\lt a\le\frac12</m>.</p>
+  <p><m>a=0</m>: <m>2x-4\le0\iff x\le2</m>, <m>[-1;1]</m> бүхэлдээ орно.</p>
+  <p><m>a\lt0</m>: салаа доошоо. Орой <m>x_0=-\frac{a+1}a=-1-\frac1a\gt-1</m>. Хэрэв <m>x_0\gt1</m> (<m>-\frac12\lt a\lt0</m>) бол хэрчим дээр <m>f</m> өснө, хамгийн их нь <m>f(1)=4a-2\lt0</m>. Хэрэв <m>x_0\le1</m> (<m>a\le-\frac12</m>) бол хамгийн их нь оройн утга <m>f(x_0)=a-4-\frac{(a+1)^2}{a}=\frac{-6a-1}{a}</m>; <m>a\le-\frac12</m> үед тоологч эерэг, хуваарь сөрөг тул <m>f(x_0)\lt0</m>. Бүх <m>a\lt0</m> тохирно.</p>
+  <p>Хариу <m>a\le\frac12</m>.</p></solution>
+</exercise>
+<exercise xml:id="L18-hw-8">
+  <statement><p><m>2\gt|x+a|+x^2</m> тэнцэтгэл биш ядаж нэг эерэг шийдтэй байх <m>a</m>-г ол. (integral.mn #1816)</p></statement>
+  <hint><p><m>x^2-2\lt x+a\lt2-x^2</m> гэж бичээд <m>a</m>-г <m>x\gt0</m> дээрх хоёр функцийн хооронд байхаар зур: <m>x^2-x-2\lt a\lt-x^2-x+2</m>.</p></hint>
+  <answer><p><m>-\frac94\lt a\lt2</m></p></answer>
+  <solution><p><m>|x+a|\lt2-x^2\iff x^2-x-2\lt a\lt-x^2-x+2</m>. <m>(x;a)</m> хавтгайд <m>x\gt0</m> хэсэгт хоёр параболын хоорондох мужийг харна. <m>g(x)=-x^2-x+2</m> нь <m>x\gt0</m> дээр буурах тул түүний дээд хил <m>g(0)=2</m> (хүрэхгүй). <m>h(x)=x^2-x-2</m>-ийн хамгийн бага утга <m>h\left(\frac12\right)=-\frac94</m>. <m>x\gt0</m> үед мужийн <m>a</m>-ийн утгууд <m>\left]-\frac94;2\right[</m> бүхэлдээ хамрагдана: тухайлбал <m>a\in]-\frac94;-2]</m> бол <m>x=\frac12</m> орчим, <m>a\in]-2;2[</m> бол хангалттай бага эерэг <m>x</m> тохирно. Хариу <m>-\frac94\lt a\lt2</m>.</p></solution>
+</exercise>
+</subexercises>
+</exercises>
+</section>
 </chapter>
