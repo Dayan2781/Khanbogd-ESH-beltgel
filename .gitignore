@@ -1,0 +1,5 @@
+output/
+generated-assets/
+.cache/
+_public/
+logs/

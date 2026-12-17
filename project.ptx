@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<project ptx-version="2">
+  <targets>
+    <target name="web" format="html" />
+    <!-- runestone.academy руу хандах боломжгүй орчинд шалгах зориулалттай -->
+    <target name="web-offline" format="html">
+      <stringparams debug.rs.dev="yes"/>
+    </target>
+    <target name="print" format="pdf" latex-engine="xelatex" />
+  </targets>
+</project>

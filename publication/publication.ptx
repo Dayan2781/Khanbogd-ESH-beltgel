@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<publication>
+  <common>
+    <chunking level="2"/>
+    <tableofcontents level="2"/>
+    <exercise-inline statement="yes" hint="yes" answer="yes" solution="yes"/>
+    <exercise-divisional statement="yes" hint="yes" answer="yes" solution="yes"/>
+  </common>
+  <numbering>
+    <divisions level="2"/>
+    <blocks level="2"/>
+  </numbering>
+  <html>
+    <knowl theorem="no" proof="yes" definition="no" example="no" example-solution="yes" exercise-inline="no" exercise-divisional="no"/>
+    <search variant="textbook"/>
+  </html>
+  <latex latex-style="" />
+</publication>

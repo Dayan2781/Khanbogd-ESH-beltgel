@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- tools/schedule.py-аар үүсгэсэн. Гараар бүү засаарай. -->
+<appendix xml:id="schedule">
+  <title>Хичээлийн хуваарь</title>
+  <p>Сургалт 2026-12-21-нд эхэлж, 12 долоо хоног үргэлжилнэ. Долоо хоногт 3 цагийн хичээл орно.
+  Хичээл бүрийн гэрийн даалгаврын <term>заавар, хариу, бодолт</term> нь тухайн хичээлээс хойш 14 хоногийн дараа нээгдэнэ.</p>
+  <table xml:id="schedule-table">
+    <title>Хичээл, гэрийн даалгаврын хуваарь</title>
+    <tabular halign="left" top="minor" bottom="minor" left="minor" right="minor">
+      <row header="yes" bottom="minor"><cell>7 хоног</cell><cell>№</cell><cell>Хичээл</cell><cell>Огноо</cell><cell>Заавар нээгдэх</cell></row>
+      <row><cell>1</cell><cell>01</cell><cell>Логарифмын тодорхойлолт ба үндсэн адилтгал</cell><cell>2026-12-21 (Даваа)</cell><cell>2027-01-04</cell></row>
+      <row><cell>1</cell><cell>02</cell><cell>Логарифмын чанарууд ба суурь шилжүүлэх</cell><cell>2026-12-23 (Лхагва)</cell><cell>2027-01-06</cell></row>
+      <row><cell>1</cell><cell>03</cell><cell>Параметрээр илэрхийлэх, оронгийн тоо, харьцуулалт</cell><cell>2026-12-25 (Баасан)</cell><cell>2027-01-08</cell></row>
+      <row><cell>2</cell><cell>04</cell><cell>Шугаман ба бутархай-рационал тэгшитгэл</cell><cell>2026-12-28 (Даваа)</cell><cell>2027-01-11</cell></row>
+      <row><cell>2</cell><cell>05</cell><cell>Модультай ба иррационал тэгшитгэл</cell><cell>2026-12-30 (Лхагва)</cell><cell>2027-01-13</cell></row>
+      <row><cell>2</cell><cell>06</cell><cell>Дискриминант ба шийдийн томьёо</cell><cell>2027-01-01 (Баасан)</cell><cell>2027-01-15</cell></row>
+      <row><cell>3</cell><cell>07</cell><cell>Виетийн теорем ба урвуу теорем</cell><cell>2027-01-04 (Даваа)</cell><cell>2027-01-18</cell></row>
+      <row><cell>3</cell><cell>08</cell><cell>Шийдүүдийн тэгш хэмт илэрхийлэл</cell><cell>2027-01-06 (Лхагва)</cell><cell>2027-01-20</cell></row>
+      <row><cell>3</cell><cell>09</cell><cell>Параметртэй бодлого</cell><cell>2027-01-08 (Баасан)</cell><cell>2027-01-22</cell></row>
+      <row><cell>4</cell><cell>10</cell><cell>Парабол: орой, тэнхлэг, огтлолцол</cell><cell>2027-01-11 (Даваа)</cell><cell>2027-01-25</cell></row>
+      <row><cell>4</cell><cell>11</cell><cell>Графикийн хувиргалт</cell><cell>2027-01-13 (Лхагва)</cell><cell>2027-01-27</cell></row>
+      <row><cell>4</cell><cell>12</cell><cell>График ашиглан бодох бодлого</cell><cell>2027-01-15 (Баасан)</cell><cell>2027-01-29</cell></row>
+      <row><cell>5</cell><cell>13</cell><cell>Шугаман тэнцэтгэл биш ба систем</cell><cell>2027-01-18 (Даваа)</cell><cell>2027-02-01</cell></row>
+      <row><cell>5</cell><cell>14</cell><cell>Интервалын арга</cell><cell>2027-01-20 (Лхагва)</cell><cell>2027-02-03</cell></row>
+      <row><cell>5</cell><cell>15</cell><cell>Модультай тэнцэтгэл биш</cell><cell>2027-01-22 (Баасан)</cell><cell>2027-02-05</cell></row>
+      <row><cell>6</cell><cell>16</cell><cell>Квадрат тэнцэтгэл биш</cell><cell>2027-01-25 (Даваа)</cell><cell>2027-02-08</cell></row>
+      <row><cell>6</cell><cell>17</cell><cell>Шийдийн байршил (тоотой харьцуулах)</cell><cell>2027-01-27 (Лхагва)</cell><cell>2027-02-10</cell></row>
+      <row><cell>6</cell><cell>18</cell><cell>Параметртэй квадрат тэнцэтгэл биш</cell><cell>2027-01-29 (Баасан)</cell><cell>2027-02-12</cell></row>
+      <row><cell>7</cell><cell>19</cell><cell>Тодорхойлолт, ерөнхий гишүүн</cell><cell>2027-02-01 (Даваа)</cell><cell>2027-02-15</cell></row>
+      <row><cell>7</cell><cell>20</cell><cell>Эхний n гишүүний нийлбэр</cell><cell>2027-02-03 (Лхагва)</cell><cell>2027-02-17</cell></row>
+      <row><cell>7</cell><cell>21</cell><cell>Арифметик прогрессийн чанарууд</cell><cell>2027-02-05 (Баасан)</cell><cell>2027-02-19</cell></row>
+      <row><cell>8</cell><cell>22</cell><cell>Тодорхойлолт, ерөнхий гишүүн</cell><cell>2027-02-08 (Даваа)</cell><cell>2027-02-22</cell></row>
+      <row><cell>8</cell><cell>23</cell><cell>Эхний n гишүүний нийлбэр</cell><cell>2027-02-10 (Лхагва)</cell><cell>2027-02-24</cell></row>
+      <row><cell>8</cell><cell>24</cell><cell>Хязгааргүй буурах геометр прогресс</cell><cell>2027-02-12 (Баасан)</cell><cell>2027-02-26</cell></row>
+      <row><cell>9</cell><cell>25</cell><cell>Арифметик ба геометр прогресс хамт</cell><cell>2027-02-15 (Даваа)</cell><cell>2027-03-01</cell></row>
+      <row><cell>9</cell><cell>26</cell><cell>Өгүүлбэртэй бодлого</cell><cell>2027-02-17 (Лхагва)</cell><cell>2027-03-03</cell></row>
+      <row><cell>9</cell><cell>27</cell><cell>ЭЕШ-ийн нийлмэл бодлого</cell><cell>2027-02-19 (Баасан)</cell><cell>2027-03-05</cell></row>
+      <row><cell>10</cell><cell>28</cell><cell>Гурвалжны үндсэн теоремууд ба синусын теорем</cell><cell>2027-02-22 (Даваа)</cell><cell>2027-03-08</cell></row>
+      <row><cell>10</cell><cell>29</cell><cell>Синусын теорем: гурвалжин бодох</cell><cell>2027-02-24 (Лхагва)</cell><cell>2027-03-10</cell></row>
+      <row><cell>10</cell><cell>30</cell><cell>Синусын теоремын хэрэглээ</cell><cell>2027-02-26 (Баасан)</cell><cell>2027-03-12</cell></row>
+      <row><cell>11</cell><cell>31</cell><cell>Косинусын теорем (Пифагорын теоремын ерөнхийлөл)</cell><cell>2027-03-01 (Даваа)</cell><cell>2027-03-15</cell></row>
+      <row><cell>11</cell><cell>32</cell><cell>Медиан, биссектрисийн урт</cell><cell>2027-03-03 (Лхагва)</cell><cell>2027-03-17</cell></row>
+      <row><cell>11</cell><cell>33</cell><cell>Синус, косинусын теорем хамт</cell><cell>2027-03-05 (Баасан)</cell><cell>2027-03-19</cell></row>
+      <row><cell>12</cell><cell>34</cell><cell>Талбайн томьёонууд</cell><cell>2027-03-08 (Даваа)</cell><cell>2027-03-22</cell></row>
+      <row><cell>12</cell><cell>35</cell><cell>Герон, r ба R-ээр талбай</cell><cell>2027-03-10 (Лхагва)</cell><cell>2027-03-24</cell></row>
+      <row><cell>12</cell><cell>36</cell><cell>Талбайн харьцаа</cell><cell>2027-03-12 (Баасан)</cell><cell>2027-03-26</cell></row>
+    </tabular>
+  </table>
+</appendix>
