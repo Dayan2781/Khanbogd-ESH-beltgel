@@ -3,7 +3,7 @@
   <xi:include href="./docinfo.ptx"/>
   <book xml:id="esh-math">
     <title>ЭЕШ математик: алгебр ба геометр</title>
-    <subtitle>Ханбогд сумын 12-р ангийн бэлтгэл сургалт, 2026–2027</subtitle>
+    <subtitle>Ханбогд сумын 12-р ангийн бэлтгэл сургалт, 2027 оны намар</subtitle>
     <xi:include href="./frontmatter.ptx"/>
     <xi:include href="./ch/ch01.ptx"/>
     <xi:include href="./ch/ch02.ptx"/>
