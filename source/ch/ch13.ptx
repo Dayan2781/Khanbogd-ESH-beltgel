@@ -1,19 +1,302 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <chapter xml:id="ch13">
-  <title>Гурвалжны талбай</title>
-  <section xml:id="L34">
-    <title>Талбайн томьёонууд</title>
-    <p><em>Бэлтгэгдэж байна.</em> Хичээл орох огноо: 2027-12-15.
-    Бодлогын эх сурвалж: <url href="https://integral.mn/problems/topics/15">integral.mn бодлогын сан</url>.</p>
-  </section>
-  <section xml:id="L35">
-    <title>Герон, r ба R-ээр талбай</title>
-    <p><em>Бэлтгэгдэж байна.</em> Хичээл орох огноо: 2027-12-17.
-    Бодлогын эх сурвалж: <url href="https://integral.mn/problems/topics/15">integral.mn бодлогын сан</url>.</p>
-  </section>
-  <section xml:id="L36">
-    <title>Талбайн харьцаа</title>
-    <p><em>Бэлтгэгдэж байна.</em> Хичээл орох огноо: 2027-12-20.
-    Бодлогын эх сурвалж: <url href="https://integral.mn/problems/topics/15">integral.mn бодлогын сан</url>.</p>
-  </section>
+<title>Гурвалжны талбай</title>
+<introduction>
+  <p>Гурвалжны талбайг олох олон томьёо байдаг бөгөөд аль нь тохирохыг <em>өгөгдлөөр</em> сонгоно. Талбайн томьёонуудыг тэнцүүлэх нь өндөр, радиус, талыг олох хүчирхэг арга. Бүлгийн сүүлийн хичээлд талбайн харьцааг үзэж, курсээ дуусгана. Бодлогууд <url href="https://integral.mn/problems/topics/15">integral.mn-ийн <q>Гурвалжин</q></url> сэдвээс; сангаас олдоогүй хэсэгт <q>(зохиосон)</q> гэж тэмдэглэсэн.</p>
+</introduction>
+
+<!-- ================================================================== -->
+<section xml:id="L34">
+<title>Талбайн томьёонууд</title>
+
+<subsection xml:id="L34-formulas">
+<title>Өндөр ба өнцгөөр</title>
+<p><md>S=\frac12a\,h_a=\frac12b\,h_b=\frac12c\,h_c,\qquad S=\frac12ab\sin\gamma.</md>
+Тэгш өнцөгт гурвалжинд <m>S=\frac12ab</m> (катетуудын үржвэрийн хагас) ба <m>S=\frac12c\,h_c</m>; эндээс гипотенузын өндөр <m>h_c=\frac{ab}c</m>.</p>
+<p>Эхний томьёоноос <m>h_a=\frac{2S}a</m>: өндрүүд талуудтайгаа <em>урвуу пропорциональ</em>, <m>h_a:h_b:h_c=\frac1a:\frac1b:\frac1c</m>. Хоёр дахь томьёоноос: хоёр тал тогтмол бол талбай нь <m>\gamma=90^\circ</m> үед хамгийн их.</p>
+
+<example xml:id="L34-ex1">
+  <statement><p><m>AB=3</m>, <m>AC=5</m>, <m>\cos\angle BAC=\frac35</m> бол талбайг ол. (integral.mn #5009)</p></statement>
+  <solution><p><m>\sin A=\frac45</m>, <m>S=\frac12\cdot3\cdot5\cdot\frac45=6</m>.</p></solution>
+</example>
+<example xml:id="L34-ex2">
+  <statement><p>10, 13, 13 талуудтай гурвалжны талбайг ол. (integral.mn #12900)</p></statement>
+  <solution><p>Адил хажуут; суурийн өндөр <m>\sqrt{13^2-5^2}=12</m>. <m>S=\frac12\cdot10\cdot12=60</m>.</p></solution>
+</example>
+</subsection>
+
+<subsection xml:id="L34-similar">
+<title>Төсөө ба талбай</title>
+<p>Төсөөтэй гурвалжнуудын төсөөний коэффициент <m>k</m> бол харгалзах шугаман хэмжээ (тал, өндөр, медиан, периметр, радиус) <m>k</m> дахин, талбай <m>k^2</m> дахин ялгаатай. Гурвалжны талтай параллель шулуун түүнээс төсөөтэй гурвалжин тасална.</p>
+
+<example xml:id="L34-ex3">
+  <statement><p>Төсөөтэй гурвалжнуудын периметр 16 ба 40 см, талбайн нийлбэр 87 см² бол бага гурвалжны талбайг ол. (integral.mn #11664)</p></statement>
+  <solution><p><m>k=\frac{16}{40}=\frac25</m>, талбайн харьцаа <m>4:25</m>. Бага нь <m>87\cdot\frac4{29}=12</m> см².</p></solution>
+</example>
+<example xml:id="L34-ex4">
+  <statement><p>Адил хажуут гурвалжны хажуу тал 24 см. Талбай хамгийн их байх үеийн өндрийг ол. (integral.mn #12158)</p></statement>
+  <solution><p><m>S=\frac12\cdot24^2\sin\varphi</m> (<m>\varphi</m> оройн өнцөг) нь <m>\varphi=90^\circ</m> үед хамгийн их. Тэгэхэд суурийн өнцөг <m>45^\circ</m>, өндөр <m>24\sin45^\circ=12\sqrt2</m> см.</p></solution>
+</example>
+</subsection>
+
+<exercises xml:id="L34-hw">
+<title>Гэрийн даалгавар</title>
+<subexercises xml:id="L34-hw-test"><title>Тест</title>
+<exercise xml:id="L34-hw-1">
+  <statement><p>Адил хажуут <m>ABC</m> гурвалжны <m>AB=BC=8</m>, суурийн өнцөг <m>\frac\pi6</m> бол талбайг ол. (integral.mn #11572, ЭЕШ 2013)</p>
+  <p><ol marker="A." cols="5"><li><m>\sqrt{426}</m></li><li><m>15\sqrt3</m></li><li><m>16\sqrt3</m></li><li><m>20\sqrt3</m></li><li><m>11\sqrt3</m></li></ol></p></statement>
+  <hint><p>Оройн өнцөг <m>120^\circ</m>.</p></hint>
+  <answer><p>C. <m>16\sqrt3</m></p></answer>
+  <solution><p><m>\frac12\cdot64\cdot\sin120^\circ=16\sqrt3</m>.</p></solution>
+</exercise>
+<exercise xml:id="L34-hw-2">
+  <statement><p>5, 12, 13 талуудтай гурвалжны талбайг ол. (integral.mn #4618)</p>
+  <p><ol marker="A." cols="5"><li><m>15</m></li><li><m>36</m></li><li><m>60</m></li><li><m>18</m></li><li><m>30</m></li></ol></p></statement>
+  <hint><p>Тэгш өнцөгт.</p></hint>
+  <answer><p>E. <m>30</m></p></answer>
+  <solution><p><m>\frac12\cdot5\cdot12=30</m>.</p></solution>
+</exercise>
+<exercise xml:id="L34-hw-3">
+  <statement><p>Гурвалжны талуудын уртыг 2 дахин ихэсгэвэл талбай хэд дахин ихсэх вэ? (integral.mn #11200)</p>
+  <p><ol marker="A." cols="5"><li>2</li><li>3</li><li>4</li><li>5</li><li>6</li></ol></p></statement>
+  <hint><p><m>k^2</m>.</p></hint>
+  <answer><p>C. 4</p></answer>
+  <solution><p><m>2^2=4</m>.</p></solution>
+</exercise>
+<exercise xml:id="L34-hw-4">
+  <statement><p>Тал нь 4 зөв <m>ABC</m> гурвалжны <m>AB</m>, <m>BC</m> талын дундаж <m>P</m>, <m>Q</m> бол <m>APQC</m>-ийн талбайг ол. (integral.mn #12389)</p>
+  <p><ol marker="A." cols="5"><li><m>8</m></li><li><m>\frac{\sqrt3}2</m></li><li><m>3\sqrt3</m></li><li><m>4</m></li><li><m>8\sqrt3</m></li></ol></p></statement>
+  <hint><p><m>PBQ</m> нь <m>ABC</m>-ийн талбайн <m>\frac14</m>.</p></hint>
+  <answer><p>C. <m>3\sqrt3</m></p></answer>
+  <solution><p><m>S_{ABC}=4\sqrt3</m>; <m>\frac34\cdot4\sqrt3=3\sqrt3</m>.</p></solution>
+</exercise>
+</subexercises>
+<subexercises xml:id="L34-hw-mid"><title>Дунд түвшний бодлого (бичиж бодох)</title>
+<exercise xml:id="L34-hw-5">
+  <statement><p><m>\angle ABC=90^\circ</m>, <m>AB=BC</m> гурвалжны <m>BC</m> тал дээр <m>\frac{EC}{BC}=\frac13</m> байх <m>E</m> цэг авав. <m>S_{AEC}=24</m> бол <m>AB</m>-г ол. (integral.mn #4265, ЭЕШ 2010)</p></statement>
+  <hint><p><m>AEC</m> гурвалжны суурь <m>EC</m>, өндөр <m>AB</m>.</p></hint>
+  <answer><p><m>AB=12</m></p></answer>
+  <solution><p><m>AB=BC=x</m>. <m>S_{AEC}=\frac12\cdot\frac x3\cdot x=\frac{x^2}6=24</m>, <m>x=12</m>.</p></solution>
+</exercise>
+<exercise xml:id="L34-hw-6">
+  <statement><p>Тэгш өнцөгт гурвалжны катетууд <m>2:3</m> харьцаатай, талбай 12 бол түүнийг багтаасан дугуйн талбайг ол. (integral.mn #4247, ЭЕШ 2009)</p></statement>
+  <hint><p>Катетууд <m>2k, 3k</m>; <m>R=\frac c2</m>.</p></hint>
+  <answer><p><m>13\pi</m></p></answer>
+  <solution><p><m>3k^2=12</m>, <m>k=2</m>: катетууд 4, 6, <m>c=\sqrt{52}</m>. <m>\pi R^2=\pi\frac{52}4=13\pi</m>.</p></solution>
+</exercise>
+</subexercises>
+<subexercises xml:id="L34-hw-hard"><title>Хүнд бодлого (бичиж бодох)</title>
+<exercise xml:id="L34-hw-7">
+  <statement><p>Гурвалжны өндрүүд 12, 15, 20 бол талбайг ол. (integral.mn #11811)</p></statement>
+  <hint><p>Талууд <m>\frac{2S}{12}, \frac{2S}{15}, \frac{2S}{20}</m>; харьцаа <m>5:4:3</m>.</p></hint>
+  <answer><p><m>S=150</m></p></answer>
+  <solution><p><m>\frac1{12}:\frac1{15}:\frac1{20}=5:4:3</m> тул тэгш өнцөгт; талууд <m>5k, 4k, 3k</m>, <m>S=6k^2</m>. Нөгөө талаас хамгийн богино өндөр 12 нь хамгийн урт тал <m>5k</m>-д буух ба <m>S=\frac12\cdot5k\cdot12=30k</m>. <m>6k^2=30k</m>, <m>k=5</m>: талууд 25, 20, 15, <m>S=150</m>.</p></solution>
+</exercise>
+<exercise xml:id="L34-hw-8">
+  <statement><p>Адил хажуут гурвалжны суурьтай параллель шулуун хажуу талыг оройгоос <m>5:3</m> харьцаатай хэсэгт хуваажээ. Хэсгүүдийн талбайн ялгавар 56 см² бол гурвалжны талбайг ол. (integral.mn #7709)</p></statement>
+  <hint><p>Тасарсан жижиг гурвалжны төсөөний коэффициент <m>\frac58</m>.</p></hint>
+  <answer><p><m>256</m> см²</p></answer>
+  <solution><p>Талбайн харьцаа <m>\frac{25}{64}</m>: жижиг гурвалжин <m>25t</m>, трапец <m>39t</m>. <m>14t=56</m>, <m>t=4</m>; <m>S=64\cdot4=256</m>.</p></solution>
+</exercise>
+</subexercises>
+</exercises>
+</section>
+
+<!-- ================================================================== -->
+<section xml:id="L35">
+<title>Герон, <m>r</m> ба <m>R</m>-ээр талбай</title>
+
+<subsection xml:id="L35-heron">
+<title>Героны томьёо</title>
+<p>Гурван тал мэдэгдвэл (<m>p=\frac{a+b+c}2</m>)
+<md>S=\sqrt{p(p-a)(p-b)(p-c)}.</md>
+Тооцоог хялбарчлахын тулд язгуур дор үржигдэхүүнүүдийг анхны тоонд задлаад квадратуудыг гаргана. Сурах ёстой <q>сайхан</q> гурвалжнууд: 13, 14, 15 (<m>S=84</m>); 5, 5, 6 (<m>S=12</m>); 3, 4, 5 (<m>S=6</m>).</p>
+
+<example xml:id="L35-ex1">
+  <statement><p>Талууд нь 5, 6, 7 гурвалжны талбайг ол. (integral.mn #11238)</p></statement>
+  <solution><p><m>p=9</m>; <m>S=\sqrt{9\cdot4\cdot3\cdot2}=\sqrt{216}=6\sqrt6</m>.</p></solution>
+</example>
+<example xml:id="L35-ex2">
+  <statement><p>13, 14, 15 талуудтай гурвалжны талбай, <m>r</m>, <m>R</m> ба 14 талын өндрийг ол. (зохиосон)</p></statement>
+  <solution><p><m>p=21</m>, <m>S=\sqrt{21\cdot8\cdot7\cdot6}=\sqrt{7056}=84</m>. <m>r=\frac Sp=4</m>, <m>R=\frac{abc}{4S}=\frac{2730}{336}=\frac{65}8</m>, <m>h=\frac{2\cdot84}{14}=12</m>.</p></solution>
+</example>
+</subsection>
+
+<subsection xml:id="L35-rR">
+<title>Багтсан ба багтаасан тойргийн радиус</title>
+<p><md>S=p\,r,\qquad S=\frac{abc}{4R}.</md>
+Эхнийх нь гурвалжныг багтсан тойргийн төвөөр гурван гурвалжинд хуваахад (өндөр нь бүгд <m>r</m>), хоёр дахь нь <m>S=\frac12ab\sin\gamma</m> ба <m>\sin\gamma=\frac c{2R}</m>-ээс гарна.</p>
+<p><term>Тэгш өнцөгт гурвалжинд</term>: <m>R=\frac c2</m>, <m>r=\frac{a+b-c}2</m>. <term>Зөв гурвалжинд</term>: <m>R=\frac a{\sqrt3}</m>, <m>r=\frac a{2\sqrt3}=\frac R2</m>.</p>
+
+<example xml:id="L35-ex3">
+  <statement><p>Тэгш өнцөгт гурвалжны катетууд 15 ба 8 бол багтсан тойргийн радиусыг ол. (integral.mn #12003, ЭЕШ 2008)</p></statement>
+  <solution><p><m>c=17</m>, <m>r=\frac{15+8-17}2=3</m>. (Шалгалт: <m>S=60</m>, <m>p=20</m>, <m>r=3</m> ✓.)</p></solution>
+</example>
+<example xml:id="L35-ex4">
+  <statement><p>Тэгш өнцөгт гурвалжны гипотенуз 5 см, түүнд татсан өндөр 2 см бол <m>r</m> ба <m>R</m>-ийг ол. (integral.mn #2470)</p></statement>
+  <solution><p><m>R=\frac52</m>. <m>ab=ch=10</m>, <m>a^2+b^2=25</m>, <m>(a+b)^2=45</m>, <m>a+b=3\sqrt5</m>. <m>r=\frac{3\sqrt5-5}2</m>.</p></solution>
+</example>
+</subsection>
+
+<exercises xml:id="L35-hw">
+<title>Гэрийн даалгавар</title>
+<subexercises xml:id="L35-hw-test"><title>Тест</title>
+<exercise xml:id="L35-hw-1">
+  <statement><p>Талууд нь 10, 12, 14 гурвалжны талбайг ол. (integral.mn #12305)</p>
+  <p><ol marker="A." cols="5"><li><m>24</m></li><li><m>32\sqrt2</m></li><li><m>12\sqrt6</m></li><li><m>16\sqrt3</m></li><li><m>24\sqrt6</m></li></ol></p></statement>
+  <hint><p>5, 6, 7 гурвалжинтай төсөөтэй.</p></hint>
+  <answer><p>E. <m>24\sqrt6</m></p></answer>
+  <solution><p><m>4\cdot6\sqrt6=24\sqrt6</m> (эсвэл <m>\sqrt{18\cdot8\cdot6\cdot4}</m>).</p></solution>
+</exercise>
+<exercise xml:id="L35-hw-2">
+  <statement><p>3 талтай зөв гурвалжинд багтсан тойргийн радиусыг ол. (integral.mn #14282)</p>
+  <p><ol marker="A." cols="5"><li><m>1</m></li><li><m>2</m></li><li><m>\frac{\sqrt3}2</m></li><li><m>\frac1{\sqrt3}</m></li><li><m>\frac13</m></li></ol></p></statement>
+  <hint><p><m>r=\frac a{2\sqrt3}</m>.</p></hint>
+  <answer><p>C. <m>\frac{\sqrt3}2</m></p></answer>
+  <solution><p><m>\frac3{2\sqrt3}=\frac{\sqrt3}2</m>.</p></solution>
+</exercise>
+<exercise xml:id="L35-hw-3">
+  <statement><p>Тэгш өнцөгт <m>\triangle ABC</m>-ийн <m>\angle A=90^\circ</m>, <m>BC=10</m>, <m>r=2</m> бол богино катетыг ол. (integral.mn #11731)</p>
+  <p><ol marker="A." cols="5"><li><m>2</m></li><li><m>4</m></li><li><m>6</m></li><li><m>8</m></li><li><m>10</m></li></ol></p></statement>
+  <hint><p><m>b+c=14</m>, <m>b^2+c^2=100</m>.</p></hint>
+  <answer><p>C. <m>6</m></p></answer>
+  <solution><p><m>bc=\frac{196-100}2=48</m>: 6 ба 8.</p></solution>
+</exercise>
+<exercise xml:id="L35-hw-4">
+  <statement><p>Тэгш өнцөгт гурвалжны периметр 12, нэг өнцгийн тангенс <m>\frac5{12}</m> бол <m>R+r</m>-ийг ол. (integral.mn #13771)</p>
+  <p><ol marker="A." cols="5"><li><m>3</m></li><li><m>3.2</m></li><li><m>3.3</m></li><li><m>3.4</m></li><li><m>4</m></li></ol></p></statement>
+  <hint><p>Талууд <m>5k, 12k, 13k</m>.</p></hint>
+  <answer><p>D. <m>3.4</m></p></answer>
+  <solution><p><m>30k=12</m>, <m>k=0.4</m>: 2, 4.8, 5.2. <m>R=2.6</m>, <m>r=\frac{2+4.8-5.2}2=0.8</m>.</p></solution>
+</exercise>
+</subexercises>
+<subexercises xml:id="L35-hw-mid"><title>Дунд түвшний бодлого (бичиж бодох)</title>
+<exercise xml:id="L35-hw-5">
+  <statement><p>Талууд нь 5, 5, 6 гурвалжны <m>S</m>, <m>r</m>, <m>R</m>-ийг ол. (зохиосон)</p></statement>
+  <hint><p><m>p=8</m>.</p></hint>
+  <answer><p><m>S=12</m>, <m>r=\frac32</m>, <m>R=\frac{25}8</m>.</p></answer>
+  <solution><p><m>S=\sqrt{8\cdot3\cdot3\cdot2}=12</m>. <m>r=\frac{12}8</m>. <m>R=\frac{150}{48}=\frac{25}8</m>.</p></solution>
+</exercise>
+<exercise xml:id="L35-hw-6">
+  <statement><p>Тэгш өнцөгт гурвалжинд багтсан тойргийн радиус 3, гипотенузад буусан өндөр 8 бол гипотенузыг ол. (integral.mn #7708)</p></statement>
+  <hint><p><m>a+b=c+6</m>, <m>ab=8c</m>; мөн <m>h\le\frac c2</m> байх ёстой.</p></hint>
+  <answer><p>Ийм гурвалжин олдохгүй.</p></answer>
+  <solution><p><m>(c+6)^2=c^2+16c</m>, <m>12c+36=16c</m>, <m>c=9</m>. Гэвч гипотенузын өндөр <m>h\le\frac c2=4.5</m> (оройн цэг гипотенузыг диаметртэй тойрог дээр), харин <m>h=8\gt4.5</m>. Мөн <m>a+b=15</m>, <m>ab=72</m> системд бодит шийд байхгүй (<m>225-288\lt0</m>). Хариу: ийм гурвалжин олдохгүй.</p></solution>
+</exercise>
+</subexercises>
+<subexercises xml:id="L35-hw-hard"><title>Хүнд бодлого (бичиж бодох)</title>
+<exercise xml:id="L35-hw-7">
+  <statement><p>Гурвалжны багтаасан тойргийн радиус <m>R</m>, талуудын харьцаа <m>1:2:2</m> бол талбайг <m>R</m>-ээр илэрхийл. (integral.mn #2405)</p></statement>
+  <hint><p>Талууд <m>k, 2k, 2k</m>; Героны томьёо ба <m>S=\frac{abc}{4R}</m>-ийг тэнцүүл.</p></hint>
+  <answer><p><m>S=\dfrac{15\sqrt{15}}{64}R^2</m></p></answer>
+  <solution><p><m>p=\frac{5k}2</m>, <m>S=\sqrt{\frac{5k}2\cdot\frac{3k}2\cdot\frac k2\cdot\frac k2}=\frac{\sqrt{15}}4k^2</m>. <m>S=\frac{4k^3}{4R}=\frac{k^3}R</m>. Тэнцүүлбэл <m>k=\frac{\sqrt{15}}4R</m>. <m>S=\frac{\sqrt{15}}4\cdot\frac{15}{16}R^2=\frac{15\sqrt{15}}{64}R^2</m>.</p></solution>
+</exercise>
+<exercise xml:id="L35-hw-8">
+  <statement><p>Гурвалжны өндрүүд <m>h_a, h_b, h_c</m> ба багтсан тойргийн радиус <m>r</m> бол <m>\dfrac1{h_a}+\dfrac1{h_b}+\dfrac1{h_c}=\dfrac1r</m> болохыг батал. Үүнийг ашиглан өндрүүд нь 3, 4, 6 гурвалжны <m>r</m>-ийг ол. (зохиосон)</p></statement>
+  <hint><p><m>\frac1{h_a}=\frac a{2S}</m>.</p></hint>
+  <answer><p><m>r=\frac43</m></p></answer>
+  <solution><p><m>\frac1{h_a}+\frac1{h_b}+\frac1{h_c}=\frac{a+b+c}{2S}=\frac{2p}{2pr}=\frac1r</m>. <m>\frac13+\frac14+\frac16=\frac34</m>, <m>r=\frac43</m>.</p></solution>
+</exercise>
+</subexercises>
+</exercises>
+</section>
+
+<!-- ================================================================== -->
+<section xml:id="L36">
+<title>Талбайн харьцаа</title>
+
+<subsection xml:id="L36-basic">
+<title>Нийтлэг өндөр, нийтлэг өнцөг</title>
+<p><term>1. Нийтлэг өндөр.</term> Нэг оройтой, суурь нь нэг шулуун дээр орших гурвалжнуудын талбайн харьцаа нь суурийн харьцаатай тэнцүү. Тухайлбал <em>медиан</em> гурвалжныг тэнцүү талбайтай хоёр хэсэгт; гурван медиан тэнцүү талбайтай 6 гурвалжинд хуваана. Биссектрис талбайг налсан талуудын харьцаагаар хуваана.</p>
+<p><term>2. Нийтлэг өнцөг.</term> <m>M\in AB</m>, <m>N\in AC</m> бол
+<md>\frac{S_{AMN}}{S_{ABC}}=\frac{AM\cdot AN}{AB\cdot AC}.</md></p>
+<p><term>3. Төсөө.</term> Талбайн харьцаа <m>k^2</m>.</p>
+
+<example xml:id="L36-ex1">
+  <statement><p><m>ABC</m>-ийн <m>AB, BC, CA</m> талууд дээр <m>\frac{AM}{MB}=\frac25</m>, <m>\frac{BN}{NC}=\frac56</m>, <m>\frac{CK}{KA}=\frac37</m> байх <m>M, N, K</m> цэгүүд авав. <m>\frac{S_{MNK}}{S_{ABC}}</m>-г ол. (integral.mn #4122, ЭЕШ 2006)</p></statement>
+  <solution><p>Булангийн гурвалжнуудыг хас. <m>\frac{S_{AMK}}S=\frac27\cdot\frac7{10}=\frac15</m>, <m>\frac{S_{BNM}}S=\frac57\cdot\frac5{11}=\frac{25}{77}</m>, <m>\frac{S_{CKN}}S=\frac6{11}\cdot\frac3{10}=\frac9{55}</m>. <m>1-\frac15-\frac{25}{77}-\frac9{55}=\frac{385-77-125-63}{385}=\frac{120}{385}=\frac{24}{77}</m>.</p></solution>
+</example>
+<example xml:id="L36-ex2">
+  <statement><p><m>AB=5</m>, <m>AC=12</m>, <m>BC=13</m> гурвалжны <m>A</m> оройн биссектрисийн суурь <m>D</m> бол <m>ABD</m> гурвалжны талбайг ол. (integral.mn #5049)</p></statement>
+  <solution><p><m>S_{ABC}=30</m> (тэгш өнцөгт). Биссектрис талбайг <m>5:12</m> харьцаагаар хуваана: <m>S_{ABD}=30\cdot\frac5{17}=\frac{150}{17}</m>.</p></solution>
+</example>
+</subsection>
+
+<subsection xml:id="L36-advanced">
+<title>Трапец ба медиануудтай бодлого</title>
+<p>Трапецийн диагоналиуд түүнийг 4 гурвалжинд хуваана: суурьт налсан хоёр нь төсөөтэй (<m>S_1</m>, <m>S_2</m>), хажуу талд налсан хоёр нь тэнцүү талбайтай бөгөөд тус бүр <m>\sqrt{S_1S_2}</m>. Иймд трапецийн талбай <m>\left(\sqrt{S_1}+\sqrt{S_2}\right)^2</m>.</p>
+<p>Медиануудаас зохиосон гурвалжны талбай анхны гурвалжны талбайн <m>\frac34</m> хэсэг.</p>
+
+<example xml:id="L36-ex3">
+  <statement><p>Трапецийн диагоналиудын огтлолцол <m>O</m>. Сууриудад налсан гурвалжнуудын талбай 4 ба 9 бол трапецийн талбайг ол. (зохиосон)</p></statement>
+  <solution><p>Дээрх дүрмээр хажуугийн гурвалжин бүр <m>\sqrt{4\cdot9}=6</m> (баталгааг гэрийн даалгаврын 7-р бодлогоос үз). <m>S=4+9+6+6=25=(2+3)^2</m>.</p></solution>
+</example>
+<example xml:id="L36-ex4">
+  <statement><p>Адил хажуут гурвалжны суурьтай параллель хоёр шулуун талбайг оройгоос <m>9:55:161</m> харьцаатай хэсгүүдэд хуваав. Хажуу тал ямар харьцаатай хэсгүүдэд хуваагдах вэ? (integral.mn #7710)</p></statement>
+  <solution><p>Оройгоос эхлэх гурвалжнуудын талбай <m>9:64:225</m> (хуримтлуулсан нийлбэр), төсөөний коэффициент <m>3:8:15</m>. Хэсгүүд <m>3:(8-3):(15-8)=3:5:7</m>.</p></solution>
+</example>
+</subsection>
+
+<exercises xml:id="L36-hw">
+<title>Гэрийн даалгавар</title>
+<subexercises xml:id="L36-hw-test"><title>Тест</title>
+<exercise xml:id="L36-hw-1">
+  <statement><p><m>S_{ABC}=36</m>; <m>AB</m> дээр <m>AM:MB=1:2</m>, <m>AC</m> дээр <m>AN:NC=1:1</m> байх <m>M</m>, <m>N</m> цэгүүд. <m>S_{AMN}</m>-г ол. (зохиосон)</p>
+  <p><ol marker="A." cols="5"><li><m>4</m></li><li><m>6</m></li><li><m>9</m></li><li><m>12</m></li><li><m>18</m></li></ol></p></statement>
+  <hint><p><m>\frac13\cdot\frac12</m>.</p></hint>
+  <answer><p>B. <m>6</m></p></answer>
+  <solution><p><m>36\cdot\frac16=6</m>.</p></solution>
+</exercise>
+<exercise xml:id="L36-hw-2">
+  <statement><p>Гурвалжны гурван медиан түүнийг хэдэн тэнцүү талбайтай гурвалжинд хуваах вэ? (зохиосон)</p>
+  <p><ol marker="A." cols="5"><li>3</li><li>4</li><li>6</li><li>9</li><li>Тэнцүү биш</li></ol></p></statement>
+  <hint><p>Медиан бүр талбайг хоёр тэнцүү хувааж, хүндийн төв <m>2:1</m> харьцаагаар хуваана.</p></hint>
+  <answer><p>C. 6</p></answer>
+  <solution><p>6 гурвалжин тус бүр <m>\frac S6</m>.</p></solution>
+</exercise>
+<exercise xml:id="L36-hw-3">
+  <statement><p>Гурвалжны медиануудын урт 3, 4, 5 бол талбайг ол. (integral.mn #4649)</p>
+  <p><ol marker="A." cols="5"><li><m>1</m></li><li><m>4</m></li><li><m>6</m></li><li><m>8</m></li><li><m>10</m></li></ol></p></statement>
+  <hint><p>Медиануудаас зохиосон гурвалжны талбай <m>\frac34S</m>.</p></hint>
+  <answer><p>D. <m>8</m></p></answer>
+  <solution><p>3, 4, 5 гурвалжны талбай 6 <m>=\frac34S</m>, <m>S=8</m>.</p></solution>
+</exercise>
+<exercise xml:id="L36-hw-4">
+  <statement><p>Гурвалжны 9 ба 12 урттай медианууд перпендикуляр бол талбайг ол. (integral.mn #4718)</p>
+  <p><ol marker="A." cols="5"><li><m>108</m></li><li><m>96</m></li><li><m>84</m></li><li><m>72</m></li><li><m>60</m></li></ol></p></statement>
+  <hint><p><m>S_{BGC}=\frac12\cdot6\cdot8</m>; <m>S=3S_{BGC}</m>.</p></hint>
+  <answer><p>D. <m>72</m></p></answer>
+  <solution><p><m>S_{BGC}=24</m>, <m>S=72</m>.</p></solution>
+</exercise>
+</subexercises>
+<subexercises xml:id="L36-hw-mid"><title>Дунд түвшний бодлого (бичиж бодох)</title>
+<exercise xml:id="L36-hw-5">
+  <statement><p><m>ABC</m>-ийн <m>AB, BC, CA</m> дээр <m>\frac{AM}{MB}=\frac7{19}</m>, <m>\frac{BN}{NC}=\frac{11}{13}</m>, <m>\frac{CK}{KA}=\frac37</m> байх цэгүүд авав. <m>\frac{S_{MNK}}{S_{ABC}}</m>-г ол. (integral.mn #4151, ЭЕШ 2006)</p></statement>
+  <hint><p><m>\frac{AM}{AB}=\frac7{26}</m>, <m>\frac{BN}{BC}=\frac{11}{24}</m>, <m>\frac{CK}{CA}=\frac3{10}</m>.</p></hint>
+  <answer><p><m>\frac{49}{156}</m></p></answer>
+  <solution><p><m>\frac{S_{AMK}}S=\frac7{26}\cdot\frac7{10}=\frac{49}{260}</m>, <m>\frac{S_{BNM}}S=\frac{19}{26}\cdot\frac{11}{24}=\frac{209}{624}</m>, <m>\frac{S_{CKN}}S=\frac{13}{24}\cdot\frac3{10}=\frac{13}{80}</m>. <m>1-\frac{49}{260}-\frac{209}{624}-\frac{13}{80}=\frac{3120-588-1045-507}{3120}=\frac{980}{3120}=\frac{49}{156}</m>.</p></solution>
+</exercise>
+<exercise xml:id="L36-hw-6">
+  <statement><p>Трапецийн диагоналиуд огтлолцох цэг <m>O</m>, сууриуд <m>AD=12</m>, <m>BC=4</m>, <m>S_{BOC}=3</m> бол трапецийн талбайг ол. (зохиосон)</p></statement>
+  <hint><p><m>AOD\sim COB</m>, <m>k=3</m>.</p></hint>
+  <answer><p><m>48</m></p></answer>
+  <solution><p><m>S_{AOD}=9\cdot3=27</m>. Хажуугийн гурвалжнууд <m>\sqrt{3\cdot27}=9</m>. <m>S=3+27+9+9=48=(\sqrt3+\sqrt{27})^2</m>.</p></solution>
+</exercise>
+</subexercises>
+<subexercises xml:id="L36-hw-hard"><title>Хүнд бодлого (бичиж бодох)</title>
+<exercise xml:id="L36-hw-7">
+  <statement><p>Трапецийн хажуугийн гурвалжнуудын талбай тэнцүү бөгөөд <m>\sqrt{S_1S_2}</m> болохыг батал (<m>S_1, S_2</m> нь сууриудад налсан гурвалжнуудын талбай). (зохиосон)</p></statement>
+  <hint><p><m>S_{ABD}=S_{ACD}</m> (нийтлэг суурь <m>AD</m>, ижил өндөр). <m>\frac{S_{AOB}}{S_{BOC}}=\frac{AO}{OC}=\frac{S_{AOD}}{S_{DOC}}</m>.</p></hint>
+  <answer><p>Баталгааг бодолтоос хар.</p></answer>
+  <solution><p><m>ABCD</m>, <m>AD\parallel BC</m>, <m>S_1=S_{BOC}</m>, <m>S_2=S_{AOD}</m>, <m>S_3=S_{AOB}</m>, <m>S_4=S_{COD}</m>. <m>S_{ABD}=S_{ACD}</m> тул <m>S_3+S_2=S_4+S_2</m>, <m>S_3=S_4</m>. <m>B</m> оройтой <m>AOB</m> ба <m>COB</m> нь нийтлэг өндөртэй: <m>\frac{S_3}{S_1}=\frac{AO}{OC}</m>. <m>D</m> оройтой <m>AOD</m> ба <m>COD</m>: <m>\frac{S_2}{S_4}=\frac{AO}{OC}</m>. Иймд <m>S_3S_4=S_1S_2</m>, <m>S_3^2=S_1S_2</m>.</p></solution>
+</exercise>
+<exercise xml:id="L36-hw-8">
+  <statement><p><m>ABC</m> гурвалжны <m>BC</m> талын медианы үргэлжлэл багтаасан тойрогтой <m>D</m> цэгт огтлолцов. Медиануудын огтлолцол <m>M</m>, <m>S_{ABC}:S_{DBC}=3:5</m> бол <m>MBC</m> ба <m>DBC</m> гурвалжнуудын <m>M</m>, <m>D</m> оройн өндрүүдийн харьцааг ол. (integral.mn #7738)</p></statement>
+  <hint><p>Нийтлэг суурь <m>BC</m> тул өндрүүдийн харьцаа = талбайн харьцаа. <m>S_{MBC}=\frac13S_{ABC}</m>.</p></hint>
+  <answer><p><m>1:5</m></p></answer>
+  <solution><p><m>S_{MBC}=\frac13S_{ABC}</m>. <m>\frac{S_{MBC}}{S_{DBC}}=\frac13\cdot\frac35=\frac15</m>. Нийтлэг суурь <m>BC</m> тул <m>h_M:h_D=1:5</m>.</p></solution>
+</exercise>
+</subexercises>
+</exercises>
+</section>
 </chapter>
