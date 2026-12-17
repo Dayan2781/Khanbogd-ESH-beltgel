@@ -1,19 +1,324 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <chapter xml:id="ch04">
-  <title>Виетийн теорем</title>
-  <section xml:id="L07">
-    <title>Виетийн теорем ба урвуу теорем</title>
-    <p><em>Бэлтгэгдэж байна.</em> Хичээл орох огноо: 2027-10-13.
-    Бодлогын эх сурвалж: <url href="https://integral.mn/problems/topics/7">integral.mn бодлогын сан</url>.</p>
-  </section>
-  <section xml:id="L08">
-    <title>Шийдүүдийн тэгш хэмт илэрхийлэл</title>
-    <p><em>Бэлтгэгдэж байна.</em> Хичээл орох огноо: 2027-10-15.
-    Бодлогын эх сурвалж: <url href="https://integral.mn/problems/topics/7">integral.mn бодлогын сан</url>.</p>
-  </section>
-  <section xml:id="L09">
-    <title>Параметртэй бодлого</title>
-    <p><em>Бэлтгэгдэж байна.</em> Хичээл орох огноо: 2027-10-18.
-    Бодлогын эх сурвалж: <url href="https://integral.mn/problems/topics/7">integral.mn бодлогын сан</url>.</p>
-  </section>
+<title>Виетийн теорем</title>
+<introduction>
+  <p>Виетийн теорем нь квадрат тэгшитгэлийн шийдийг <em>олохгүйгээр</em> тэдгээрийн нийлбэр, үржвэрийг шууд коэффициентээс нь уншиж авах боломж олгоно. ЭЕШ-д <m>x_1^2+x_2^2</m>, <m>x_1^4+x_2^4</m> зэргийг олох, шийд нь өгөгдсөн тэгшитгэл зохиох, параметртэй бодлого жил бүр гардаг. Бодлогууд <url href="https://integral.mn/problems/topics/7">integral.mn-ийн <q>Алгебрийн тэгшитгэл</q></url> сэдвээс.</p>
+</introduction>
+
+<!-- ================================================================== -->
+<section xml:id="L07">
+<title>Виетийн теорем ба урвуу теорем</title>
+
+<subsection xml:id="L07-vieta">
+<title>Виетийн теорем</title>
+<theorem xml:id="thm-vieta">
+  <title>Виет</title>
+  <statement><p><m>x_1, x_2</m> нь <m>ax^2+bx+c=0</m> (<m>a\ne0</m>) тэгшитгэлийн шийдүүд бол
+  <md>x_1+x_2=-\frac ba,\qquad x_1x_2=\frac ca.</md>
+  Тухайлбал <m>x^2+px+q=0</m> бол <m>x_1+x_2=-p</m>, <m>x_1x_2=q</m>.</p></statement>
+  <proof><p><m>x_{1,2}=\frac{-b\pm\sqrt D}{2a}</m>-ийг нэмбэл <m>-\frac{2b}{2a}</m>, үржүүлбэл <m>\frac{b^2-D}{4a^2}=\frac{4ac}{4a^2}=\frac ca</m>.</p></proof>
+</theorem>
+<p>Хэрэглээ:
+<ul>
+  <li><p>Нэг шийд өгөгдвөл нөгөөг нийлбэр эсвэл үржвэрээс шууд олно.</p></li>
+  <li><p>Шийдүүдийн хоорондох нөхцөл (<m>x_1-x_2=5</m> гэх мэт) өгөгдвөл нийлбэртэй нь систем болгон бодно.</p></li>
+  <li><p>Анхаар: Виетийн томьёо <m>D\ge0</m> үед бодит шийдүүдийн хувьд утгатай. Параметртэй бодлогод <m>D\ge0</m> нөхцөлийг мартаж болохгүй.</p></li>
+</ul></p>
+<remark><p>Куб олон гишүүнт <m>x^3+mx^2+nx+k</m>-ийн шийдүүд <m>x_1, x_2, x_3</m> бол <m>x_1+x_2+x_3=-m</m>, <m>x_1x_2+x_1x_3+x_2x_3=n</m>, <m>x_1x_2x_3=-k</m>. Энэ нь <m>(x-x_1)(x-x_2)(x-x_3)</m>-ийг задлахад гарна.</p></remark>
+
+<example xml:id="L07-ex1">
+  <statement><p><m>x^2+3x+c=0</m> тэгшитгэлийн нэг шийд <m>x=1</m> бол нөгөө шийд хэд вэ? (integral.mn #11283)</p></statement>
+  <solution><p><m>x_1+x_2=-3</m> тул <m>x_2=-3-1=-4</m>. (<m>c</m>-г олох шаардлагагүй.)</p></solution>
+</example>
+<example xml:id="L07-ex2">
+  <statement><p><m>x^2+3x+m=0</m> тэгшитгэлийн нэг шийд нөгөөгөөсөө 5-аар их бол <m>m</m>-ийг ол. (integral.mn #13881)</p></statement>
+  <solution><p><m>x_1-x_2=5</m>, <m>x_1+x_2=-3</m>. Эндээс <m>x_1=1</m>, <m>x_2=-4</m>, ба <m>m=x_1x_2=-4</m>.</p></solution>
+</example>
+</subsection>
+
+<subsection xml:id="L07-converse">
+<title>Урвуу теорем: шийдээр нь тэгшитгэл зохиох</title>
+<theorem xml:id="thm-vieta-converse">
+  <statement><p>Хэрэв <m>u+v=S</m>, <m>uv=P</m> бол <m>u, v</m> нь <m>x^2-Sx+P=0</m> тэгшитгэлийн шийдүүд.</p></statement>
+</theorem>
+<p>Иймд шийд нь өгөгдсөн тэгшитгэл зохиохдоо зөвхөн <em>нийлбэр</em> ба <em>үржвэрийг</em> олоход хангалттай. Рационал коэффициенттэй тэгшитгэлийн нэг шийд <m>m+\sqrt n</m> бол нөгөө нь <m>m-\sqrt n</m> (хосмог) байна. Мөн <q>нийлбэр нь <m>S</m>, үржвэр нь <m>P</m> байх тоонуудыг ол</q> бодлого нь <m>x^2-Sx+P=0</m>-ийг бодох явдал.</p>
+
+<example xml:id="L07-ex3">
+  <statement><p><m>x=2+\sqrt3</m> тоо нэг шийд нь болдог тэгшитгэл аль нь вэ: <m>x^2+4x-1=0</m>, <m>x^2-4x-1=0</m>, <m>x^2-4x+7=0</m>, <m>x^2+4x-7=0</m>, <m>x^2-4x+1=0</m>? (integral.mn #11537, ЭЕШ 2014)</p></statement>
+  <solution><p>Нөгөө шийд нь <m>2-\sqrt3</m> гэж үзвэл нийлбэр <m>4</m>, үржвэр <m>4-3=1</m>. Тэгшитгэл <m>x^2-4x+1=0</m>.</p></solution>
+</example>
+<example xml:id="L07-ex4">
+  <statement><p><m>3+\sqrt2</m>, <m>3-\sqrt2</m> тоонууд шийд нь болох квадрат тэгшитгэл зохио. (integral.mn #10181)</p></statement>
+  <solution><p>Нийлбэр <m>6</m>, үржвэр <m>9-2=7</m>: <m>x^2-6x+7=0</m>.</p></solution>
+</example>
+</subsection>
+
+<exercises xml:id="L07-hw">
+<title>Гэрийн даалгавар</title>
+<subexercises xml:id="L07-hw-test"><title>Тест</title>
+<exercise xml:id="L07-hw-1">
+  <statement><p><m>x^2+3x+2+k=0</m> тэгшитгэлийн нэг шийд <m>x=-1</m> бол нөгөө шийд хэд вэ? (integral.mn #14637)</p>
+  <p><ol marker="A." cols="5"><li><m>0</m></li><li><m>2</m></li><li><m>-2</m></li><li><m>1</m></li><li><m>2+k</m></li></ol></p></statement>
+  <hint><p>Нийлбэр <m>-3</m>.</p></hint>
+  <answer><p>C. <m>-2</m></p></answer>
+  <solution><p><m>x_2=-3-(-1)=-2</m>.</p></solution>
+</exercise>
+<exercise xml:id="L07-hw-2">
+  <statement><p><m>2x^2-ax+6=0</m> тэгшитгэлийн нэг шийд 3 бол нөгөө шийдийг ол. (integral.mn #12105)</p>
+  <p><ol marker="A." cols="5"><li><m>-1</m></li><li><m>0</m></li><li><m>\frac13</m></li><li><m>\frac12</m></li><li><m>1</m></li></ol></p></statement>
+  <hint><p>Үржвэр <m>\frac62=3</m>.</p></hint>
+  <answer><p>E. <m>1</m></p></answer>
+  <solution><p><m>3\cdot x_2=3</m>, <m>x_2=1</m>.</p></solution>
+</exercise>
+<exercise xml:id="L07-hw-3">
+  <statement><p><m>f(x)=x^3+mx^2-x+3</m> олон гишүүнтийн язгуурууд нь <m>x_1=3</m>, <m>x_2</m>, <m>x_3</m> бол <m>x_1+x_2+x_3</m> хэд вэ? (integral.mn #17698, ЭЕШ 2020)</p>
+  <p><ol marker="A." cols="5"><li><m>0</m></li><li><m>2</m></li><li><m>-1</m></li><li><m>3</m></li><li><m>-3</m></li></ol></p></statement>
+  <hint><p><m>f(3)=0</m>-оос <m>m</m>-ийг ол. Кубын Виет: нийлбэр <m>=-m</m>.</p></hint>
+  <answer><p>D. <m>3</m></p></answer>
+  <solution><p><m>27+9m-3+3=0</m>, <m>m=-3</m>. Нийлбэр <m>-m=3</m>.</p></solution>
+</exercise>
+<exercise xml:id="L07-hw-4">
+  <statement><p><m>f(x)=x^3+mx^2+nx+9</m> олон гишүүнтийн язгуурууд <m>x_1=-3</m>, <m>x_2=3</m>, <m>x_3</m> бол <m>m+n</m>-ийг ол. (integral.mn #17876)</p>
+  <p><ol marker="A." cols="5"><li><m>0</m></li><li><m>-8</m></li><li><m>8</m></li><li><m>-10</m></li><li><m>10</m></li></ol></p></statement>
+  <hint><p>Үржвэр <m>x_1x_2x_3=-9</m>.</p></hint>
+  <answer><p>D. <m>-10</m></p></answer>
+  <solution><p><m>-9x_3=-9</m>, <m>x_3=1</m>. <m>m=-(x_1+x_2+x_3)=-1</m>, <m>n=x_1x_2+x_1x_3+x_2x_3=-9-3+3=-9</m>. <m>m+n=-10</m>.</p></solution>
+</exercise>
+</subexercises>
+<subexercises xml:id="L07-hw-mid"><title>Дунд түвшний бодлого (бичиж бодох)</title>
+<exercise xml:id="L07-hw-5">
+  <statement><p><m>x^2+3x-6=0</m> тэгшитгэлийн шийдүүд <m>\alpha</m>, <m>\beta</m> бол <m>2\alpha+\beta</m>, <m>\alpha+2\beta</m> тоонууд шийд нь болох квадрат тэгшитгэл зохио. (integral.mn #10181)</p></statement>
+  <hint><p>Шинэ шийдүүдийн нийлбэр <m>3(\alpha+\beta)</m>; үржвэрийг <m>(\alpha+\beta)^2</m> ба <m>\alpha\beta</m>-ээр илэрхийл.</p></hint>
+  <answer><p><m>x^2+9x+12=0</m></p></answer>
+  <solution><p><m>\alpha+\beta=-3</m>, <m>\alpha\beta=-6</m>. Нийлбэр <m>-9</m>. Үржвэр <m>2\alpha^2+5\alpha\beta+2\beta^2=2(\alpha+\beta)^2+\alpha\beta=18-6=12</m>.</p></solution>
+</exercise>
+<exercise xml:id="L07-hw-6">
+  <statement><p><m>x^2+2mx+15=0</m> тэгшитгэлийн шийдүүдийн ялгавар 2 бол <m>m</m> ба шийдүүдийг ол. (integral.mn #10178)</p></statement>
+  <hint><p><m>(x_1-x_2)^2=(x_1+x_2)^2-4x_1x_2</m>.</p></hint>
+  <answer><p><m>m=4</m>: <m>-3, -5</m>; <m>m=-4</m>: <m>3, 5</m>.</p></answer>
+  <solution><p><m>4=4m^2-60</m>, <m>m^2=16</m>. <m>m=4</m>: <m>x^2+8x+15=0</m>, шийд <m>-3, -5</m>. <m>m=-4</m>: шийд <m>3, 5</m>.</p></solution>
+</exercise>
+</subexercises>
+<subexercises xml:id="L07-hw-hard"><title>Хүнд бодлого (бичиж бодох)</title>
+<exercise xml:id="L07-hw-7">
+  <statement><p><m>x^2+(a+1)x+2a=0</m> тэгшитгэл <m>x_1, x_2</m> гэсэн хоёр бодит шийдтэй (давхар байж болно). <m>x_1^2+x_2^2</m> хамгийн бага байх <m>a</m>-г ол. (integral.mn #11345)</p></statement>
+  <hint><p><m>x_1^2+x_2^2=(a-1)^2</m> болно. Гэхдээ <m>a</m> нь <m>D\ge0</m> нөхцөлийг хангах ёстой.</p></hint>
+  <answer><p><m>a=3-2\sqrt2</m></p></answer>
+  <solution><p><m>x_1^2+x_2^2=(a+1)^2-4a=(a-1)^2</m>. <m>D=(a+1)^2-8a=a^2-6a+1\ge0</m> бол <m>a\le3-2\sqrt2</m> эсвэл <m>a\ge3+2\sqrt2</m>. <m>a=1</m> энэ мужид орохгүй. Мужийн 1-д хамгийн ойр цэг нь <m>3-2\sqrt2\approx0.17</m> (<m>3+2\sqrt2\approx5.83</m>-аас ойр). Хариу <m>a=3-2\sqrt2</m>.</p></solution>
+</exercise>
+<exercise xml:id="L07-hw-8">
+  <statement><p><m>x^2-x-1=0</m> тэгшитгэлийн шийдүүд <m>\alpha\gt\beta</m> бол <m>\alpha^{n+2}-\beta^{n+2}=\alpha^{n+1}-\beta^{n+1}+\alpha^n-\beta^n</m> болохыг батлаад <m>\alpha^7-\beta^7</m>-ийг ол. (integral.mn #10165)</p></statement>
+  <hint><p><m>\alpha^2=\alpha+1</m>-ийг <m>\alpha^n</m>-ээр үржүүл. <m>d_n=\alpha^n-\beta^n</m> гэвэл <m>d_{n+2}=d_{n+1}+d_n</m>, <m>d_0=0</m>, <m>d_1=\sqrt5</m>.</p></hint>
+  <answer><p><m>13\sqrt5</m></p></answer>
+  <solution><p><m>\alpha^{n+2}=\alpha^{n+1}+\alpha^n</m>, <m>\beta^{n+2}=\beta^{n+1}+\beta^n</m>; хасвал батлагдана. <m>\alpha-\beta=\sqrt D=\sqrt5</m>. Дараалал: <m>d_1=\sqrt5</m>, <m>d_2=\sqrt5</m>, <m>d_3=2\sqrt5</m>, <m>d_4=3\sqrt5</m>, <m>d_5=5\sqrt5</m>, <m>d_6=8\sqrt5</m>, <m>d_7=13\sqrt5</m>.</p></solution>
+</exercise>
+</subexercises>
+</exercises>
+</section>
+
+<!-- ================================================================== -->
+<section xml:id="L08">
+<title>Шийдүүдийн тэгш хэмт илэрхийлэл</title>
+
+<subsection xml:id="L08-sym">
+<title>Нийлбэр ба үржвэрээр илэрхийлэх</title>
+<p><m>x_1, x_2</m>-ийг сольход өөрчлөгдөхгүй илэрхийллийг <term>тэгш хэмт</term> гэнэ. Ийм илэрхийлэл бүрийг <m>s=x_1+x_2</m>, <m>p=x_1x_2</m>-ээр илэрхийлж болно:
+<md>
+  <mrow>x_1^2+x_2^2\amp=s^2-2p,</mrow>
+  <mrow>x_1^3+x_2^3\amp=s^3-3ps,</mrow>
+  <mrow>\frac1{x_1}+\frac1{x_2}\amp=\frac sp,\qquad \frac{x_1}{x_2}+\frac{x_2}{x_1}=\frac{s^2-2p}{p},</mrow>
+  <mrow>x_1^2x_2+x_1x_2^2\amp=ps,\qquad (x_1-x_2)^2=s^2-4p.</mrow>
+</md>
+Бодох арга: (1) <m>s</m>, <m>p</m>-г Виетээр ол; (2) илэрхийллийг <m>s</m>, <m>p</m>-ээр бич; (3) орлуул. Шийдийг өөрийг нь (язгууртай тоо) олж орлуулах нь урт бөгөөд алдаа гаргах магадлал өндөр.</p>
+
+<example xml:id="L08-ex1">
+  <statement><p><m>x^2-3x+1=0</m> тэгшитгэлийн шийдүүд <m>x_1, x_2</m> бол <m>x_1^3+x_2^3</m>-ийг ол. (integral.mn #11289)</p></statement>
+  <solution><p><m>s=3</m>, <m>p=1</m>: <m>s^3-3ps=27-9=18</m>.</p></solution>
+</example>
+<example xml:id="L08-ex2">
+  <statement><p><m>a</m> ба <m>b</m> нь <m>5x^2+x-2=0</m> тэгшитгэлийн шийд бол <m>\dfrac{2ab^2+2a^2b}{b^2-3ab+a^2}</m>-ийг ол. (integral.mn #11303, ЭЕШ 2011)</p></statement>
+  <solution><p><m>s=-\frac15</m>, <m>p=-\frac25</m>. Хүртвэр <m>2ps=\frac4{25}</m>. Хуваарь <m>a^2+b^2-3ab=s^2-5p=\frac1{25}+2=\frac{51}{25}</m>. Хариу <m>\frac4{51}</m>.</p></solution>
+</example>
+</subsection>
+
+<subsection xml:id="L08-higher">
+<title>Дээд зэрэг ба шинэ тэгшитгэл</title>
+<p>Дөрөвдүгээр зэргийг квадратыг квадратлах замаар олно:
+<md>x_1^4+x_2^4=(x_1^2+x_2^2)^2-2p^2.</md>
+Шийдүүдээс хамаарсан шинэ тоонууд (<m>x_1^2</m> ба <m>x_2^2</m>, <m>\frac1{x_1}</m> ба <m>\frac1{x_2}</m>, <m>x_1+1</m> ба <m>x_2+1</m> гэх мэт) шийд нь болох тэгшитгэл зохиохдоо шинэ тоонуудын нийлбэр <m>S</m>, үржвэр <m>P</m>-г <m>s, p</m>-ээр илэрхийлээд <m>x^2-Sx+P=0</m> гэж бичнэ.</p>
+
+<example xml:id="L08-ex3">
+  <statement><p><m>x^2+3x+1=0</m> тэгшитгэлийн язгуурууд <m>x_1, x_2</m> бол <m>x_1^4+x_2^4</m>-ийг ол. (integral.mn #11418, ЭЕШ 2015)</p></statement>
+  <solution><p><m>s=-3</m>, <m>p=1</m>. <m>x_1^2+x_2^2=9-2=7</m>, <m>x_1^4+x_2^4=49-2=47</m>.</p></solution>
+</example>
+<example xml:id="L08-ex4">
+  <statement><p><m>x^2+2x-5=0</m> тэгшитгэлийн шийдүүд <m>x_1, x_2</m> бол <m>x_1^2</m>, <m>x_2^2</m> шийд нь болох тэгшитгэлийг ол. (integral.mn #12233)</p></statement>
+  <solution><p><m>s=-2</m>, <m>p=-5</m>. <m>S=x_1^2+x_2^2=4+10=14</m>, <m>P=p^2=25</m>. Тэгшитгэл <m>x^2-14x+25=0</m>.</p></solution>
+</example>
+</subsection>
+
+<exercises xml:id="L08-hw">
+<title>Гэрийн даалгавар</title>
+<subexercises xml:id="L08-hw-test"><title>Тест</title>
+<exercise xml:id="L08-hw-1">
+  <statement><p><m>x^2-3x+1=0</m> тэгшитгэлийн язгуурууд <m>x_1, x_2</m> бол <m>x_1^4+x_2^4=?</m> (integral.mn #11260, ЭЕШ 2015)</p>
+  <p><ol marker="A." cols="5"><li><m>21</m></li><li><m>47</m></li><li><m>63</m></li><li><m>81</m></li><li><m>123</m></li></ol></p></statement>
+  <hint><p>Эхлээд <m>x_1^2+x_2^2</m>.</p></hint>
+  <answer><p>B. <m>47</m></p></answer>
+  <solution><p><m>x_1^2+x_2^2=9-2=7</m>, <m>49-2=47</m>.</p></solution>
+</exercise>
+<exercise xml:id="L08-hw-2">
+  <statement><p><m>x^2+4x+1=0</m> тэгшитгэлийн язгуурууд <m>x_1, x_2</m> бол <m>x_1^4+x_2^4=?</m> (integral.mn #11377, ЭЕШ 2015)</p>
+  <p><ol marker="A." cols="5"><li><m>140</m></li><li><m>224</m></li><li><m>194</m></li><li><m>256</m></li><li><m>326</m></li></ol></p></statement>
+  <hint><p><m>s=-4</m>, <m>p=1</m>.</p></hint>
+  <answer><p>C. <m>194</m></p></answer>
+  <solution><p><m>16-2=14</m>, <m>196-2=194</m>.</p></solution>
+</exercise>
+<exercise xml:id="L08-hw-3">
+  <statement><p><m>a</m>, <m>b</m> нь <m>3x^2-x-1=0</m>-ийн шийдүүд бол <m>\dfrac{3ab^2+3a^2b}{b^2+a^2}</m>-ийг ол. (integral.mn #13671, ЭЕШ 2010)</p>
+  <p><ol marker="A." cols="5"><li><m>-\frac37</m></li><li><m>\frac13</m></li><li><m>\frac4{51}</m></li><li><m>1</m></li><li><m>3</m></li></ol></p></statement>
+  <hint><p>Хүртвэр <m>3ps</m>, хуваарь <m>s^2-2p</m>.</p></hint>
+  <answer><p>A. <m>-\frac37</m></p></answer>
+  <solution><p><m>s=\frac13</m>, <m>p=-\frac13</m>. <m>3ps=-\frac13</m>, <m>s^2-2p=\frac19+\frac23=\frac79</m>. Харьцаа <m>-\frac37</m>.</p></solution>
+</exercise>
+<exercise xml:id="L08-hw-4">
+  <statement><p><m>x^2+\frac52x-\frac37=0</m> тэгшитгэлийн шийдүүд <m>x_1, x_2</m> бол <m>\dfrac{x_1+x_2}{x_1^3+x_2^3}</m>-ийг ол. (integral.mn #11729)</p>
+  <p><ol marker="A." cols="5"><li><m>\frac{15}{14}</m></li><li><m>\frac7{187}</m></li><li><m>-\frac7{211}</m></li><li><m>-\frac{28}{187}</m></li><li><m>\frac{28}{211}</m></li></ol></p></statement>
+  <hint><p><m>x_1^3+x_2^3=s(s^2-3p)</m> тул илэрхийлэл <m>\frac1{s^2-3p}</m>.</p></hint>
+  <answer><p>E. <m>\frac{28}{211}</m></p></answer>
+  <solution><p><m>s^2-3p=\frac{25}4+\frac97=\frac{211}{28}</m>.</p></solution>
+</exercise>
+</subexercises>
+<subexercises xml:id="L08-hw-mid"><title>Дунд түвшний бодлого (бичиж бодох)</title>
+<exercise xml:id="L08-hw-5">
+  <statement><p><m>x_1, x_2</m> нь <m>ax^2+bx+c=0</m> (<m>c\ne0</m>) тэгшитгэлийн шийдүүд бол <m>\dfrac1{x_1^2}</m>, <m>\dfrac1{x_2^2}</m> шийд нь болох квадрат тэгшитгэл зохио. (integral.mn #4775)</p></statement>
+  <hint><p><m>\frac1{x_1^2}+\frac1{x_2^2}=\frac{s^2-2p}{p^2}</m>, үржвэр <m>\frac1{p^2}</m>. Дараа нь <m>c^2</m>-аар үржүүл.</p></hint>
+  <answer><p><m>c^2x^2-(b^2-2ac)x+a^2=0</m></p></answer>
+  <solution><p><m>s=-\frac ba</m>, <m>p=\frac ca</m>. <m>S=\frac{b^2/a^2-2c/a}{c^2/a^2}=\frac{b^2-2ac}{c^2}</m>, <m>P=\frac{a^2}{c^2}</m>. <m>x^2-Sx+P=0</m>-ийг <m>c^2</m>-аар үржүүлбэл хариу гарна.</p></solution>
+</exercise>
+<exercise xml:id="L08-hw-6">
+  <statement><p><m>x^2+(a-2)x+a-4=0</m> тэгшитгэлийн хоёр язгуурын квадратуудын нийлбэр хамгийн бага байх <m>a</m>-г ол. (integral.mn #11321, ЭЕШ 2007)</p></statement>
+  <hint><p><m>x_1^2+x_2^2</m>-ийг <m>a</m>-ийн квадрат гурван гишүүнт болгоод бүтэн квадрат ялга. <m>D\ge0</m> эсэхийг шалга.</p></hint>
+  <answer><p><m>a=3</m></p></answer>
+  <solution><p><m>(a-2)^2-2(a-4)=a^2-6a+12=(a-3)^2+3</m>, хамгийн бага нь <m>a=3</m>-д. <m>D=(a-2)^2-4(a-4)=(a-4)^2+4\gt0</m> үргэлж, тул тохирно.</p></solution>
+</exercise>
+</subexercises>
+<subexercises xml:id="L08-hw-hard"><title>Хүнд бодлого (бичиж бодох)</title>
+<exercise xml:id="L08-hw-7">
+  <statement><p><m>x^2-\frac k4x+\frac{\sqrt3}4=0</m> тэгшитгэлийн хоёр шийд <m>\sin\theta</m>, <m>\cos\theta</m> (<m>45^\circ\lt\theta\lt90^\circ</m>). <m>\sin\theta\cos\theta</m>, <m>\sin\theta+\cos\theta</m>, <m>k</m> ба <m>\theta</m>-г ол. (integral.mn #10096)</p></statement>
+  <hint><p><m>(\sin\theta+\cos\theta)^2=1+2\sin\theta\cos\theta</m>. <m>\frac{2+\sqrt3}{2}=\left(\frac{\sqrt3+1}2\right)^2</m>.</p></hint>
+  <answer><p><m>\sin\theta\cos\theta=\frac{\sqrt3}4</m>, <m>\sin\theta+\cos\theta=\frac{\sqrt3+1}2</m>, <m>k=2(\sqrt3+1)</m>, <m>\theta=60^\circ</m>.</p></answer>
+  <solution><p>Виетээр үржвэр <m>\frac{\sqrt3}4</m>, нийлбэр <m>\frac k4</m>. <m>(\sin\theta+\cos\theta)^2=1+\frac{\sqrt3}2=\left(\frac{\sqrt3+1}2\right)^2</m>, эерэг тул <m>\sin\theta+\cos\theta=\frac{\sqrt3+1}2</m>, <m>k=2(\sqrt3+1)</m>. <m>\sin2\theta=\frac{\sqrt3}2</m>, <m>90^\circ\lt2\theta\lt180^\circ</m> тул <m>2\theta=120^\circ</m>, <m>\theta=60^\circ</m>.</p></solution>
+</exercise>
+<exercise xml:id="L08-hw-8">
+  <statement><p><m>a\gt0</m>. <m>x^2+ax+2a=0</m>-ийн шийдүүд <m>\alpha, \beta</m>, харин <m>x^2-3ax+3a+1=0</m>-ийн шийдүүд <m>\alpha+R</m>, <m>\beta+R</m> бол <m>a</m> ба <m>R</m>-г ол. (integral.mn #10178)</p></statement>
+  <hint><p>Хоёр тэгшитгэлд Виетийг бич: нийлбэрээс <m>R</m>-г <m>a</m>-аар, үржвэрээс <m>a</m>-г ол.</p></hint>
+  <answer><p><m>a=1</m>, <m>R=2</m></p></answer>
+  <solution><p><m>\alpha+\beta=-a</m>, <m>\alpha\beta=2a</m>. Нийлбэр: <m>-a+2R=3a</m>, <m>R=2a</m>. Үржвэр: <m>\alpha\beta+R(\alpha+\beta)+R^2=2a-2a^2+4a^2=3a+1</m>, <m>2a^2-a-1=0</m>, <m>a=1</m> (<m>a\gt0</m>). <m>R=2</m>. (Энэ үед шийдүүд комплекс тоо боловч Виетийн томьёо хүчинтэй хэвээр.)</p></solution>
+</exercise>
+</subexercises>
+</exercises>
+</section>
+
+<!-- ================================================================== -->
+<section xml:id="L09">
+<title>Параметртэй бодлого</title>
+
+<subsection xml:id="L09-sign">
+<title>Шийдүүдийн тэмдэг</title>
+<p><m>x^2+px+q=0</m> тэгшитгэлийн шийдүүдийн тэмдгийг шийдийг олохгүйгээр тогтооно:
+<ul>
+  <li><p><term>Эсрэг тэмдэгтэй</term> хоёр шийд: <m>q\lt0</m> (энэ үед <m>D\gt0</m> автоматаар).</p></li>
+  <li><p><term>Хоёулаа эерэг</term>: <m>D\ge0</m>, <m>x_1+x_2\gt0</m>, <m>x_1x_2\gt0</m>.</p></li>
+  <li><p><term>Хоёулаа сөрөг</term>: <m>D\ge0</m>, <m>x_1+x_2\lt0</m>, <m>x_1x_2\gt0</m>.</p></li>
+</ul>
+Ерөнхий <m>ax^2+bx+c</m> үед <m>\frac ca</m>, <m>-\frac ba</m>-г ашиглана. Хэрэв <m>a</m> параметрээс хамаарвал <m>a=0</m> тохиолдлыг тусад нь шалга.</p>
+<p>Хоёр хувьсагчтай тэгш хэмт систем (<m>x^2+y^2</m>, <m>xy</m> өгөгдсөн) нь <m>(x+y)^2</m> ба <m>(x-y)^2</m>-аар бодогдоно; систем <q>яг хоёр шийдтэй</q> байх нь ихэвчлэн <m>(x-y)^2=0</m> эсвэл <m>(x+y)^2=0</m> болох үе.</p>
+
+<example xml:id="L09-ex1">
+  <statement><p><m>x^2-(m+1)x+m+4=0</m> тэгшитгэл хоёр ялгаатай эерэг шийдтэй байх <m>m</m>-ийн мужийг ол.</p></statement>
+  <solution><p><m>D=(m+1)^2-4(m+4)=m^2-2m-15=(m-5)(m+3)\gt0</m>: <m>m\lt-3</m> эсвэл <m>m\gt5</m>. Нийлбэр <m>m+1\gt0</m>, үржвэр <m>m+4\gt0</m>: <m>m\gt-1</m>. Огтлолцол: <m>m\gt5</m>.</p></solution>
+</example>
+<example xml:id="L09-ex2">
+  <statement><p><m>x^2+2x+m-3=0</m> тэгшитгэл эсрэг тэмдэгтэй шийдтэй байх <m>m</m>-ийг ол.</p></statement>
+  <solution><p>Үржвэр сөрөг: <m>m-3\lt0</m>, <m>m\lt3</m>.</p></solution>
+</example>
+</subsection>
+
+<subsection xml:id="L09-relation">
+<title>Шийдүүдийн хоорондын хамаарал, ерөнхий шийд</title>
+<p><q>Нэг шийд нь нөгөөгийн 2 дахин</q>, <q>шийдүүдийн квадратын нийлбэр 10</q> гэх мэт нөхцөлийг Виеттэй хамт систем болгон бодно. <q>Хоёр тэгшитгэлийн ерөнхий шийд</q>-ийг олохдоо тэгшитгэлүүдийг хасаж <m>x^2</m>-ийг устгана; гарсан шугаман тэгшитгэлээс ерөнхий шийдийг илэрхийлнэ. Төгсгөлд нь заавал шалгана.</p>
+
+<example xml:id="L09-ex3">
+  <statement><p><m>x^2-6x+m=0</m> тэгшитгэлийн нэг шийд нөгөөгөөсөө 2 дахин их бол <m>m</m>-г ол.</p></statement>
+  <solution><p><m>x_1=2x_2</m>, <m>x_1+x_2=3x_2=6</m>, <m>x_2=2</m>, <m>x_1=4</m>. <m>m=x_1x_2=8</m>.</p></solution>
+</example>
+<example xml:id="L09-ex4">
+  <statement><p><m>x^2-2x+a=0</m>, <m>x^2+ax-2=0</m> тэгшитгэлүүд яг нэг ерөнхий шийдтэй бол <m>a</m>-г ол. (integral.mn #12286)</p></statement>
+  <solution><p>Хасвал <m>-(2+a)x+(a+2)=(a+2)(1-x)=0</m>. <m>a=-2</m> бол тэгшитгэлүүд ижил (<m>x^2-2x-2=0</m>), хоёр ерөнхий шийдтэй. Иймд <m>x=1</m>: <m>1-2+a=0</m>, <m>a=1</m>. Шалгалт: <m>(x-1)^2=0</m> ба <m>x^2+x-2=(x-1)(x+2)=0</m>, ерөнхий шийд ганц <m>x=1</m>.</p></solution>
+</example>
+</subsection>
+
+<exercises xml:id="L09-hw">
+<title>Гэрийн даалгавар</title>
+<subexercises xml:id="L09-hw-test"><title>Тест</title>
+<exercise xml:id="L09-hw-1">
+  <statement><p><m>a^2x+9=6ax</m> тэгшитгэлийн шийд <m>x=1</m> бол <m>a=?</m> (integral.mn #11234)</p>
+  <p><ol marker="A." cols="5"><li><m>-3</m></li><li><m>-2</m></li><li><m>-9</m></li><li><m>1</m></li><li><m>3</m></li></ol></p></statement>
+  <hint><p><m>x=1</m> орлуул.</p></hint>
+  <answer><p>E. <m>3</m></p></answer>
+  <solution><p><m>a^2-6a+9=(a-3)^2=0</m>.</p></solution>
+</exercise>
+<exercise xml:id="L09-hw-2">
+  <statement><p><m>3ax-b=bx-3a</m> тэгшитгэлийн <m>x</m>-ийн утгыг ол (<m>3a\ne b</m>). (integral.mn #14232)</p>
+  <p><ol marker="A." cols="5"><li><m>b</m></li><li><m>-1</m></li><li><m>0</m></li><li><m>3a-b</m></li><li><m>1</m></li></ol></p></statement>
+  <hint><p><m>x(3a-b)=b-3a</m>.</p></hint>
+  <answer><p>B. <m>-1</m></p></answer>
+  <solution><p><m>x=\frac{b-3a}{3a-b}=-1</m>.</p></solution>
+</exercise>
+<exercise xml:id="L09-hw-3">
+  <statement><p><m>\begin{cases}x^2+y^2=2a+3\\ xy=a+1\end{cases}</m> систем яг хоёр шийдтэй байх <m>a</m>-г ол. (integral.mn #6184)</p>
+  <p><ol marker="A." cols="4"><li><m>\frac54</m></li><li><m>\frac34</m></li><li><m>-\frac54</m></li><li><m>-\frac32</m></li></ol></p></statement>
+  <hint><p><m>(x+y)^2=4a+5</m>, <m>(x-y)^2=1</m>.</p></hint>
+  <answer><p>C. <m>-\frac54</m></p></answer>
+  <solution><p><m>x-y=\pm1</m> үргэлж хоёр сонголт. <m>4a+5\gt0</m> бол <m>x+y=\pm\sqrt{4a+5}</m>, нийт 4 шийд; <m>4a+5=0</m> бол яг 2 шийд. <m>a=-\frac54</m>.</p></solution>
+</exercise>
+<exercise xml:id="L09-hw-4">
+  <statement><p><m>\begin{cases}y=x^2+2a\\ x=y^2+2a\end{cases}</m> систем <m>a</m>-ийн ямар утганд ганц шийдтэй вэ? (integral.mn #6177)</p>
+  <p><ol marker="A." cols="4"><li><m>1</m></li><li><m>\frac14</m></li><li><m>\frac18</m></li><li><m>-\frac38</m></li></ol></p></statement>
+  <hint><p>Систем тэгш хэмт: <m>(x,y)</m> шийд бол <m>(y,x)</m> ч шийд. Ганц шийд бол <m>x=y</m>, ба <m>x^2-x+2a=0</m> давхар шийдтэй.</p></hint>
+  <answer><p>C. <m>\frac18</m></p></answer>
+  <solution><p><m>1-8a=0</m>, <m>a=\frac18</m>. Хасвал <m>(y-x)(1+x+y)=0</m>; <m>x+y=-1</m> салаа <m>a=\frac18</m> үед <m>x^2+x+\frac54=0</m> (шийдгүй) болох тул шийд ганц.</p></solution>
+</exercise>
+</subexercises>
+<subexercises xml:id="L09-hw-mid"><title>Дунд түвшний бодлого (бичиж бодох)</title>
+<exercise xml:id="L09-hw-5">
+  <statement><p><m>\begin{cases}y=(x-b)^2\\ x=(y-b)^2\end{cases}</m> систем <m>b</m>-ийн ямар утганд ганц шийдтэй вэ? (integral.mn #6178)</p></statement>
+  <hint><p>Тэгш хэмийн санаагаар <m>x=y</m>, <m>x^2-(2b+1)x+b^2=0</m> давхар шийдтэй байх ёстой. Нөгөө салаа <m>x+y=2b-1</m>-ийг шалга (<m>x, y\ge0</m>).</p></hint>
+  <answer><p><m>b=-\frac14</m></p></answer>
+  <solution><p><m>D=(2b+1)^2-4b^2=4b+1=0</m>, <m>b=-\frac14</m>. Хасвал <m>(y-x)(1+x+y-2b)=0</m>; нөгөө салаа <m>x+y=2b-1=-\frac32</m>, гэтэл <m>x,y</m> нь квадрат тул <m>\ge0</m>, боломжгүй. Ганц шийд <m>x=y=\frac14</m>.</p></solution>
+</exercise>
+<exercise xml:id="L09-hw-6">
+  <statement><p><m>\begin{cases}x^2+y^2=2(2a+3)\\ xy=-2a-1\end{cases}</m> систем хоёр шийдтэй байх <m>a</m>-г ол. (integral.mn #6183)</p></statement>
+  <hint><p><m>(x+y)^2</m>, <m>(x-y)^2</m>-ийг <m>a</m>-аар илэрхийл.</p></hint>
+  <answer><p><m>a=-1</m></p></answer>
+  <solution><p><m>(x+y)^2=4a+6-4a-2=4</m>, <m>x+y=\pm2</m>. <m>(x-y)^2=4a+6+4a+2=8a+8</m>. <m>8a+8\gt0</m> бол 4 шийд, <m>=0</m> бол 2 шийд. <m>a=-1</m>.</p></solution>
+</exercise>
+</subexercises>
+<subexercises xml:id="L09-hw-hard"><title>Хүнд бодлого (бичиж бодох)</title>
+<exercise xml:id="L09-hw-7">
+  <statement><p><m>\dfrac{a(x+2)+1}{x-3}=5</m> тэгшитгэл <m>x\gt2</m> байх шийдтэй байх <m>a</m>-гийн мужийг ол. (integral.mn #365)</p></statement>
+  <hint><p><m>x=\frac{2a+16}{5-a}</m> (<m>a\ne5</m>). <m>x\gt2</m> ба <m>x\ne3</m> нөхцөлийг <m>a</m>-гийн хувьд бод.</p></hint>
+  <answer><p><m>a\in\left(-\frac32;-\frac15\right)\cup\left(-\frac15;5\right)</m></p></answer>
+  <solution><p><m>a(x+2)+1=5x-15</m>, <m>(5-a)x=2a+16</m>. <m>a=5</m> бол <m>0=26</m>, шийдгүй. <m>x-2=\frac{4a+6}{5-a}\gt0</m> бол <m>-\frac32\lt a\lt5</m>. <m>x\ne3</m>: <m>2a+16\ne15-3a</m>, <m>a\ne-\frac15</m>.</p></solution>
+</exercise>
+<exercise xml:id="L09-hw-8">
+  <statement><p><m>x^2+2\sqrt a\,x+|4-a|\le0</m> тэнцэтгэл биш <m>a</m>-ийн ямар утганд цор ганц шийдтэй вэ? (integral.mn #11730)</p></statement>
+  <hint><p>Дээшээ харсан парабол <m>\le0</m> байх цэг ганц бол <m>D=0</m>. <m>a\ge0</m> байх ёстой.</p></hint>
+  <answer><p><m>a=2</m></p></answer>
+  <solution><p><m>\frac D4=a-|4-a|=0</m>. <m>0\le a\le4</m>: <m>a=4-a</m>, <m>a=2</m>. <m>a\gt4</m>: <m>a=a-4</m> боломжгүй. Хариу <m>a=2</m> (ганц шийд <m>x=-\sqrt2</m>).</p></solution>
+</exercise>
+</subexercises>
+</exercises>
+</section>
 </chapter>
