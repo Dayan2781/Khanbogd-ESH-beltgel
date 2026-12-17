@@ -1,19 +1,314 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <chapter xml:id="ch05">
-  <title>Квадрат функцийн график</title>
-  <section xml:id="L10">
-    <title>Парабол: орой, тэнхлэг, огтлолцол</title>
-    <p><em>Бэлтгэгдэж байна.</em> Хичээл орох огноо: 2027-10-20.
-    Бодлогын эх сурвалж: <url href="https://integral.mn/problems/topics/6">integral.mn бодлогын сан</url>.</p>
-  </section>
-  <section xml:id="L11">
-    <title>Графикийн хувиргалт</title>
-    <p><em>Бэлтгэгдэж байна.</em> Хичээл орох огноо: 2027-10-22.
-    Бодлогын эх сурвалж: <url href="https://integral.mn/problems/topics/6">integral.mn бодлогын сан</url>.</p>
-  </section>
-  <section xml:id="L12">
-    <title>График ашиглан бодох бодлого</title>
-    <p><em>Бэлтгэгдэж байна.</em> Хичээл орох огноо: 2027-10-25.
-    Бодлогын эх сурвалж: <url href="https://integral.mn/problems/topics/6">integral.mn бодлогын сан</url>.</p>
-  </section>
+<title>Квадрат функцийн график</title>
+<introduction>
+  <p><m>y=ax^2+bx+c</m> функцийн график (парабол)-ыг хурдан, зөв төсөөлөх нь квадрат тэгшитгэл, тэнцэтгэл биш, параметртэй бодлогыг <q>харж</q> бодох боломж олгоно. Бодлогууд <url href="https://integral.mn/problems/topics/6">integral.mn-ийн <q>Функц</q></url> сэдвээс; сангаас олдоогүй хэсэгт <q>(зохиосон)</q> гэж тэмдэглэсэн бодлого нэмсэн.</p>
+</introduction>
+
+<!-- ================================================================== -->
+<section xml:id="L10">
+<title>Парабол: орой, тэнхлэг, огтлолцол</title>
+
+<subsection xml:id="L10-vertex">
+<title>Оройн цэг ба тэгш хэмийн тэнхлэг</title>
+<p><m>y=ax^2+bx+c</m> (<m>a\ne0</m>)-ийг бүтэн квадрат ялгаж бичвэл
+<md>y=a\left(x+\frac b{2a}\right)^2-\frac{D}{4a},\qquad D=b^2-4ac.</md>
+Эндээс:
+<ul>
+  <li><p><term>Орой</term>: <m>x_0=-\dfrac b{2a}</m>, <m>y_0=f(x_0)</m>. Практикт <m>y_0</m>-г <m>x_0</m>-ийг орлуулж олох нь хамгийн хялбар.</p></li>
+  <li><p><term>Тэгш хэмийн тэнхлэг</term>: <m>x=x_0</m> шулуун. Тэнхлэгээс ижил зайд орших хоёр цэгт функцийн утга тэнцүү.</p></li>
+  <li><p><m>a\gt0</m>: салаа дээшээ, <m>y_0</m> нь хамгийн бага утга. <m>a\lt0</m>: салаа доошоо, <m>y_0</m> нь хамгийн их утга.</p></li>
+  <li><p><term>Утгын муж</term>: <m>a\gt0</m> бол <m>[y_0;+\infty)</m>, <m>a\lt0</m> бол <m>(-\infty;y_0]</m>.</p></li>
+</ul></p>
+
+<example xml:id="L10-ex1">
+  <statement><p><m>y=-x^2+4x+5</m> параболын оройн цэгийг ол. (integral.mn #11671)</p></statement>
+  <solution><p><m>x_0=-\frac4{2\cdot(-1)}=2</m>, <m>y_0=-4+8+5=9</m>. Орой <m>(2;9)</m>.</p></solution>
+</example>
+<example xml:id="L10-ex2">
+  <statement><p><m>y=2x^2-8x+3</m>-ийн орой, тэнхлэг, утгын мужийг ол. (зохиосон)</p></statement>
+  <solution><p><m>y=2(x^2-4x+4)-8+3=2(x-2)^2-5</m>. Орой <m>(2;-5)</m>, тэнхлэг <m>x=2</m>, <m>a=2\gt0</m> тул утгын муж <m>[-5;+\infty)</m>.</p></solution>
+</example>
+</subsection>
+
+<subsection xml:id="L10-axes">
+<title>Тэнхлэгүүдтэй огтлолцол, коэффициентын тэмдэг</title>
+<p><term>Oy тэнхлэгтэй</term>: <m>x=0</m>, цэг <m>(0;c)</m>. <term>Ox тэнхлэгтэй</term>: <m>ax^2+bx+c=0</m>-ийн шийдүүд; <m>D\gt0</m> бол 2 цэг, <m>D=0</m> бол шүргэнэ, <m>D\lt0</m> бол огтлолцохгүй.</p>
+<p>Графикаас коэффициентын тэмдгийг унших: <m>a</m> нь салааны чиглэл; <m>c</m> нь Oy-г огтлох цэгийн өндөр; <m>b</m> нь <m>x_0=-\frac b{2a}</m>-ээр: орой Oy-ээс баруун тийш (<m>x_0\gt0</m>) бол <m>a</m>, <m>b</m> эсрэг тэмдэгтэй, зүүн тийш бол ижил тэмдэгтэй.</p>
+<p>Парабол байгуулах алхам: орой → тэнхлэг → Oy-тэй огтлолцол ба түүний тэгш хэмтэй цэг → Ox-тэй огтлолцол → салааны чиглэл.</p>
+
+<example xml:id="L10-ex3">
+  <statement><p><m>y=x^2-2x-3</m> парабол тэнхлэгүүдийг огтлох цэгүүдийг ол. (зохиосон)</p></statement>
+  <solution><p>Oy: <m>(0;-3)</m>. Ox: <m>x^2-2x-3=(x-3)(x+1)=0</m>, цэгүүд <m>(-1;0)</m>, <m>(3;0)</m>. Орой <m>x_0=1</m>, <m>y_0=-4</m>; тэнхлэг <m>x=1</m> нь Ox-ийн хоёр цэгийн яг дунд байна.</p></solution>
+</example>
+<example xml:id="L10-ex4">
+  <statement><p><m>y=ax^2+bx+c</m> параболын салаа доошоо, орой нь Oy тэнхлэгээс баруун тийш, Oy-г эерэг хэсэгт огтолдог. <m>a, b, c</m>-ийн тэмдгийг тогтоо. (зохиосон)</p></statement>
+  <solution><p>Салаа доошоо: <m>a\lt0</m>. Oy-г эерэг цэгт: <m>c\gt0</m>. <m>x_0=-\frac b{2a}\gt0</m> ба <m>a\lt0</m> тул <m>b\gt0</m>.</p></solution>
+</example>
+</subsection>
+
+<exercises xml:id="L10-hw">
+<title>Гэрийн даалгавар</title>
+<subexercises xml:id="L10-hw-test"><title>Тест</title>
+<exercise xml:id="L10-hw-1">
+  <statement><p><m>f(x)=3x^2-6x+1</m> функцийн утгын мужийг ол. (integral.mn #11953)</p>
+  <p><ol marker="A." cols="5"><li><m>[1;+\infty)</m></li><li><m>(-\infty;1]</m></li><li><m>[-2;+\infty)</m></li><li><m>(-\infty;2]</m></li><li><m>\R</m></li></ol></p></statement>
+  <hint><p>Оройн утга <m>f(1)</m>.</p></hint>
+  <answer><p>C. <m>[-2;+\infty)</m></p></answer>
+  <solution><p><m>x_0=1</m>, <m>f(1)=-2</m>, <m>a\gt0</m>.</p></solution>
+</exercise>
+<exercise xml:id="L10-hw-2">
+  <statement><p><m>f(x)=2x^2-4x+3</m> функцийн хамгийн бага утгыг ол. (integral.mn #11179)</p>
+  <p><ol marker="A." cols="5"><li><m>-2</m></li><li><m>-1</m></li><li><m>0</m></li><li><m>1</m></li><li><m>2</m></li></ol></p></statement>
+  <hint><p><m>x_0=1</m>.</p></hint>
+  <answer><p>D. <m>1</m></p></answer>
+  <solution><p><m>f(1)=2-4+3=1</m>.</p></solution>
+</exercise>
+<exercise xml:id="L10-hw-3">
+  <statement><p><m>y=-x^2+4x-12</m> функцийн утгын мужийг ол. (integral.mn #11678)</p>
+  <p><ol marker="A." cols="5"><li><m>\R</m></li><li><m>[2;+\infty)</m></li><li><m>(-\infty;-12]</m></li><li><m>(-\infty;-8)</m></li><li><m>(-\infty;-8]</m></li></ol></p></statement>
+  <hint><p><m>a\lt0</m> тул орой нь хамгийн их утга.</p></hint>
+  <answer><p>E. <m>(-\infty;-8]</m></p></answer>
+  <solution><p><m>x_0=2</m>, <m>y_0=-4+8-12=-8</m>.</p></solution>
+</exercise>
+<exercise xml:id="L10-hw-4">
+  <statement><p><m>f(x)=ax^2+bx+c</m> функц тэгш функц бол аль нөхцөл биелэх вэ? (integral.mn #14681)</p>
+  <p><ol marker="A." cols="5"><li><m>c=0</m></li><li><m>f(x)=0</m></li><li><m>a=0</m></li><li><m>b=0</m></li><li><m>f(-x)=-f(x)</m></li></ol></p></statement>
+  <hint><p>Тэгш функцийн график Oy-ийн хувьд тэгш хэмтэй, тэгэхээр тэнхлэг нь <m>x=0</m>.</p></hint>
+  <answer><p>D. <m>b=0</m></p></answer>
+  <solution><p><m>f(-x)=f(x)</m>: <m>ax^2-bx+c=ax^2+bx+c</m>, <m>2bx=0</m> бүх <m>x</m>-д, тэгэхээр <m>b=0</m>.</p></solution>
+</exercise>
+</subexercises>
+<subexercises xml:id="L10-hw-mid"><title>Дунд түвшний бодлого (бичиж бодох)</title>
+<exercise xml:id="L10-hw-5">
+  <statement><p>Параболуудын орой, тэнхлэгүүдтэй огтлолцлыг олж ноорог зур: <m>y=4x^2+4x+1</m>, <m>y=-3x^2-6x+2</m>. (integral.mn #19714)</p></statement>
+  <hint><p>Бүтэн квадрат ялга.</p></hint>
+  <answer><p><m>y=(2x+1)^2</m>: орой <m>\left(-\frac12;0\right)</m> (Ox-ийг шүргэнэ), Oy: <m>(0;1)</m>. <m>y=-3(x+1)^2+5</m>: орой <m>(-1;5)</m>, Oy: <m>(0;2)</m>, Ox: <m>x=-1\pm\sqrt{5/3}</m>.</p></answer>
+  <solution><p>Эхнийх <m>a=4\gt0</m>, орой Ox дээр тул бусад бүх цэг Ox-ээс дээр. Хоёр дахь нь <m>a\lt0</m>, хамгийн их утга 5; <m>-3(x+1)^2+5=0</m>-ээс <m>(x+1)^2=\frac53</m>.</p></solution>
+</exercise>
+<exercise xml:id="L10-hw-6">
+  <statement><p><m>y=x^2+4x+a+5</m> функцийн хамгийн бага утга 6 бол <m>a</m>-г ол. (integral.mn #5770)</p></statement>
+  <hint><p>Оройн утгыг <m>a</m>-аар илэрхийл.</p></hint>
+  <answer><p><m>a=5</m></p></answer>
+  <solution><p><m>x_0=-2</m>, <m>y_0=4-8+a+5=a+1=6</m>, <m>a=5</m>.</p></solution>
+</exercise>
+</subexercises>
+<subexercises xml:id="L10-hw-hard"><title>Хүнд бодлого (бичиж бодох)</title>
+<exercise xml:id="L10-hw-7">
+  <statement><p><m>a, b, c</m> бодит тоонууд бол <m>(x-a)(x-b)+(x-b)(x-c)+(x-c)(x-a)=0</m> тэгшитгэл бодит шийдтэй болохыг батал. (integral.mn #19717)</p></statement>
+  <hint><p>Задлаад <m>\frac D4</m>-ийг бод; <m>a^2+b^2+c^2-ab-bc-ca</m> нь квадратуудын нийлбэрийн хагас.</p></hint>
+  <answer><p><m>\frac D4=\frac12\left[(a-b)^2+(b-c)^2+(c-a)^2\right]\ge0</m>.</p></answer>
+  <solution><p>Тэгшитгэл <m>3x^2-2(a+b+c)x+(ab+bc+ca)=0</m>. <m>\frac D4=(a+b+c)^2-3(ab+bc+ca)=a^2+b^2+c^2-ab-bc-ca=\frac12\left[(a-b)^2+(b-c)^2+(c-a)^2\right]\ge0</m>.</p></solution>
+</exercise>
+<exercise xml:id="L10-hw-8">
+  <statement><p><m>f(x)=\begin{cases}\frac12x^2, \amp 0\le x\le2\\ \frac12x+1, \amp 2\lt x\le6\end{cases}</m> функцийн утгын мужийг (дүрийг) ол. (integral.mn #19906)</p></statement>
+  <hint><p>Хэсэг бүрийн утгын мужийг олоод нэгтгэ.</p></hint>
+  <answer><p><m>[0;4]</m></p></answer>
+  <solution><p><m>[0;2]</m> дээр <m>\frac12x^2</m> өснө: утга <m>[0;2]</m>. <m>(2;6]</m> дээр <m>\frac12x+1</m> өснө: утга <m>(2;4]</m>. Нэгдэл <m>[0;4]</m>.</p></solution>
+</exercise>
+</subexercises>
+</exercises>
+</section>
+
+<!-- ================================================================== -->
+<section xml:id="L11">
+<title>Графикийн хувиргалт, хамгийн их ба бага утга</title>
+
+<subsection xml:id="L11-shift">
+<title>Параллель зөөлт</title>
+<p><m>y=f(x)</m>-ийн графикийг
+<ul>
+  <li><p><m>m</m> нэгжээр <em>баруун</em> тийш зөөвөл <m>y=f(x-m)</m> (зүүн тийш бол <m>f(x+m)</m>);</p></li>
+  <li><p><m>n</m> нэгжээр <em>дээш</em> зөөвөл <m>y=f(x)+n</m>;</p></li>
+  <li><p>Ox тэнхлэгийн хувьд тусгавал <m>y=-f(x)</m>, Oy-ийн хувьд бол <m>y=f(-x)</m>;</p></li>
+  <li><p><m>y=|f(x)|</m>: Ox-ээс доорх хэсгийг дээш нь тусгана.</p></li>
+</ul>
+Иймд <m>y=a(x-m)^2+n</m> нь <m>y=ax^2</m>-ийг <m>\vec p=(m;n)</m> вектороор зөөсөн парабол, орой нь <m>(m;n)</m>. Анхаар: <m>x</m>-ийн дагуух зөөлтийн тэмдэг <q>эсрэгээрээ</q> харагдана.</p>
+
+<example xml:id="L11-ex1">
+  <statement><p><m>y=x^2</m> параболыг <m>\vec p=(-3;4)</m> вектороор зөөхөд гарах параболын тэгшитгэлийг ол. (integral.mn #13901)</p></statement>
+  <solution><p>Орой <m>(-3;4)</m> болно: <m>y=(x+3)^2+4</m>.</p></solution>
+</example>
+<example xml:id="L11-ex2">
+  <statement><p><m>y=x^2-6x+5</m>-ийн графикийг <m>y=x^2</m>-ээс хэрхэн гаргах вэ? (зохиосон)</p></statement>
+  <solution><p><m>y=(x-3)^2-4</m>: <m>y=x^2</m>-ийг 3 нэгж баруун, 4 нэгж доош зөөнө.</p></solution>
+</example>
+</subsection>
+
+<subsection xml:id="L11-extrema">
+<title>Хэрчим дээрх хамгийн их ба бага утга</title>
+<p><m>[p;q]</m> хэрчим дээр <m>f(x)=ax^2+bx+c</m>-ийн хамгийн их, бага утга нь <em>оройд эсвэл хэрчмийн төгсгөлүүдэд</em> оршино.
+<ol>
+  <li><p><m>x_0=-\frac b{2a}</m> хэрчимд орж байгаа эсэхийг шалга.</p></li>
+  <li><p>Орсон бол <m>f(x_0)</m>, <m>f(p)</m>, <m>f(q)</m>-г, ороогүй бол зөвхөн <m>f(p)</m>, <m>f(q)</m>-г харьцуул.</p></li>
+</ol>
+Илтгэгч, тригонометр функцтэй бодлогыг орлуулгаар (<m>t=2^x</m>, <m>t=\sin x</m>) квадрат функц руу шилжүүлж болно, гэхдээ <m>t</m>-ийн хувирах мужийг заавал ол.</p>
+
+<example xml:id="L11-ex3">
+  <statement><p><m>y=x^2-4x+1</m>-ийн <m>[0;3]</m> хэрчим дээрх хамгийн их, бага утгыг ол. (зохиосон)</p></statement>
+  <solution><p><m>x_0=2\in[0;3]</m>, <m>f(2)=-3</m>. <m>f(0)=1</m>, <m>f(3)=-2</m>. Хамгийн бага <m>-3</m>, хамгийн их <m>1</m>.</p></solution>
+</example>
+<example xml:id="L11-ex4">
+  <statement><p>Нэг тал нь хананд наалдсан тэгш өнцөгт хашааг 40 м торон хашаагаар хийнэ. Хамгийн их талбайг ол. (зохиосон)</p></statement>
+  <solution><p>Хананд перпендикуляр талууд <m>y</m>, параллель тал <m>40-2y</m>. Талбай <m>S=y(40-2y)=-2y^2+40y</m>, орой <m>y=10</m>: <m>S=200</m> м².</p></solution>
+</example>
+</subsection>
+
+<exercises xml:id="L11-hw">
+<title>Гэрийн даалгавар</title>
+<subexercises xml:id="L11-hw-test"><title>Тест</title>
+<exercise xml:id="L11-hw-1">
+  <statement><p><m>y=x^2</m> параболыг <m>\vec p=(3;-4)</m> векторын дагуу зөөхөд гарах парабол аль нь вэ? (integral.mn #14285)</p>
+  <p><ol marker="A." cols="3"><li><m>y+3=(x-4)^2</m></li><li><m>y=(x-3)^2+4</m></li><li><m>y=(x-3)^2-4</m></li><li><m>y=(x+3)^2-4</m></li><li><m>y-3=(x+4)^2</m></li></ol></p></statement>
+  <hint><p>Шинэ орой <m>(3;-4)</m>.</p></hint>
+  <answer><p>C</p></answer>
+  <solution><p><m>y=(x-3)^2-4</m>.</p></solution>
+</exercise>
+<exercise xml:id="L11-hw-2">
+  <statement><p><m>f(x)=2x^2-4x+1</m> функцийн утгын мужийг ол. (integral.mn #11776)</p>
+  <p><ol marker="A." cols="5"><li><m>[-1;+\infty)</m></li><li><m>(-\infty;1]</m></li><li><m>[1;+\infty)</m></li><li><m>(-\infty;2]</m></li><li><m>\R</m></li></ol></p></statement>
+  <hint><p><m>f(1)</m>.</p></hint>
+  <answer><p>A. <m>[-1;+\infty)</m></p></answer>
+  <solution><p><m>f(1)=2-4+1=-1</m>, <m>a\gt0</m>.</p></solution>
+</exercise>
+<exercise xml:id="L11-hw-3">
+  <statement><p><m>y=-(x+1)^2+3</m> параболын орой аль нь вэ? (зохиосон)</p>
+  <p><ol marker="A." cols="5"><li><m>(1;3)</m></li><li><m>(-1;3)</m></li><li><m>(-1;-3)</m></li><li><m>(1;-3)</m></li><li><m>(3;-1)</m></li></ol></p></statement>
+  <hint><p><m>y=a(x-m)^2+n</m>-ийн орой <m>(m;n)</m>.</p></hint>
+  <answer><p>B. <m>(-1;3)</m></p></answer>
+  <solution><p><m>m=-1</m>, <m>n=3</m>.</p></solution>
+</exercise>
+<exercise xml:id="L11-hw-4">
+  <statement><p><m>y=x^2+2x-3</m>-ийн <m>[-3;2]</m> хэрчим дээрх хамгийн их утгыг ол. (зохиосон)</p>
+  <p><ol marker="A." cols="5"><li><m>-4</m></li><li><m>0</m></li><li><m>3</m></li><li><m>5</m></li><li><m>12</m></li></ol></p></statement>
+  <hint><p>Орой <m>x_0=-1</m> хэрчимд орно, гэхдээ <m>a\gt0</m> тул орой нь хамгийн бага утга. Төгсгөлүүдийг харьцуул.</p></hint>
+  <answer><p>D. <m>5</m></p></answer>
+  <solution><p><m>f(-3)=0</m>, <m>f(2)=5</m>; хамгийн их <m>5</m> (хамгийн бага <m>f(-1)=-4</m>).</p></solution>
+</exercise>
+</subexercises>
+<subexercises xml:id="L11-hw-mid"><title>Дунд түвшний бодлого (бичиж бодох)</title>
+<exercise xml:id="L11-hw-5">
+  <statement><p><m>y=x^2+bx+c</m> параболын орой <m>(1;-4)</m> бол <m>b, c</m>-г олж, параболыг Ox тэнхлэгтэй огтлолцох цэгүүдийг ол. (зохиосон)</p></statement>
+  <hint><p><m>y=(x-1)^2-4</m>.</p></hint>
+  <answer><p><m>b=-2</m>, <m>c=-3</m>; цэгүүд <m>(-1;0)</m>, <m>(3;0)</m>.</p></answer>
+  <solution><p><m>(x-1)^2-4=x^2-2x-3</m>. <m>(x-1)^2=4</m>, <m>x=-1</m> эсвэл <m>3</m>.</p></solution>
+</exercise>
+<exercise xml:id="L11-hw-6">
+  <statement><p><m>y=-2x^2+8x-5</m> функцийн утгын муж ба <m>[3;5]</m> хэрчим дээрх хамгийн их, бага утгыг ол. (зохиосон)</p></statement>
+  <hint><p>Орой <m>x_0=2</m> нь <m>[3;5]</m>-д орохгүй.</p></hint>
+  <answer><p>Утгын муж <m>(-\infty;3]</m>; <m>[3;5]</m> дээр хамгийн их <m>1</m>, хамгийн бага <m>-15</m>.</p></answer>
+  <solution><p><m>f(2)=3</m>, <m>a\lt0</m>. <m>[3;5]</m> нь тэнхлэгээс баруун тал тул функц буурна: <m>f(3)=1</m>, <m>f(5)=-15</m>.</p></solution>
+</exercise>
+</subexercises>
+<subexercises xml:id="L11-hw-hard"><title>Хүнд бодлого (бичиж бодох)</title>
+<exercise xml:id="L11-hw-7">
+  <statement><p><m>y=\left(\frac12\right)^{2x}-8\left(\frac12\right)^x+10</m>, <m>-3\le x\le0</m> функцийн хамгийн их, бага утгыг ол. (integral.mn #10065)</p></statement>
+  <hint><p><m>t=\left(\frac12\right)^x</m>; <m>-3\le x\le0</m> үед <m>t\in[1;8]</m>.</p></hint>
+  <answer><p>Хамгийн бага <m>-6</m> (<m>x=-2</m>), хамгийн их <m>10</m> (<m>x=-3</m>).</p></answer>
+  <solution><p><m>y=t^2-8t+10=(t-4)^2-6</m>, <m>t\in[1;8]</m>. Орой <m>t=4\in[1;8]</m>: <m>-6</m>; энэ нь <m>x=-2</m>. Төгсгөлүүд: <m>t=1</m>: <m>3</m>; <m>t=8</m>: <m>10</m> (<m>x=-3</m>).</p></solution>
+</exercise>
+<exercise xml:id="L11-hw-8">
+  <statement><p><m>y=x^2-2ax+a^2+2a-3</m> параболын орой ямар шулуун дээр оршихыг тогтоо. <m>a</m>-ийн ямар утганд орой нь Ox тэнхлэг дээр байх вэ? (зохиосон)</p></statement>
+  <hint><p>Орой <m>(a;\ 2a-3)</m>. <m>x_0=a</m>, <m>y_0=2a-3</m>-аас <m>a</m>-г устга.</p></hint>
+  <answer><p><m>y=2x-3</m> шулуун дээр; <m>a=\frac32</m>.</p></answer>
+  <solution><p><m>y=(x-a)^2+2a-3</m>, орой <m>(a;2a-3)</m>, тэгэхээр <m>y_0=2x_0-3</m>. Ox дээр бол <m>2a-3=0</m>.</p></solution>
+</exercise>
+</subexercises>
+</exercises>
+</section>
+
+<!-- ================================================================== -->
+<section xml:id="L12">
+<title>График ашиглан бодох бодлого</title>
+
+<subsection xml:id="L12-line">
+<title>Парабол ба шулууны харилцан байршил</title>
+<p><m>y=ax^2+bx+c</m> парабол ба <m>y=kx+m</m> шулууны огтлолцлын цэгийн абсцисс нь <m>ax^2+(b-k)x+(c-m)=0</m> тэгшитгэлийн шийд. Иймд дискриминант <m>D\gt0</m> бол 2 цэгээр огтолно, <m>D=0</m> бол <term>шүргэнэ</term>, <m>D\lt0</m> бол огтлолцохгүй. Тусгай тохиолдол: Ox тэнхлэгийг шүргэх нь <m>ax^2+bx+c=0</m>-ийн <m>D=0</m>. Параметр <m>a</m>-д орвол <m>a=0</m> (парабол биш шулуун болох) тохиолдлыг тусад нь шалгана.</p>
+
+<example xml:id="L12-ex1">
+  <statement><p><m>f(x)=x^2+ax+8</m>-ийн график Ox тэнхлэгийг шүргэдэг байх <m>a</m>-ийн эерэг утгыг ол. (integral.mn #17884)</p></statement>
+  <solution><p><m>D=a^2-32=0</m>, <m>a=4\sqrt2</m>.</p></solution>
+</example>
+<example xml:id="L12-ex2">
+  <statement><p><m>y=x^2</m> парабол <m>y=a(x-1)</m> шулуунтай яг хоёр цэгээр огтлолцох <m>a</m>-ийн олонлогийг ол. (integral.mn #17715, ЭЕШ 2020)</p></statement>
+  <solution><p><m>x^2-ax+a=0</m>, <m>D=a^2-4a\gt0</m>: <m>a\lt0</m> эсвэл <m>a\gt4</m>.</p></solution>
+</example>
+</subsection>
+
+<subsection xml:id="L12-count">
+<title>Шийдийн тоог графикаар тогтоох</title>
+<p><m>f(x)=k</m> тэгшитгэлийн шийдийн тоо нь <m>y=f(x)</m> график ба <m>y=k</m> хэвтээ шулууны огтлолцлын цэгийн тоо. Параметрийг нэг тал руу <q>ялгаж</q> (<m>f(x)=k</m> хэлбэрт) аваад, графикийг нэг удаа зурж, шулууныг доороос дээш <q>гүйлгэн</q> шийдийн тоо хэрхэн өөрчлөгдөхийг харна. <m>|f(x)|</m>, <m>f(|x|)</m> зэрэг графикийг хувиргалтаар байгуулна.</p>
+
+<example xml:id="L12-ex3">
+  <statement><p><m>x^2-4x+3=k</m> тэгшитгэлийн шийдийн тоог <m>k</m>-аас хамааруулан тогтоо. (зохиосон)</p></statement>
+  <solution><p>Параболын орой <m>(2;-1)</m>, салаа дээшээ. <m>k\lt-1</m>: шийдгүй; <m>k=-1</m>: 1 шийд; <m>k\gt-1</m>: 2 шийд.</p></solution>
+</example>
+<example xml:id="L12-ex4">
+  <statement><p><m>|x^2-4x+3|=k</m> тэгшитгэлийн шийдийн тоог тогтоо. (зохиосон)</p></statement>
+  <solution><p>Ox-ээс доорх хэсэг (<m>1\lt x\lt3</m>) дээш тусна; тусгасан <q>бөгтөр</q>-ийн орой <m>(2;1)</m>. <m>k\lt0</m>: 0; <m>k=0</m>: 2 (<m>x=1, 3</m>); <m>0\lt k\lt1</m>: 4; <m>k=1</m>: 3; <m>k\gt1</m>: 2.</p></solution>
+</example>
+</subsection>
+
+<exercises xml:id="L12-hw">
+<title>Гэрийн даалгавар</title>
+<subexercises xml:id="L12-hw-test"><title>Тест</title>
+<exercise xml:id="L12-hw-1">
+  <statement><p><m>y=ax^2</m> парабол <m>y=ax+1</m> шулуунтай яг хоёр цэгээр огтлолцох <m>a</m>-ийн олонлогийг ол. (integral.mn #18567, ЭЕШ 2020)</p>
+  <p><ol marker="A." cols="2"><li><m>(-\infty;-4)\cup(0;+\infty)</m></li><li><m>(-\infty;-4]\cup[0;+\infty)</m></li><li><m>[-4;0]</m></li><li><m>(-\infty;0]\cup[4;+\infty)</m></li><li><m>(-\infty;0)\cup(4;+\infty)</m></li></ol></p></statement>
+  <hint><p><m>ax^2-ax-1=0</m>, <m>a\ne0</m>.</p></hint>
+  <answer><p>A</p></answer>
+  <solution><p><m>D=a^2+4a\gt0</m>: <m>a\lt-4</m> эсвэл <m>a\gt0</m>.</p></solution>
+</exercise>
+<exercise xml:id="L12-hw-2">
+  <statement><p><m>y=x^2+2x+c</m> парабол Ox тэнхлэгийг шүргэх <m>c</m>-г ол. (зохиосон)</p>
+  <p><ol marker="A." cols="5"><li><m>-1</m></li><li><m>0</m></li><li><m>1</m></li><li><m>2</m></li><li><m>4</m></li></ol></p></statement>
+  <hint><p><m>D=0</m>.</p></hint>
+  <answer><p>C. <m>1</m></p></answer>
+  <solution><p><m>4-4c=0</m>.</p></solution>
+</exercise>
+<exercise xml:id="L12-hw-3">
+  <statement><p><m>y=2x+k</m> шулуун <m>y=x^2</m> параболыг шүргэх <m>k</m>-г ол. (зохиосон)</p>
+  <p><ol marker="A." cols="5"><li><m>-2</m></li><li><m>-1</m></li><li><m>0</m></li><li><m>1</m></li><li><m>2</m></li></ol></p></statement>
+  <hint><p><m>x^2-2x-k=0</m>, <m>D=0</m>.</p></hint>
+  <answer><p>B. <m>-1</m></p></answer>
+  <solution><p><m>4+4k=0</m>. Шүргэлтийн цэг <m>(1;1)</m>.</p></solution>
+</exercise>
+<exercise xml:id="L12-hw-4">
+  <statement><p><m>x^2-6x+8=k</m> тэгшитгэл хоёр ялгаатай шийдтэй байх <m>k</m>-ийн муж аль нь вэ? (зохиосон)</p>
+  <p><ol marker="A." cols="5"><li><m>k\gt8</m></li><li><m>k\gt-1</m></li><li><m>k\ge-1</m></li><li><m>k\lt-1</m></li><li><m>k\gt0</m></li></ol></p></statement>
+  <hint><p>Оройн утга <m>f(3)</m>.</p></hint>
+  <answer><p>B. <m>k\gt-1</m></p></answer>
+  <solution><p><m>f(3)=9-18+8=-1</m>; <m>y=k</m> шулуун оройноос дээгүүр байх ёстой.</p></solution>
+</exercise>
+</subexercises>
+<subexercises xml:id="L12-hw-mid"><title>Дунд түвшний бодлого (бичиж бодох)</title>
+<exercise xml:id="L12-hw-5">
+  <statement><p><m>y=x^2-2x-3</m> парабол ба <m>y=x+1</m> шулууны огтлолцлын цэгүүдийг ол. Ноорог зурж шалга. (зохиосон)</p></statement>
+  <hint><p><m>x^2-3x-4=0</m>.</p></hint>
+  <answer><p><m>(-1;0)</m>, <m>(4;5)</m></p></answer>
+  <solution><p><m>x=-1</m> эсвэл <m>x=4</m>; <m>y=x+1</m>-ээс ординатыг ол.</p></solution>
+</exercise>
+<exercise xml:id="L12-hw-6">
+  <statement><p><m>|x^2-2x-3|=3</m> тэгшитгэл хэдэн шийдтэй вэ? Шийдүүдийг ол. (зохиосон)</p></statement>
+  <hint><p>Тусгасан бөгтрийн орой <m>(1;4)</m>; <m>0\lt3\lt4</m>.</p></hint>
+  <answer><p>4 шийд: <m>0,\ 2,\ 1\pm\sqrt7</m>.</p></answer>
+  <solution><p><m>x^2-2x-3=3</m>: <m>x=1\pm\sqrt7</m>. <m>x^2-2x-3=-3</m>: <m>x=0, 2</m>.</p></solution>
+</exercise>
+</subexercises>
+<subexercises xml:id="L12-hw-hard"><title>Хүнд бодлого (бичиж бодох)</title>
+<exercise xml:id="L12-hw-7">
+  <statement><p><m>x^2-4|x|+3=a</m> тэгшитгэлийн шийдийн тоог <m>a</m>-аас хамааруулан тогтоо. (зохиосон)</p></statement>
+  <hint><p><m>y=x^2-4|x|+3</m> нь тэгш функц: <m>x\ge0</m> хэсгийг (<m>y=(x-2)^2-1</m>) зураад Oy-ийн хувьд тусга.</p></hint>
+  <answer><p><m>a\lt-1</m>: 0; <m>a=-1</m>: 2; <m>-1\lt a\lt3</m>: 4; <m>a=3</m>: 3; <m>a\gt3</m>: 2.</p></answer>
+  <solution><p>График <q>W</q> хэлбэртэй: хамгийн бага утга <m>-1</m> (<m>x=\pm2</m>), дундах орой <m>(0;3)</m>. Хэвтээ шулууныг доороос дээш гүйлгэхэд дээрх тоонууд гарна.</p></solution>
+</exercise>
+<exercise xml:id="L12-hw-8">
+  <statement><p><m>8^{x+1}-R\cdot4^x+2^{x+1}=0</m> тэгшитгэл хоёр шийдтэй байх <m>R</m>-ийн мужийг ол. (integral.mn #10065)</p></statement>
+  <hint><p><m>t=2^x\gt0</m>, <m>2^x</m>-д хуваавал <m>8t^2-Rt+2=0</m>. Энэ нь хоёр ялгаатай эерэг шийдтэй байх ёстой.</p></hint>
+  <answer><p><m>R\gt8</m></p></answer>
+  <solution><p><m>8t^3-Rt^2+2t=0</m>, <m>t\gt0</m> тул <m>8t^2-Rt+2=0</m>. Хоёр эерэг ялгаатай шийд: <m>D=R^2-64\gt0</m>, нийлбэр <m>\frac R8\gt0</m>, үржвэр <m>\frac14\gt0</m>. Иймд <m>R\gt8</m>. <m>t</m> бүрт нэг <m>x=\log_2t</m> харгалзана.</p></solution>
+</exercise>
+</subexercises>
+</exercises>
+</section>
 </chapter>
