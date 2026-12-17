@@ -28,8 +28,8 @@ jobs:
           python-version: "3.12"
       - run: pip install -r requirements.txt lxml
       - run: python3 tools/schedule.py
-      - run: pretext build web
-      - run: python3 release/build_public.py output/web _public
+      - run: pretext build web-offline
+      - run: python3 release/build_public.py output/web-offline _public
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

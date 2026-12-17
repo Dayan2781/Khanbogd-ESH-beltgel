@@ -52,6 +52,15 @@ for L in lessons:
     open(f, 'w', encoding='utf-8').write(html)
     print(f'  {L["id"]}: {k} заавар/бодолт нуув (нээгдэх: {L["unlock"]})')
 
+# Runestone-гүй build (debug.rs.dev): байхгүй prefix-* файлуудын холбоосыг хасна
+for fn in os.listdir(out):
+    if fn.endswith('.html'):
+        fp = os.path.join(out, fn)
+        t = open(fp, encoding='utf-8').read()
+        t2 = re.sub(r'<script src="_static/prefix-[^"]*"></script>\n?|<link[^>]*href="_static/prefix-[^"]*"[^>]*>\n?', '', t)
+        if t2 != t:
+            open(fp, 'w', encoding='utf-8').write(t2)
+
 # Хайлтын индекс: нуусан бодлогын зөвхөн өгүүлбэрийг үлдээнэ
 idx = os.path.join(out, 'lunr-pretext-search-index.js')
 if os.path.exists(idx) and hidden_ids:

@@ -21,7 +21,7 @@
 ```
 pip install -r requirements.txt
 python3 tools/schedule.py
-pretext build web            # output/web
+pretext build web-offline    # output/web-offline (CI үүнийг ашиглана)
 pretext build web-offline    # runestone.academy руу хандахгүй хувилбар
 python3 release/build_public.py output/web _public 2027-01-05   # тухайн өдрийн байдлаар
 ```
