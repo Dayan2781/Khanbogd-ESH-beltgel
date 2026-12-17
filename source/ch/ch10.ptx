@@ -1,19 +1,305 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <chapter xml:id="ch10">
-  <title>Прогрессийн нийлмэл бодлого</title>
-  <section xml:id="L25">
-    <title>Арифметик ба геометр прогресс хамт</title>
-    <p><em>Бэлтгэгдэж байна.</em> Хичээл орох огноо: 2027-11-24.
-    Бодлогын эх сурвалж: <url href="https://integral.mn/problems/topics/11">integral.mn бодлогын сан</url>.</p>
-  </section>
-  <section xml:id="L26">
-    <title>Өгүүлбэртэй бодлого</title>
-    <p><em>Бэлтгэгдэж байна.</em> Хичээл орох огноо: 2027-11-26.
-    Бодлогын эх сурвалж: <url href="https://integral.mn/problems/topics/11">integral.mn бодлогын сан</url>.</p>
-  </section>
-  <section xml:id="L27">
-    <title>ЭЕШ-ийн нийлмэл бодлого</title>
-    <p><em>Бэлтгэгдэж байна.</em> Хичээл орох огноо: 2027-11-29.
-    Бодлогын эх сурвалж: <url href="https://integral.mn/problems/topics/11">integral.mn бодлогын сан</url>.</p>
-  </section>
+<title>Прогрессийн нийлмэл бодлого</title>
+<introduction>
+  <p>ЭЕШ-ийн прогрессийн бодлогын нэлээд хэсэг нь арифметик ба геометр прогрессийг хослуулсан, эсвэл амьдралын нөхцөлтэй өгүүлбэртэй бодлого байдаг. Энэ бүлэгт өмнөх хоёр бүлгийн томьёог хослуулан хэрэглэнэ. Бодлогууд <url href="https://integral.mn/problems/topics/11">integral.mn-ийн <q>Дараалал ба цуваа</q></url> сэдвээс; сангаас олдоогүй хэсэгт <q>(зохиосон)</q> гэж тэмдэглэсэн.</p>
+</introduction>
+
+<!-- ================================================================== -->
+<section xml:id="L25">
+<title>Арифметик ба геометр прогресс хамт</title>
+
+<subsection xml:id="L25-scheme">
+<title>Бодох схем</title>
+<p>Хоёр төрлийн прогресс оролцсон бодлогыг дараах дарааллаар бодно.
+<ol>
+  <li><p>Үл мэдэгдэгчийг цөөн байлгахаар тэмдэглэ: АП-ийн гурван тоо <m>a-d, a, a+d</m>; ГП-ийнх <m>\frac bq, b, bq</m>. Нийлбэр өгсөн бол АП-ийн дунд гишүүн, үржвэр өгсөн бол ГП-ийн дунд гишүүн шууд олдоно.</p></li>
+  <li><p>Нөгөө прогрессийн нөхцөлийг <em>дундаж</em>-ийн чанараар бич: АП бол <m>2y=x+z</m>, ГП бол <m>y^2=xz</m>.</p></li>
+  <li><p>Гарсан квадрат тэгшитгэлийн шийд бүрийг нөхцөлөөр (өсөх, эерэг, ялгаатай) шүү.</p></li>
+</ol></p>
+
+<example xml:id="L25-ex1">
+  <statement><p>Өсөх арифметик прогрессийн <m>a_1+a_2+a_3=15</m> ба <m>a_1-1</m>, <m>a_2-1</m>, <m>a_3+1</m> нь геометр прогресс үүсгэдэг бол <m>S_{10}</m>-ийг ол. (integral.mn #7029)</p></statement>
+  <solution><p><m>a_2=5</m>. <m>4-d</m>, 4, <m>6+d</m> ГП: <m>16=(4-d)(6+d)\iff d^2+2d-8=0</m>, <m>d=2</m> (өсөх). <m>a_1=3</m>, <m>S_{10}=\frac{(6+18)\cdot10}2=120</m>.</p></solution>
+</example>
+<example xml:id="L25-ex2">
+  <statement><p>Нийлбэр нь 78 гурван тоо өсөх геометр прогресс үүсгэх ба тэдгээр нь арифметик прогрессийн 1, 3, 9 дэх гишүүд. Хамгийн их тоог ол. (integral.mn #2098)</p></statement>
+  <solution><p>Тоонууд <m>a</m>, <m>a+2d</m>, <m>a+8d</m>; ГП: <m>(a+2d)^2=a(a+8d)\iff4d^2=4ad</m>. Өсөх тул <m>d\ne0</m>, <m>d=a</m>. Тоонууд <m>a, 3a, 9a</m>, <m>13a=78</m>, <m>a=6</m>. Хамгийн их нь 54.</p></solution>
+</example>
+</subsection>
+
+<subsection xml:id="L25-four">
+<title>Дөрвөн тоо, гишүүдэд тоо нэмэх</title>
+<p><q>Эхний гурав нь АП, сүүлийн гурав нь ГП</q> төрлийн бодлогод дундын хоёр тоо хоёр нөхцөлд хоёуланд орно. Гишүүд дээр тоо нэмж, хасах бодлогод шинэ тоонуудыг тусад нь нэрлэж бичих нь алдаа багасгана.</p>
+
+<example xml:id="L25-ex3">
+  <statement><p><m>b_1, b_2, b_3, b_4</m> нь геометр прогресс, харгалзан 6, 7, 6, 1-ийг нэмбэл арифметик прогресс үүснэ. <m>b_1+b_2+b_3+b_4</m>-г ол. (integral.mn #4111, ЭЕШ 2006)</p></statement>
+  <solution><p><m>b, bq, bq^2, bq^3</m>. АП-ийн нөхцөл: <m>2(bq+7)=b+6+bq^2+6</m> ба <m>2(bq^2+6)=bq+7+bq^3+1</m>, өөрөөр хэлбэл <m>b(q-1)^2=2</m> ба <m>bq(q-1)^2=4</m>. Хуваавал <m>q=2</m>, <m>b=2</m>. Тоонууд 2, 4, 8, 16; нийлбэр 30.</p></solution>
+</example>
+<example xml:id="L25-ex4">
+  <statement><p>4 эерэг тооны эхний гурав нь АП, сүүлийн гурав нь ГП. Эхний гурвын нийлбэр 12, сүүлийн гурвынх 19 бол дөрвөн тоог ол. (integral.mn #2116)</p></statement>
+  <solution><p>АП-ийн дунд гишүүн 4: тоонууд <m>4-d, 4, 4+d, c</m>. <m>4+(4+d)+c=19</m>, <m>c=11-d</m>. ГП: <m>(4+d)^2=4(11-d)\iff d^2+12d-28=0</m>, <m>d=2</m> эсвэл <m>-14</m> (эерэг биш). Тоонууд 2, 4, 6, 9.</p></solution>
+</example>
+</subsection>
+
+<exercises xml:id="L25-hw">
+<title>Гэрийн даалгавар</title>
+<subexercises xml:id="L25-hw-test"><title>Тест</title>
+<exercise xml:id="L25-hw-1">
+  <statement><p>Өсөх арифметик прогресс үүсгэдэг 3 тооны нийлбэр 15, дунд тооноос 1-ийг хасвал геометр прогресс үүснэ. Ялгаврыг ол. (integral.mn #11746)</p>
+  <p><ol marker="A." cols="5"><li><m>2</m></li><li><m>-2</m></li><li><m>3</m></li><li><m>4</m></li><li><m>-3</m></li></ol></p></statement>
+  <hint><p><m>5-d, 4, 5+d</m> ГП.</p></hint>
+  <answer><p>C. <m>3</m></p></answer>
+  <solution><p><m>16=25-d^2</m>, <m>d=3</m> (өсөх).</p></solution>
+</exercise>
+<exercise xml:id="L25-hw-2">
+  <statement><p><m>a_1=2</m>, <m>S_4=32</m> байх арифметик прогрессийн хувьд <m>d=q</m>, <m>a_1=b_1</m> байх геометр прогрессийн 3-р гишүүнийг ол. (integral.mn #11545, ЭЕШ 2014)</p>
+  <p><ol marker="A." cols="5"><li><m>10</m></li><li><m>14</m></li><li><m>30</m></li><li><m>32</m></li><li><m>28</m></li></ol></p></statement>
+  <hint><p><m>S_4=2(2a_1+3d)</m>.</p></hint>
+  <answer><p>D. <m>32</m></p></answer>
+  <solution><p><m>2(4+3d)=32</m>, <m>d=4</m>. <m>b_3=2\cdot4^2=32</m>.</p></solution>
+</exercise>
+<exercise xml:id="L25-hw-3">
+  <statement><p>4, <m>x</m>, <m>y</m> тоонууд арифметик прогресс; <m>y</m> дээр 4-ийг нэмбэл геометр прогресс үүснэ. <m>x</m>-ийн утгын олонлогийг ол. (integral.mn #7031)</p>
+  <p><ol marker="A." cols="4"><li><m>\{0;1\}</m></li><li><m>\{0;8\}</m></li><li><m>\{4;-4\}</m></li><li><m>\{0;-4\}</m></li></ol></p></statement>
+  <hint><p><m>y=2x-4</m>, <m>x^2=4(y+4)</m>.</p></hint>
+  <answer><p>B. <m>\{0;8\}</m></p></answer>
+  <solution><p><m>x^2=4\cdot2x</m>, <m>x=0</m> эсвэл <m>8</m>. (Анхаар: <m>x=0</m> үед ГП 4, 0, 0 болох ба ГП-д тэг гишүүн байх ёсгүй гэж хатуу үзвэл зөвхөн <m>x=8</m>. Сангийн хариу <m>\{0;8\}</m>.)</p></solution>
+</exercise>
+<exercise xml:id="L25-hw-4">
+  <statement><p>Арифметик прогресс үүсгэх гурван тооны нийлбэр 30, дунд тооноос 4-ийг хасвал геометр прогресс үүснэ. Тоонуудыг сонго. (integral.mn #6987)</p>
+  <p><ol marker="A." cols="5"><li>5, 10, 15</li><li>4, 10, 16</li><li>1, 9, 25</li><li>3, 10, 17</li><li>2, 10, 18</li></ol></p></statement>
+  <hint><p><m>(10-d)(10+d)=36</m>.</p></hint>
+  <answer><p>E. 2, 10, 18</p></answer>
+  <solution><p><m>100-d^2=36</m>, <m>d=\pm8</m>: 2, 10, 18 (эсвэл эсрэг дараалал). 2, 6, 18 нь ГП ✓.</p></solution>
+</exercise>
+</subexercises>
+<subexercises xml:id="L25-hw-mid"><title>Дунд түвшний бодлого (бичиж бодох)</title>
+<exercise xml:id="L25-hw-5">
+  <statement><p>3 тооны гурав дахь нь 12 ба тэдгээр нь геометр прогрессийн дараалсан гишүүд. 12-ын оронд 9 авбал арифметик прогресс үүснэ. Анхны 3 тоог ол. (integral.mn #2099)</p></statement>
+  <hint><p><m>\frac{12}{q^2}, \frac{12}q, 12</m>.</p></hint>
+  <answer><p>3, 6, 12 эсвэл 27, 18, 12</p></answer>
+  <solution><p><m>\frac{24}q=\frac{12}{q^2}+9\iff3q^2-8q+4=0</m>, <m>q=2</m> эсвэл <m>\frac23</m>.</p></solution>
+</exercise>
+<exercise xml:id="L25-hw-6">
+  <statement><p>Өсөх геометр прогрессийн эхний 3 гишүүний нийлбэр 65. Эхний гишүүнээс 1-ийг, гурав дахиас 19-ийг хасвал арифметик прогресс үүснэ. Тоонуудыг ол. (integral.mn #2102)</p></statement>
+  <hint><p>АП-ийн нөхцөл: <m>2b_2=(b_1-1)+(b_3-19)</m>.</p></hint>
+  <answer><p>5, 15, 45</p></answer>
+  <solution><p><m>b_1+b_3=2b_2+20</m>, тэгэхээр <m>3b_2+20=65</m>, <m>b_2=15</m>. <m>b_1+b_3=50</m>, <m>b_1b_3=225</m>: <m>\{5;45\}</m>. Өсөх: 5, 15, 45.</p></solution>
+</exercise>
+</subexercises>
+<subexercises xml:id="L25-hw-hard"><title>Хүнд бодлого (бичиж бодох)</title>
+<exercise xml:id="L25-hw-7">
+  <statement><p>Эхний 10 гишүүний нийлбэр 300, 1, 2, 5 дахь гишүүд нь геометр прогресс үүсгэдэг арифметик прогрессийг ол. (integral.mn #2101)</p></statement>
+  <hint><p><m>(a+d)^2=a(a+4d)</m>.</p></hint>
+  <answer><p><m>a_1=3</m>, <m>d=6</m> (эсвэл тогтмол прогресс <m>a_n=30</m>).</p></answer>
+  <solution><p><m>d^2=2ad</m>: <m>d=0</m> эсвэл <m>d=2a</m>. <m>S_{10}=10a+45d=300</m>. <m>d=0</m>: <m>a=30</m>. <m>d=2a</m>: <m>100a=300</m>, <m>a=3</m>, <m>d=6</m>: 3, 9, 15, ...; шалгалт 3, 9, 27 ГП ✓.</p></solution>
+</exercise>
+<exercise xml:id="L25-hw-8">
+  <statement><p>Арифметик прогрессийн 1 ба 3-р гишүүн геометр прогрессийн 1 ба 3-р гишүүнтэй харгалзан тэнцүү. АП-ийн 1-р гишүүн 4, 2-р гишүүн нь ГП-ийн 2-р гишүүнээс 32-оор их; бүх гишүүд эерэг бол АП-ийн ялгаврыг ол. (integral.mn #4298, ЭЕШ 2011)</p></statement>
+  <hint><p><m>b_2=\sqrt{b_1b_3}=\sqrt{4(4+2d)}</m>.</p></hint>
+  <answer><p><m>d=48</m></p></answer>
+  <solution><p><m>4+d=2\sqrt{4+2d}+32</m>, <m>d-28=2\sqrt{4+2d}</m> (<m>d\ge28</m>). <m>d^2-56d+784=16+8d</m>, <m>d^2-64d+768=0</m>, <m>d=48</m> эсвэл <m>16</m>; <m>d\ge28</m> тул 48. Шалгалт: АП 4, 52, 100; ГП 4, 20, 100 ✓.</p></solution>
+</exercise>
+</subexercises>
+</exercises>
+</section>
+
+<!-- ================================================================== -->
+<section xml:id="L26">
+<title>Өгүүлбэртэй бодлого</title>
+
+<subsection xml:id="L26-ap">
+<title>Тогтмол өөрчлөлт: арифметик прогресс</title>
+<p>Хэмжигдэхүүн алхам бүрт <em>ижил тоогоор</em> нэмэгдэж (хорогдож) байвал АП. Өгүүлбэрээс <m>a_1</m> (эхний утга), <m>d</m> (алхамын өөрчлөлт), <m>n</m> (алхамын тоо), аль нь асуугдаж байгааг (<m>a_n</m> уу, <m>S_n</m> үү) тодорхой бичиж ав. <m>S_n</m>-ээс <m>n</m> олоход квадрат тэгшитгэл гарч, нэг шийд нь утгагүй болдог.</p>
+
+<example xml:id="L26-ex1">
+  <statement><p>Уулчин эхний цагт 800 м авирч, дараагийн цаг бүрт өмнөхөөсөө 25 м бага авирав. 5700 м-ийн өндөрт хэдэн цагийн дараа гарах вэ? (integral.mn #1978)</p></statement>
+  <solution><p><m>\frac{(1600-25(n-1))n}2=5700\iff n^2-65n+456=0</m>, <m>n=8</m> эсвэл <m>57</m>. <m>n=57</m> үед <m>a_{57}=800-25\cdot56\lt0</m> утгагүй. Хариу 8 цаг.</p></solution>
+</example>
+<example xml:id="L26-ex2">
+  <statement><p>Долоон одой эхний өдөр 1, хоёр дахь өдөр 2 гэх мэтээр эрдэнийн чулуу олборлож нийт 2016 ширхэгтэй болов. Хэдэн өдөр ажилласан бэ? (integral.mn #11696)</p></statement>
+  <solution><p><m>\frac{n(n+1)}2=2016</m>, <m>n^2+n-4032=0</m>, <m>n=63</m>.</p></solution>
+</example>
+</subsection>
+
+<subsection xml:id="L26-gp">
+<title>Тогтмол хувиар өөрчлөгдөх: геометр прогресс</title>
+<p>Хэмжигдэхүүн алхам бүрт <em>ижил хувиар</em> өөрчлөгдвөл ГП: <m>p\%</m> өсвөл <m>q=1+\frac p{100}</m>, <m>p\%</m> буурвал <m>q=1-\frac p{100}</m>. <m>n</m> алхмын дараах утга <m>A_n=A_0q^n</m> (нийлмэл хүү, хүн амын өсөлт, элэгдэл). Эргэж ойх бөмбөг, хязгааргүй үргэлжлэх процесст хязгааргүй ГП-ийн нийлбэр гарна.</p>
+
+<example xml:id="L26-ex3">
+  <statement><p>Сумын хүн ам 12 000, жил бүр 5%-иар өснө. 2 жилийн дараа хэд болох вэ? (зохиосон)</p></statement>
+  <solution><p><m>12000\cdot1.05^2=12000\cdot1.1025=13230</m>.</p></solution>
+</example>
+<example xml:id="L26-ex4">
+  <statement><p>10 м өндрөөс унагасан бөмбөг газар мөргөх бүртээ өмнөх өндрийнхөө <m>\frac34</m>-д ойно. Зогсох хүртлээ нийт хэдэн метр зам туулах вэ? (зохиосон)</p></statement>
+  <solution><p>Унах: 10; дараа нь өгсөх ба буух хос бүр <m>2\cdot7.5, 2\cdot7.5\cdot\frac34, \dots</m>. <m>S=10+\frac{15}{1-3/4}=10+60=70</m> м.</p></solution>
+</example>
+</subsection>
+
+<exercises xml:id="L26-hw">
+<title>Гэрийн даалгавар</title>
+<subexercises xml:id="L26-hw-test"><title>Тест</title>
+<exercise xml:id="L26-hw-1">
+  <statement><p>5-д хуваахад 1 үлдэгдэл өгдөг дөрвөн оронтой тоо хэд байх вэ? (integral.mn #5035)</p>
+  <p><ol marker="A." cols="5"><li><m>1900</m></li><li><m>1899</m></li><li><m>1901</m></li><li><m>1799</m></li><li><m>1800</m></li></ol></p></statement>
+  <hint><p>1001-ээс 9996 хүртэл.</p></hint>
+  <answer><p>E. <m>1800</m></p></answer>
+  <solution><p><m>\frac{9996-1001}5+1=1800</m>.</p></solution>
+</exercise>
+<exercise xml:id="L26-hw-2">
+  <statement><p>Жилийн өмнө ах дүү гурвын нас нийлбэр 12, АП-ийн дараалсан гишүүд байв. Ноднин төрсөн дүүг оролцуулбал одоо дөрвөн хүүхдийн нас мөн АП болно. Том ах одоо хэдэн настай вэ? (Нас бүхэл, шинэ жилээр нас нэмнэ.) (integral.mn #4955)</p>
+  <p><ol marker="A." cols="5"><li><m>3</m></li><li><m>4</m></li><li><m>5</m></li><li><m>6</m></li><li><m>7</m></li></ol></p></statement>
+  <hint><p>Одоо гурвын нас <m>5-d, 5, 5+d</m>, бага дүү 1 настай.</p></hint>
+  <answer><p>E. <m>7</m></p></answer>
+  <solution><p>1, <m>5-d</m>, 5, <m>5+d</m> АП тул <m>5-d-1=d</m>, <m>d=2</m>: 1, 3, 5, 7.</p></solution>
+</exercise>
+<exercise xml:id="L26-hw-3">
+  <statement><p>Театрын эхний эгнээнд 20 суудал, дараагийн эгнээ бүрт өмнөхөөсөө 2 суудал илүү. 25 эгнээтэй бол нийт хэдэн суудал вэ? (зохиосон)</p>
+  <p><ol marker="A." cols="5"><li><m>1000</m></li><li><m>1050</m></li><li><m>1100</m></li><li><m>1150</m></li><li><m>1200</m></li></ol></p></statement>
+  <hint><p><m>a_{25}=68</m>.</p></hint>
+  <answer><p>C. <m>1100</m></p></answer>
+  <solution><p><m>\frac{(20+68)\cdot25}2=1100</m>.</p></solution>
+</exercise>
+<exercise xml:id="L26-hw-4">
+  <statement><p>Машины үнэ 40 сая төгрөг, жил бүр 10%-иар элэгдэнэ. 2 жилийн дараах үнэ хэд вэ? (зохиосон)</p>
+  <p><ol marker="A." cols="5"><li>32 сая</li><li>32.4 сая</li><li>33 сая</li><li>36 сая</li><li>31.6 сая</li></ol></p></statement>
+  <hint><p><m>q=0.9</m>.</p></hint>
+  <answer><p>B. 32.4 сая</p></answer>
+  <solution><p><m>40\cdot0.81=32.4</m>.</p></solution>
+</exercise>
+</subexercises>
+<subexercises xml:id="L26-hw-mid"><title>Дунд түвшний бодлого (бичиж бодох)</title>
+<exercise xml:id="L26-hw-5">
+  <statement><p>Сурагч ЭЕШ-д бэлдэхдээ эхний өдөр 5 бодлого бодож, өдөр бүр өмнөхөөсөө 2 бодлого илүү бодов. Хэдэн өдрийн дараа нийт 320 бодлого бодсон байх вэ? Сүүлийн өдөр хэдэн бодлого бодсон бэ? (зохиосон)</p></statement>
+  <hint><p><m>\frac{(10+2(n-1))n}2=320</m>.</p></hint>
+  <answer><p>16 өдөр; сүүлийн өдөр 35 бодлого.</p></answer>
+  <solution><p><m>(n+4)n=320</m>, <m>n^2+4n-320=0</m>, <m>n=16</m>. <m>a_{16}=5+30=35</m>.</p></solution>
+</exercise>
+<exercise xml:id="L26-hw-6">
+  <statement><p>Нэг бактери 20 минут тутамд хоёр хуваагдана. 1 бактериас эхэлбэл 4 цагийн дараа хэдэн бактери болох вэ? Хэдэн минутын дараа анх удаа 1000-аас давах вэ? (зохиосон)</p></statement>
+  <hint><p>4 цагт 12 удаа хуваагдана.</p></hint>
+  <answer><p><m>2^{12}=4096</m>; 200 минутын дараа (<m>2^{10}=1024</m>).</p></answer>
+  <solution><p><m>n</m> удаа хуваагдсаны дараа <m>2^n</m>. <m>2^9=512\lt1000\lt1024=2^{10}</m>, 10 удаа нь <m>10\cdot20=200</m> минут.</p></solution>
+</exercise>
+</subexercises>
+<subexercises xml:id="L26-hw-hard"><title>Хүнд бодлого (бичиж бодох)</title>
+<exercise xml:id="L26-hw-7">
+  <statement><p>Хоёр ажилтан ажилд нэг зэрэг орсон. Эхнийх нь эхний сард 1 сая төгрөг, сар бүр 50 мянгаар нэмэгдэх цалинтай; хоёр дахь нь эхний сард 1 сая, сар бүр 4%-иар нэмэгдэх цалинтай. Аль нь 12-р сард илүү цалин авах вэ? Эхний жилийн нийт цалинг харьцуул. (зохиосон; <m>1.04^{11}\approx1.539</m>, <m>1.04^{12}\approx1.601</m>)</p></statement>
+  <hint><p>Эхнийх нь АП, хоёр дахь нь ГП.</p></hint>
+  <answer><p>12-р сард: 1.55 сая ба ≈1.539 сая, эхнийх илүү. Жилийн нийт: 15.3 сая ба ≈15.03 сая, эхнийх илүү.</p></answer>
+  <solution><p>АП: <m>a_{12}=1+11\cdot0.05=1.55</m>; <m>S_{12}=\frac{(1+1.55)\cdot12}2=15.3</m> сая. ГП: <m>b_{12}=1.04^{11}\approx1.539</m>; <m>S_{12}=\frac{1.04^{12}-1}{0.04}\approx\frac{0.601}{0.04}\approx15.03</m> сая. Хоёуланд эхнийх нь бага зэрэг илүү, гэхдээ 13-р сараас эхлэн ГП илүү хурдан өсөж гүйцэж түрүүлнэ.</p></solution>
+</exercise>
+<exercise xml:id="L26-hw-8">
+  <statement><p>Гурвалжны талуудын урт <m>q</m> хуваарьтай геометр прогресс үүсгэдэг. <m>q</m>-ийн авч болох утгын мужийг ол. (зохиосон; integral.mn #11172-ын санаагаар)</p></statement>
+  <hint><p>Талууд <m>1, q, q^2</m>. <m>q\ge1</m> бол хамгийн урт нь <m>q^2</m>; <m>q\lt1</m> бол хамгийн урт нь 1.</p></hint>
+  <answer><p><m>\dfrac{\sqrt5-1}2\lt q\lt\dfrac{\sqrt5+1}2</m></p></answer>
+  <solution><p>Гурвалжин оршихын нөхцөл: хамгийн урт тал бусад хоёрын нийлбэрээс бага.</p>
+  <p><m>q\ge1</m>: <m>q^2\lt1+q\iff q^2-q-1\lt0\iff q\lt\frac{1+\sqrt5}2</m>.</p>
+  <p><m>0\lt q\lt1</m>: <m>1\lt q+q^2\iff q^2+q-1\gt0\iff q\gt\frac{\sqrt5-1}2</m>.</p>
+  <p>Нэгтгэвэл <m>\frac{\sqrt5-1}2\lt q\lt\frac{\sqrt5+1}2</m> (алтан огтлолын тоо!).</p></solution>
+</exercise>
+</subexercises>
+</exercises>
+</section>
+
+<!-- ================================================================== -->
+<section xml:id="L27">
+<title>ЭЕШ-ийн нийлмэл бодлого</title>
+
+<subsection xml:id="L27-functions">
+<title>Функцийн утгууд прогресс үүсгэх</title>
+<p>Логарифм, язгуур, тригонометр, илтгэгч функцийн утгууд прогресс үүсгэх бодлого ЭЕШ-д олонтоо гардаг. Арга нь нэг: дундажийн нөхцөлийг (<m>2y=x+z</m> эсвэл <m>y^2=xz</m>) бичиж, гарсан тэгшитгэлийг бод. Тодорхойлогдох муж ба нөхцөлд (өсөх, эерэг) тохирохгүй шийдийг хаяхаа мартаж болохгүй.
+<ul>
+  <li><p><m>\log x, \log y, \log z</m> АП <m>\iff x, y, z</m> ГП (эерэг).</p></li>
+  <li><p><m>c^x, c^y, c^z</m> ГП <m>\iff x, y, z</m> АП.</p></li>
+</ul></p>
+
+<example xml:id="L27-ex1">
+  <statement><p><m>\dfrac1{\log_34}</m>, <m>\dfrac1{\log_64}</m>, <m>\dfrac1{\log_x4}</m> тоонууд арифметик прогрессийн дараалсан гишүүд бол <m>x</m>-г ол. (integral.mn #7005)</p></statement>
+  <solution><p><m>\frac1{\log_a4}=\log_4a</m>. <m>\log_43, \log_46, \log_4x</m> АП тул <m>3, 6, x</m> ГП: <m>36=3x</m>, <m>x=12</m>.</p></solution>
+</example>
+<example xml:id="L27-ex2">
+  <statement><p><m>[0;2\pi]</m> хэрчмийн аль утганд <m>\sin x</m>, <m>\sin2x</m>, <m>\sin3x</m> нь өсөх арифметик прогресс үүсгэх вэ? (integral.mn #7013)</p></statement>
+  <solution><p><m>2\sin2x=\sin x+\sin3x=2\sin2x\cos x</m>, <m>\sin2x(1-\cos x)=0</m>. Шийдүүд <m>0, \frac\pi2, \pi, \frac{3\pi}2, 2\pi</m>. Өсөх нөхцөл: <m>x=\frac{3\pi}2</m> үед <m>-1, 0, 1</m> ✓; бусад үед тогтмол (0, 0, 0) эсвэл буурах.</p></solution>
+</example>
+</subsection>
+
+<subsection xml:id="L27-vieta">
+<title>Прогресс ба Виетийн теорем, <m>S_n</m>-ээр өгсөн дараалал</title>
+<p>Тэгшитгэлийн шийдүүд прогресс үүсгэх бол шийдүүдийг <m>m-t, m, m+t</m> (эсвэл <m>\frac bq, b, bq</m>) гэж тэмдэглээд Виетийн теорем хэрэглэнэ. Квадрат тэгшитгэлийн шийдүүд хязгааргүй ГП-ийн хуваарь болох бодлогод <m>(1-\alpha)(1-\beta)=1-(\alpha+\beta)+\alpha\beta</m> гэдгийг ашиглана.</p>
+<p>Дарааллыг <m>S_n</m>-ээр өгсөн бол <m>a_1=S_1</m>, <m>a_n=S_n-S_{n-1}</m> (<m>n\ge2</m>) гэж тусад нь шалга.</p>
+
+<example xml:id="L27-ex3">
+  <statement><p><m>\alpha, \beta</m> нь <m>25x^2-20x+3=0</m>-ийн шийдүүд бол <m>(1+\alpha+\alpha^2+\dots)(1+\beta+\beta^2+\dots)</m>-ийг ол. (integral.mn #11471)</p></statement>
+  <solution><p>Шийдүүд <m>\frac15, \frac35</m> (<m>\lt1</m>). <m>(1-\alpha)(1-\beta)=1-\frac45+\frac3{25}=\frac8{25}</m>. Хариу <m>\frac{25}8</m>.</p></solution>
+</example>
+<example xml:id="L27-ex4">
+  <statement><p>Дарааллын эхний <m>n</m> гишүүний нийлбэр <m>S_n=n^2+n+1</m>. <m>a_n</m>-г олж, дараалал АП мөн эсэхийг тогтоо. (integral.mn #4793-ийн санаагаар)</p></statement>
+  <solution><p><m>a_1=S_1=3</m>. <m>n\ge2</m>: <m>a_n=S_n-S_{n-1}=2n</m>. Дараалал 3, 4, 6, 8, ...: <m>a_2-a_1=1\ne2</m> тул АП биш (2-р гишүүнээс эхлэн АП). Шалтгаан: <m>S_n</m> нь сул гишүүнтэй.</p></solution>
+</example>
+</subsection>
+
+<exercises xml:id="L27-hw">
+<title>Гэрийн даалгавар</title>
+<subexercises xml:id="L27-hw-test"><title>Тест</title>
+<exercise xml:id="L27-hw-1">
+  <statement><p><m>\sqrt{2x+4}</m>, <m>\sqrt{6x}</m>, <m>\sqrt{10x+4}</m> гурван тоо арифметик прогрессийн дараалсан гишүүд бол ялгаврыг ол. (integral.mn #11266, ЭЕШ 2015)</p>
+  <p><ol marker="A." cols="5"><li><m>6</m></li><li><m>-3</m></li><li><m>3</m></li><li><m>1</m></li><li><m>2</m></li></ol></p></statement>
+  <hint><p><m>x=6</m> гарна.</p></hint>
+  <answer><p>E. <m>2</m></p></answer>
+  <solution><p><m>24x=12x+8+2\sqrt{(2x+4)(10x+4)}</m>, <m>6x-4=\sqrt{20x^2+48x+16}</m>, <m>16x^2=96x</m>, <m>x=6</m>: 4, 6, 8.</p></solution>
+</exercise>
+<exercise xml:id="L27-hw-2">
+  <statement><p><m>2^m</m>, <m>6^m</m>, <m>x^m</m> гурван тоо геометр прогрессийн дараалсан гишүүд бол <m>x</m>-г ол. (integral.mn #7006)</p>
+  <p><ol marker="A." cols="4"><li><m>3</m></li><li><m>6</m></li><li><m>12</m></li><li><m>18</m></li></ol></p></statement>
+  <hint><p><m>36^m=(2x)^m</m>.</p></hint>
+  <answer><p>D. <m>18</m></p></answer>
+  <solution><p><m>2x=36</m>, <m>x=18</m>.</p></solution>
+</exercise>
+<exercise xml:id="L27-hw-3">
+  <statement><p><m>8x^2+4x-1=0</m>-ийн шийдүүд <m>\alpha, \beta</m> бол <m>(1+\alpha+\alpha^2+\dots)(1+\beta+\beta^2+\dots)</m>-ийг ол. (integral.mn #12365)</p>
+  <p><ol marker="A." cols="5"><li><m>-\frac8{11}</m></li><li><m>\frac1{11}</m></li><li><m>\frac8{11}</m></li><li><m>-\frac18</m></li><li><m>\frac{13}8</m></li></ol></p></statement>
+  <hint><p><m>(1-\alpha)(1-\beta)=1+\frac12-\frac18</m>.</p></hint>
+  <answer><p>C. <m>\frac8{11}</m></p></answer>
+  <solution><p>Шийдүүд <m>\frac{-1\pm\sqrt3}4</m>, модуль 1-ээс бага. <m>(1-\alpha)(1-\beta)=\frac{11}8</m>.</p></solution>
+</exercise>
+<exercise xml:id="L27-hw-4">
+  <statement><p>Дарааллын <m>S_n=2^n+2n-1</m> бол <m>a_1+a_3+\dots+a_{2k-1}</m>-ийг ол. (integral.mn #11836)</p>
+  <p><ol marker="A." cols="3"><li><m>\frac{4^k+5}3</m></li><li><m>\frac{4^k-1}3</m></li><li><m>\frac{2^k-1}3+2k</m></li><li><m>\frac{4^k-1}3+2k</m></li><li><m>\frac{2^k+1}3+2</m></li></ol></p></statement>
+  <hint><p><m>a_n=2^{n-1}+2</m> (<m>n=1</m>-д ч биелнэ).</p></hint>
+  <answer><p>D</p></answer>
+  <solution><p><m>a_1=3=2^0+2</m>, <m>n\ge2</m>: <m>a_n=2^{n-1}+2</m>. Сондгой дугаартай <m>k</m> гишүүн: <m>(1+4+\dots+4^{k-1})+2k=\frac{4^k-1}3+2k</m>.</p></solution>
+</exercise>
+</subexercises>
+<subexercises xml:id="L27-hw-mid"><title>Дунд түвшний бодлого (бичиж бодох)</title>
+<exercise xml:id="L27-hw-5">
+  <statement><p>Буурах геометр прогрессийн <m>b_1b_2b_3=27</m> ба <m>b_1-1</m>, <m>b_2+1</m>, <m>b_3-1</m> нь арифметик прогресс бол <m>S_6</m>-г ол. (integral.mn #7030)</p></statement>
+  <hint><p><m>b_2=3</m>.</p></hint>
+  <answer><p><m>S_6=\frac{364}{27}</m></p></answer>
+  <solution><p><m>2\cdot4=\frac3q-1+3q-1\iff3q^2-10q+3=0</m>, <m>q=\frac13</m> (буурах). <m>b_1=9</m>; <m>S_6=\frac{9(1-3^{-6})}{2/3}=\frac{27}2\cdot\frac{728}{729}=\frac{364}{27}</m>.</p></solution>
+</exercise>
+<exercise xml:id="L27-hw-6">
+  <statement><p><m>x, y, z</m> нь 1-ээс ялгаатай хуваарьтай геометр прогресс, харин <m>x, 2y, 3z</m> нь арифметик прогресс бол хуваарийг ол. (integral.mn #2097)</p></statement>
+  <hint><p><m>4y=x+3z</m>-д <m>y=xq</m>, <m>z=xq^2</m> орлуул.</p></hint>
+  <answer><p><m>q=\frac13</m></p></answer>
+  <solution><p><m>4xq=x+3xq^2</m>, <m>x\ne0</m>: <m>3q^2-4q+1=0</m>, <m>q=1</m> эсвэл <m>\frac13</m>; <m>q\ne1</m> тул <m>\frac13</m>.</p></solution>
+</exercise>
+</subexercises>
+<subexercises xml:id="L27-hw-hard"><title>Хүнд бодлого (бичиж бодох)</title>
+<exercise xml:id="L27-hw-7">
+  <statement><p><m>x^3-6x^2+3x+a=0</m> тэгшитгэлийн шийдүүд арифметик прогресс үүсгэх бол <m>a</m> ба прогрессийг ол. (integral.mn #2107)</p></statement>
+  <hint><p>Дунд шийд <m>\frac63=2</m>.</p></hint>
+  <answer><p><m>a=10</m>; шийдүүд <m>-1, 2, 5</m>.</p></answer>
+  <solution><p><m>2-t, 2, 2+t</m>: хос үржвэрийн нийлбэр <m>2(2-t)+2(2+t)+(4-t^2)=12-t^2=3</m>, <m>t=3</m>. Шийдүүд <m>-1, 2, 5</m>, үржвэр <m>-10=-a</m>, <m>a=10</m>.</p></solution>
+</exercise>
+<exercise xml:id="L27-hw-8">
+  <statement><p><m>1+\sin x</m>, <m>\sin^2x</m>, <m>1+\sin3x</m> нь <m>[-\pi;\pi]</m> хэрчимд өсөх арифметик прогресс үүсгэх <m>x</m>-ийг ол. (integral.mn #7007)</p></statement>
+  <hint><p><m>\sin3x=3\sin x-4\sin^3x</m>; <m>t=\sin x</m> гэж ор.</p></hint>
+  <answer><p><m>x=-\frac\pi2</m></p></answer>
+  <solution><p><m>2t^2=2+t+3t-4t^3\iff2t^3+t^2-2t-1=0\iff(2t+1)(t^2-1)=0</m>. <m>t=\pm1</m>: <m>x=\pm\frac\pi2</m>; <m>x=\frac\pi2</m>: 2, 1, 0 буурах; <m>x=-\frac\pi2</m>: 0, 1, 2 өсөх. <m>t=-\frac12</m>: <m>x=-\frac\pi6</m> эсвэл <m>-\frac{5\pi}6</m>; <m>\sin3x=\sin\left(-\frac\pi2\right)=-1</m> эсвэл <m>\sin\left(-\frac{5\pi}2\right)=-1</m>: <m>\frac12, \frac14, 0</m> буурах. Иймд өсөх нь зөвхөн <m>x=-\frac\pi2</m>.</p></solution>
+</exercise>
+</subexercises>
+</exercises>
+</section>
 </chapter>
