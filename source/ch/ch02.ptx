@@ -1,14 +1,231 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <chapter xml:id="ch02">
-  <title>Алгебрийн хялбар тэгшитгэл</title>
-  <section xml:id="L04">
-    <title>Шугаман ба бутархай-рационал тэгшитгэл</title>
-    <p><em>Бэлтгэгдэж байна.</em> Хичээл орох огноо: 2027-10-06.
-    Бодлогын эх сурвалж: <url href="https://integral.mn/problems/topics/7">integral.mn бодлогын сан</url>.</p>
-  </section>
-  <section xml:id="L05">
-    <title>Модультай ба иррационал тэгшитгэл</title>
-    <p><em>Бэлтгэгдэж байна.</em> Хичээл орох огноо: 2027-10-08.
-    Бодлогын эх сурвалж: <url href="https://integral.mn/problems/topics/7">integral.mn бодлогын сан</url>.</p>
-  </section>
+<title>Алгебрийн хялбар тэгшитгэл</title>
+<introduction>
+  <p>Тэгшитгэл бодох нь <q>тэнцүү чанараа алдахгүйгээр</q> илэрхийллийг хувиргах явдал. Хувиргалт бүр <em>тэнцүү чанартай</em> (эквивалент) байх ёстой: шийд нэмэгдэх, гээгдэхгүй. Энэ бүлэгт ЭЕШ-д хамгийн их гардаг хялбар тэгшитгэлүүдийг үзнэ: шугаман, бутархай-рационал, модультай, иррационал. Бодлогууд <url href="https://integral.mn/problems/topics/7">integral.mn-ийн <q>Алгебрийн тэгшитгэл</q></url> сэдвээс.</p>
+</introduction>
+
+<!-- ================================================================== -->
+<section xml:id="L04">
+<title>Шугаман ба бутархай-рационал тэгшитгэл</title>
+
+<subsection xml:id="L04-linear">
+<title>Шугаман тэгшитгэл</title>
+<p><m>ax=b</m> хэлбэрт шилжих тэгшитгэлийг шугаман гэнэ.
+<ul>
+  <li><p><m>a\ne0</m> бол ганц шийдтэй: <m>x=\frac ba</m>.</p></li>
+  <li><p><m>a=0</m>, <m>b\ne0</m> бол шийдгүй; <m>a=0</m>, <m>b=0</m> бол дурын <m>x</m> шийд.</p></li>
+</ul>
+Бодох алхам: (1) бутархай байвал бүх гишүүнийг хуваарийн <em>хамгийн бага ерөнхий хуваагдагч</em>-аар үржүүлж бутархайгаас салах; (2) хаалт задлах; (3) <m>x</m>-тэй гишүүдийг нэг тал, тоонуудыг нөгөө тал руу шилжүүлэх (шилжүүлэхэд тэмдэг өөрчлөгдөнө); (4) коэффициентэд хуваах. Шийдээ анхны тэгшитгэлд орлуулж шалгах зуршилтай бол.</p>
+
+<example xml:id="L04-ex1">
+  <statement><p><m>3(2x-1)-5(x-3)+6(3x-4)=83</m> тэгшитгэлийг бод. (integral.mn #15063)</p></statement>
+  <solution><p>Хаалт задлахад <m>6x-3-5x+15+18x-24=19x-12</m>. <m>19x-12=83</m>, <m>19x=95</m>, <m>x=5</m>.</p></solution>
+</example>
+<example xml:id="L04-ex2">
+  <statement><p><m>\dfrac{3y+1}{3}-\dfrac{16-y}{6}=\dfrac{9y+1}{7}+3</m> тэгшитгэлийг бод. (integral.mn #15065)</p></statement>
+  <solution><p>Хуваарийн ХБЕХ нь <m>42</m>. Хоёр талыг 42-оор үржүүлбэл
+  <md>14(3y+1)-7(16-y)=6(9y+1)+126\ \Rightarrow\ 49y-98=54y+132\ \Rightarrow\ -5y=230,</md>
+  <m>y=-46</m>.</p></solution>
+</example>
+</subsection>
+
+<subsection xml:id="L04-rational">
+<title>Бутархай-рационал тэгшитгэл</title>
+<p><m>\dfrac{P(x)}{Q(x)}=0</m> тэгшитгэл нь
+<md>\frac{P(x)}{Q(x)}=0\iff\begin{cases}P(x)=0,\\ Q(x)\ne0\end{cases}</md>
+систем болно. Ерөнхий тохиолдолд:
+<ol>
+  <li><p><term>Тодорхойлогдох муж (ТМ)</term>: хуваарь бүрийг тэгээс ялгаатай гэж бич (<m>x\ne\ldots</m>).</p></li>
+  <li><p>Хуваарьуудыг задалж ерөнхий хуваарь ол, хоёр талыг түүгээр үржүүл.</p></li>
+  <li><p>Гарсан бүхэл тэгшитгэлийг бод.</p></li>
+  <li><p>Олдсон шийд бүрийг ТМ-тэй харьцуулж <em>гадны шийдийг хая</em>.</p></li>
+</ol>
+Хуваарьтай тэгшитгэлийг үржүүлэхэд гадны шийд үүсэх нь ЭЕШ-ийн <q>урхи</q>: хариултуудын нэг нь ихэвчлэн хаягдах ёстой тоо байдаг.</p>
+
+<example xml:id="L04-ex3">
+  <statement><p><m>\dfrac{x^3-3x^2}{x-1}=\dfrac{1-3x}{x-1}</m> тэгшитгэлийг бод. (integral.mn #12584)</p></statement>
+  <solution><p>ТМ: <m>x\ne1</m>. Хуваарь ижил тул <m>x^3-3x^2=1-3x</m>, өөрөөр хэлбэл <m>x^3-3x^2+3x-1=(x-1)^3=0</m>, <m>x=1</m>. Энэ нь ТМ-д орохгүй тул тэгшитгэл <em>шийдгүй</em>.</p></solution>
+</example>
+<example xml:id="L04-ex4">
+  <statement><p><m>5+\dfrac{8}{5+\frac{x-2}{x+1}}=7</m> бол <m>x</m>-ийг ол. (integral.mn #11449, ЭЕШ 2012)</p></statement>
+  <solution><p>Гаднаас нь дотогш <q>хальслана</q>: <m>\dfrac{8}{5+\frac{x-2}{x+1}}=2</m>, тэгэхээр <m>5+\dfrac{x-2}{x+1}=4</m>, <m>\dfrac{x-2}{x+1}=-1</m>. <m>x\ne-1</m> үед <m>x-2=-x-1</m>, <m>x=\frac12</m>. Шалгалт: <m>\frac{-3/2}{3/2}=-1</m> зөв.</p></solution>
+</example>
+</subsection>
+
+<exercises xml:id="L04-hw">
+<title>Гэрийн даалгавар</title>
+<subexercises xml:id="L04-hw-test"><title>Тест</title>
+<exercise xml:id="L04-hw-1">
+  <statement><p><m>15-x=\dfrac13x-1</m> тэгшитгэлийг бод. (integral.mn #15061)</p>
+  <p><ol marker="A." cols="5"><li><m>15</m></li><li><m>-3</m></li><li><m>16</m></li><li><m>12</m></li><li>Шийдгүй</li></ol></p></statement>
+  <hint><p>3-аар үржүүлж бутархайгаас сал.</p></hint>
+  <answer><p>D. <m>12</m></p></answer>
+  <solution><p><m>45-3x=x-3</m>, <m>4x=48</m>, <m>x=12</m>.</p></solution>
+</exercise>
+<exercise xml:id="L04-hw-2">
+  <statement><p><m>\dfrac{2x}{3}-\dfrac12=\dfrac{x}{4}-\dfrac1{12}</m> тэгшитгэлийг бод. (integral.mn #15066)</p>
+  <p><ol marker="A." cols="5"><li><m>1</m></li><li><m>2</m></li><li><m>3</m></li><li><m>4</m></li><li><m>5</m></li></ol></p></statement>
+  <hint><p>12-оор үржүүл.</p></hint>
+  <answer><p>A. <m>1</m></p></answer>
+  <solution><p><m>8x-6=3x-1</m>, <m>5x=5</m>, <m>x=1</m>.</p></solution>
+</exercise>
+<exercise xml:id="L04-hw-3">
+  <statement><p><m>\dfrac{2}{x-3}=\dfrac{3}{x-1}</m> тэгшитгэлийг бод. (integral.mn #19581)</p>
+  <p><ol marker="A." cols="5"><li><m>7</m></li><li><m>1</m></li><li><m>3</m></li><li><m>-2</m></li><li><m>5</m></li></ol></p></statement>
+  <hint><p>Пропорцийн чанар: <m>2(x-1)=3(x-3)</m>. ТМ-ийг мартаж болохгүй.</p></hint>
+  <answer><p>A. <m>7</m></p></answer>
+  <solution><p><m>2x-2=3x-9</m>, <m>x=7</m>; <m>7\ne1, 3</m> тул шийд.</p></solution>
+</exercise>
+<exercise xml:id="L04-hw-4">
+  <statement><p><m>\dfrac{3x-9}{x^2-x-6}=0</m> тэгшитгэлийн шийдийг ол. (integral.mn #11719)</p>
+  <p><ol marker="A." cols="5"><li><m>3</m></li><li><m>9</m></li><li><m>2</m></li><li>шийдгүй</li><li><m>-3</m></li></ol></p></statement>
+  <hint><p>Хүртвэр тэг байх ёстой, гэхдээ хуваарь тэг байж болохгүй.</p></hint>
+  <answer><p>D. шийдгүй</p></answer>
+  <solution><p>Хүртвэр <m>3(x-3)=0</m> бол <m>x=3</m>, харин хуваарь <m>(x-3)(x+2)</m> нь <m>x=3</m>-д тэг. Иймд шийдгүй.</p></solution>
+</exercise>
+</subexercises>
+<subexercises xml:id="L04-hw-mid"><title>Дунд түвшний бодлого (бичиж бодох)</title>
+<exercise xml:id="L04-hw-5">
+  <statement><p><m>\dfrac{3}{x+4}+\dfrac{5}{x-4}=\dfrac{8}{x^2-16}</m> тэгшитгэлийг бод. (integral.mn #12392)</p></statement>
+  <hint><p>Ерөнхий хуваарь <m>x^2-16=(x-4)(x+4)</m>. ТМ: <m>x\ne\pm4</m>.</p></hint>
+  <answer><p><m>x=0</m></p></answer>
+  <solution><p><m>(x-4)(x+4)</m>-өөр үржүүлбэл <m>3(x-4)+5(x+4)=8</m>, <m>8x+8=8</m>, <m>x=0</m>. ТМ-д орно.</p></solution>
+</exercise>
+<exercise xml:id="L04-hw-6">
+  <statement><p><m>\dfrac{b-5}{b-3}+\dfrac{b+7}{b+1}+\dfrac{2}{b-3}=4</m> бол <m>b</m>-г ол. (integral.mn #12053)</p></statement>
+  <hint><p>Ижил хуваарьтай эхний ба гурав дахь бутархайг нэмж үз.</p></hint>
+  <answer><p><m>b=2</m></p></answer>
+  <solution><p><m>\dfrac{b-5+2}{b-3}=1</m> (<m>b\ne3</m>). Тэгвэл <m>\dfrac{b+7}{b+1}=3</m>, <m>b+7=3b+3</m>, <m>b=2</m>. ТМ: <m>b\ne3, -1</m>, зөв.</p></solution>
+</exercise>
+</subexercises>
+<subexercises xml:id="L04-hw-hard"><title>Хүнд бодлого (бичиж бодох)</title>
+<exercise xml:id="L04-hw-7">
+  <statement><p><m>\dfrac2{2x-k}+\dfrac1{kx-2}=0</m> тэгшитгэл эерэг шийдтэй байх <m>k</m> параметрийн хамгийн их сөрөг бүхэл утгыг ол. (integral.mn #366)</p></statement>
+  <hint><p>Үржүүлбэл <m>x(2k+2)=k+4</m>. <m>k=-1</m> үед юу болох вэ? <m>x=\frac{k+4}{2(k+1)}\gt0</m> тэнцэтгэл бишийг бод.</p></hint>
+  <answer><p><m>k=-5</m></p></answer>
+  <solution><p><m>2(kx-2)+(2x-k)=0</m>, <m>(2k+2)x=k+4</m>. <m>k=-1</m> бол <m>0\cdot x=3</m>, шийдгүй. <m>k\ne-1</m> үед <m>x=\dfrac{k+4}{2(k+1)}</m>. Энэ эерэг байх нь <m>k\lt-4</m> эсвэл <m>k\gt-1</m>. Сөрөг бүхэл утгуудын хамгийн их нь <m>k=-5</m>: тэгвэл <m>x=\frac18</m>, <m>2x-k=\frac{21}4\ne0</m>, <m>kx-2=-\frac{21}8\ne0</m>, зөв.</p></solution>
+</exercise>
+<exercise xml:id="L04-hw-8">
+  <statement><p>Тэгшитгэлийг бод. (integral.mn #148)
+  <md>\frac{\left(4-3.5\cdot\left(2\frac17-1\frac15\right)\right):0.16}{x}=\frac{3\frac27-\frac3{14}:\frac16}{41\frac{23}{84}-40\frac{49}{60}}.</md></p></statement>
+  <hint><p>Хоёр талын тоон илэрхийллийг тусад нь бод. <m>2\frac17-1\frac15=\frac{33}{35}</m>.</p></hint>
+  <answer><p><m>x=1</m></p></answer>
+  <solution><p>Зүүн талын хүртвэр: <m>3.5\cdot\frac{33}{35}=3.3</m>, <m>4-3.3=0.7</m>, <m>0.7:0.16=4.375</m>.</p>
+  <p>Баруун тал: <m>\frac{3}{14}:\frac16=\frac97</m>, <m>\frac{23}7-\frac97=2</m>. Хуваарь <m>1+\frac{23}{84}-\frac{49}{60}=1+\frac{115-343}{420}=\frac{192}{420}=\frac{16}{35}</m>. Иймд баруун тал <m>2:\frac{16}{35}=\frac{35}8=4.375</m>.</p>
+  <p><m>\frac{4.375}{x}=4.375</m> тул <m>x=1</m>.</p></solution>
+</exercise>
+</subexercises>
+</exercises>
+</section>
+
+<!-- ================================================================== -->
+<section xml:id="L05">
+<title>Модультай ба иррационал тэгшитгэл</title>
+
+<subsection xml:id="L05-abs">
+<title>Модультай тэгшитгэл</title>
+<p>Модулийн тодорхойлолт: <m>|a|=a</m> (<m>a\ge0</m>), <m>|a|=-a</m> (<m>a\lt0</m>). Геометрийн утга: <m>|x-a|</m> нь тоон шулуун дээрх <m>x</m> ба <m>a</m> цэгийн хоорондох зай.</p>
+<p>Түгээмэл хэлбэрүүд:
+<md>
+  <mrow>|f(x)|=a\ (a\gt0)\amp\iff f(x)=a\ \text{ эсвэл }\ f(x)=-a;</mrow>
+  <mrow>|f(x)|=|g(x)|\amp\iff f(x)=g(x)\ \text{ эсвэл }\ f(x)=-g(x);</mrow>
+  <mrow>|f(x)|=g(x)\amp\iff g(x)\ge0\ \text{ ба }\ f(x)=\pm g(x).</mrow>
+</md>
+<m>a\lt0</m> бол <m>|f(x)|=a</m> шийдгүй. Олон модультай үед <term>завсрын арга</term>: модуль бүрийн доорх илэрхийллийн тэг цэгүүдээр тоон шулууныг завсарт хувааж, завсар бүрт модулийг тэмдгийн дагуу задлаад бодно; олдсон шийд тухайн завсарт орох эсэхийг заавал шалгана.</p>
+
+<example xml:id="L05-ex1">
+  <statement><p><m>|2x-5|=3</m> бол <m>x</m>-ийг ол. (integral.mn #5638)</p></statement>
+  <solution><p><m>2x-5=3</m> эсвэл <m>2x-5=-3</m>: <m>x=4</m> эсвэл <m>x=1</m>.</p></solution>
+</example>
+<example xml:id="L05-ex2">
+  <statement><p><m>|2x+5|=|x|+2</m> тэгшитгэлийг бод. (integral.mn #4644)</p></statement>
+  <solution><p>Тэг цэгүүд <m>-\frac52</m> ба <m>0</m>.</p>
+  <p><m>x\ge0</m>: <m>2x+5=x+2</m>, <m>x=-3</m>, завсарт орохгүй.</p>
+  <p><m>-\frac52\le x\lt0</m>: <m>2x+5=-x+2</m>, <m>x=-1</m>, орно.</p>
+  <p><m>x\lt-\frac52</m>: <m>-2x-5=-x+2</m>, <m>x=-7</m>, орно.</p>
+  <p>Хариу: <m>x=-1</m>, <m>x=-7</m>.</p></solution>
+</example>
+</subsection>
+
+<subsection xml:id="L05-irr">
+<title>Иррационал тэгшитгэл</title>
+<p>Язгуурын доор үл мэдэгдэгч орсон тэгшитгэлийг иррационал гэнэ. Арифметик квадрат язгуур <m>\sqrt a</m> нь <m>a\ge0</m> үед тодорхойлогдох ба <m>\sqrt a\ge0</m>. Үүнээс:
+<md>\sqrt{f(x)}=g(x)\iff\begin{cases}g(x)\ge0,\\ f(x)=g(x)^2.\end{cases}</md>
+Квадрат зэрэгт дэвшүүлэх нь тэнцүү чанартай хувиргалт <em>биш</em>: гадны шийд үүсч болно. Тиймээс <m>g(x)\ge0</m> нөхцөлийг шалгах, эсвэл шийдийг орлуулж шалгах шаардлагатай.</p>
+<p><term>Үржвэр тэгтэй тэнцүү</term> хэлбэр: <m>f(x)\sqrt{g(x)}=0\iff g(x)=0</m> эсвэл (<m>f(x)=0</m> ба <m>g(x)\ge0</m>). <m>f(x)=0</m>-ийн шийдүүдээс язгуурын ТМ-д орохгүйг нь хаяна.</p>
+
+<example xml:id="L05-ex3">
+  <statement><p><m>x=\sqrt{3-2x}</m> тэгшитгэлийг бод. (integral.mn #4942)</p></statement>
+  <solution><p><m>x\ge0</m> байх ёстой. Квадратлавал <m>x^2+2x-3=0</m>, <m>x=1</m> эсвэл <m>x=-3</m>. <m>x=-3\lt0</m> тул гадны шийд. Хариу <m>x=1</m>.</p></solution>
+</example>
+<example xml:id="L05-ex4">
+  <statement><p><m>(x^2-4)\sqrt{2x+3}=0</m> тэгшитгэлийг бод. (integral.mn #4184, ЭЕШ 2008)</p></statement>
+  <solution><p>ТМ: <m>x\ge-1.5</m>. <m>\sqrt{2x+3}=0</m> бол <m>x=-1.5</m>. <m>x^2-4=0</m> бол <m>x=\pm2</m>, гэхдээ <m>-2\lt-1.5</m> тул хаягдана. Хариу: <m>x=-1.5</m>, <m>x=2</m>.</p></solution>
+</example>
+</subsection>
+
+<exercises xml:id="L05-hw">
+<title>Гэрийн даалгавар</title>
+<subexercises xml:id="L05-hw-test"><title>Тест</title>
+<exercise xml:id="L05-hw-1">
+  <statement><p><m>|4x+2|=6</m> тэгшитгэлийн шийдүүдийн үржвэрийг ол. (integral.mn #5707)</p>
+  <p><ol marker="A." cols="5"><li><m>2</m></li><li><m>1</m></li><li><m>-1</m></li><li><m>-2</m></li><li><m>3</m></li></ol></p></statement>
+  <hint><p><m>4x+2=\pm6</m>.</p></hint>
+  <answer><p>D. <m>-2</m></p></answer>
+  <solution><p><m>x=1</m> ба <m>x=-2</m>; үржвэр <m>-2</m>.</p></solution>
+</exercise>
+<exercise xml:id="L05-hw-2">
+  <statement><p><m>\bigl|x-|x-1|\bigr|=2</m> тэгшитгэлийн бүх шийдүүдийн нийлбэрийг ол. (integral.mn #4981)</p>
+  <p><ol marker="A." cols="5"><li><m>1.5</m></li><li><m>-0.5</m></li><li><m>1</m></li><li><m>2</m></li><li><m>-2</m></li></ol></p></statement>
+  <hint><p>Дотор модулийг <m>x\ge1</m> ба <m>x\lt1</m> үед тус тусад нь задал.</p></hint>
+  <answer><p>B. <m>-0.5</m></p></answer>
+  <solution><p><m>x\ge1</m>: <m>|x-x+1|=1\ne2</m>. <m>x\lt1</m>: <m>|2x-1|=2</m>, <m>x=\frac32</m> (тохирохгүй) эсвэл <m>x=-\frac12</m>. Ганц шийд <m>-0.5</m>.</p></solution>
+</exercise>
+<exercise xml:id="L05-hw-3">
+  <statement><p><m>(9-x^2)\sqrt{2+x}=0</m> тэгшитгэлийг бод. (integral.mn #5665)</p>
+  <p><ol marker="A." cols="5"><li><m>3, -3, -2</m></li><li><m>-2, 3</m></li><li><m>-2</m></li><li><m>3, -3</m></li><li><m>-3, -2</m></li></ol></p></statement>
+  <hint><p>ТМ: <m>x\ge-2</m>.</p></hint>
+  <answer><p>B. <m>-2, 3</m></p></answer>
+  <solution><p><m>x=-2</m> (язгуур тэг), <m>x=3</m>; <m>x=-3</m> ТМ-д орохгүй.</p></solution>
+</exercise>
+<exercise xml:id="L05-hw-4">
+  <statement><p><m>\sqrt{x-1}=-2</m> тэгшитгэлийг бод. (integral.mn #5773)</p>
+  <p><ol marker="A." cols="5"><li><m>5</m></li><li><m>-5</m></li><li><m>-1</m></li><li><m>1</m></li><li>шийдгүй</li></ol></p></statement>
+  <hint><p>Арифметик язгуур сөрөг байж чадах уу?</p></hint>
+  <answer><p>E. шийдгүй</p></answer>
+  <solution><p><m>\sqrt{x-1}\ge0\gt-2</m> тул шийдгүй. (<m>x=5</m> бол <m>\sqrt4=2\ne-2</m>.)</p></solution>
+</exercise>
+</subexercises>
+<subexercises xml:id="L05-hw-mid"><title>Дунд түвшний бодлого (бичиж бодох)</title>
+<exercise xml:id="L05-hw-5">
+  <statement><p><m>\left|\dfrac{x-1}{x+3}\right|=1</m> тэгшитгэлийг бод. (integral.mn #281)</p></statement>
+  <hint><p><m>|x-1|=|x+3|</m>, <m>x\ne-3</m>. Геометрээр: <m>1</m> ба <m>-3</m>-аас ижил зайд орших цэг.</p></hint>
+  <answer><p><m>x=-1</m></p></answer>
+  <solution><p><m>x-1=x+3</m> боломжгүй; <m>x-1=-(x+3)</m> бол <m>x=-1</m>.</p></solution>
+</exercise>
+<exercise xml:id="L05-hw-6">
+  <statement><p><m>\sqrt{4-6x-x^2}=x+4</m> тэгшитгэлийг бод. (integral.mn #4114, ЭЕШ 2006)</p></statement>
+  <hint><p><m>x+4\ge0</m> нөхцөлтэйгөөр квадратла.</p></hint>
+  <answer><p><m>x=-1</m></p></answer>
+  <solution><p><m>4-6x-x^2=x^2+8x+16</m>, <m>x^2+7x+6=0</m>, <m>x=-1</m> эсвэл <m>x=-6</m>. <m>x\ge-4</m> нөхцөлөөр <m>x=-1</m>.</p></solution>
+</exercise>
+</subexercises>
+<subexercises xml:id="L05-hw-hard"><title>Хүнд бодлого (бичиж бодох)</title>
+<exercise xml:id="L05-hw-7">
+  <statement><p><m>0.6|x-0.3|=x^2+0.27</m> тэгшитгэлийг бод. (integral.mn #283)</p></statement>
+  <hint><p><m>x\ge0.3</m> ба <m>x\lt0.3</m> гэж хоёр тохиолдолд квадрат тэгшитгэл гарна. Дискриминантыг шалга.</p></hint>
+  <answer><p><m>x=-0.3</m></p></answer>
+  <solution><p><m>x\ge0.3</m>: <m>x^2-0.6x+0.45=0</m>, <m>D=0.36-1.8\lt0</m>, шийдгүй.</p>
+  <p><m>x\lt0.3</m>: <m>-0.6x+0.18=x^2+0.27</m>, <m>x^2+0.6x+0.09=(x+0.3)^2=0</m>, <m>x=-0.3</m>, завсарт орно.</p></solution>
+</exercise>
+<exercise xml:id="L05-hw-8">
+  <statement><p><m>\sqrt{2x+1}=\sqrt{3x-3}-\sqrt{x-4}</m> тэгшитгэлийг бод. (integral.mn #5117)</p></statement>
+  <hint><p>ТМ: <m>x\ge4</m>. <m>\sqrt{x-4}</m>-ийг зүүн тал руу шилжүүлээд квадратла.</p></hint>
+  <answer><p><m>x=4</m></p></answer>
+  <solution><p><m>\sqrt{2x+1}+\sqrt{x-4}=\sqrt{3x-3}</m>. Квадратлавал <m>3x-3+2\sqrt{(2x+1)(x-4)}=3x-3</m>, иймд <m>(2x+1)(x-4)=0</m>, <m>x=4</m> эсвэл <m>x=-\frac12</m>. ТМ-ээр <m>x=4</m>. Шалгалт: <m>\sqrt9=3=\sqrt9-0</m>.</p></solution>
+</exercise>
+</subexercises>
+</exercises>
+</section>
 </chapter>

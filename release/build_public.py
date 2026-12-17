@@ -61,6 +61,28 @@ for fn in os.listdir(out):
         if t2 != t:
             open(fp, 'w', encoding='utf-8').write(t2)
 
+# Лого: logos/ доторх зургуудыг хуудас бүрийн толгойд нэмнэ
+logo_dir = os.path.join(os.path.dirname(here), 'logos')
+logos = sorted(f for f in os.listdir(logo_dir) if f.lower().endswith(('.png', '.svg', '.jpg', '.jpeg', '.webp'))) if os.path.isdir(logo_dir) else []
+if logos:
+    os.makedirs(os.path.join(out, '_static', 'logos'), exist_ok=True)
+    for f in logos:
+        shutil.copy(os.path.join(logo_dir, f), os.path.join(out, '_static', 'logos', f))
+    imgs = ''.join(f'<img src="_static/logos/{f}" alt="{os.path.splitext(f)[0]}" style="height:48px;width:auto">' for f in logos)
+    block = ('<div class="program-logos" style="display:flex;gap:14px;align-items:center;'
+             f'margin-left:auto;padding:4px 8px">{imgs}</div>')
+    for fn in os.listdir(out):
+        if fn.endswith('.html'):
+            fp = os.path.join(out, fn)
+            t = open(fp, encoding='utf-8').read()
+            if 'program-logos' in t:
+                continue
+            t2 = re.sub(r'(<div class="ptx-banner">)', r'\1' + block, t, count=1)
+            if t2 != t:
+                t2 = t2.replace('<div class="ptx-banner">', '<div class="ptx-banner" style="display:flex;flex-direction:row-reverse;align-items:center">', 1)
+                open(fp, 'w', encoding='utf-8').write(t2)
+    print(f'  лого: {", ".join(logos)}')
+
 # Хайлтын индекс: нуусан бодлогын зөвхөн өгүүлбэрийг үлдээнэ
 idx = os.path.join(out, 'lunr-pretext-search-index.js')
 if os.path.exists(idx) and hidden_ids:

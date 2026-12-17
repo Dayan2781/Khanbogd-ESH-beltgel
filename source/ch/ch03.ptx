@@ -1,9 +1,115 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <chapter xml:id="ch03">
-  <title>Квадрат тэгшитгэлийн шийд</title>
-  <section xml:id="L06">
-    <title>Дискриминант ба шийдийн томьёо</title>
-    <p><em>Бэлтгэгдэж байна.</em> Хичээл орох огноо: 2027-10-11.
-    Бодлогын эх сурвалж: <url href="https://integral.mn/problems/topics/7">integral.mn бодлогын сан</url>.</p>
-  </section>
+<title>Квадрат тэгшитгэлийн шийд</title>
+<introduction>
+  <p>Квадрат тэгшитгэл бол ЭЕШ-ийн алгебрийн <q>гол тэнхлэг</q>: Виетийн теорем, парабол, квадрат тэнцэтгэл биш, параметртэй бодлогууд бүгд үүн дээр тулгуурладаг. Бодлогууд <url href="https://integral.mn/problems/topics/7">integral.mn-ийн <q>Алгебрийн тэгшитгэл</q></url> сэдвээс.</p>
+</introduction>
+
+<section xml:id="L06">
+<title>Дискриминант ба шийдийн томьёо</title>
+
+<subsection xml:id="L06-formula">
+<title>Шийдийн томьёо</title>
+<p><m>ax^2+bx+c=0</m> (<m>a\ne0</m>) тэгшитгэлийн <term>дискриминант</term> <m>D=b^2-4ac</m>.
+<ul>
+  <li><p><m>D\gt0</m>: хоёр ялгаатай бодит шийд <m>x_{1,2}=\dfrac{-b\pm\sqrt D}{2a}</m>.</p></li>
+  <li><p><m>D=0</m>: нэг (давхар) шийд <m>x=-\dfrac b{2a}</m>.</p></li>
+  <li><p><m>D\lt0</m>: бодит шийдгүй.</p></li>
+</ul>
+<m>b</m> тэгш (<m>b=2k</m>) үед <m>\frac D4=k^2-ac</m>, <m>x_{1,2}=\dfrac{-k\pm\sqrt{D/4}}{a}</m> томьёо тооцоог хөнгөвчилнө.</p>
+<p>Томьёо ашиглахаас өмнө хялбар аргуудыг шалга.
+<ul>
+  <li><p><m>c=0</m>: <m>x(ax+b)=0</m>. <m>b=0</m>: <m>x^2=-\frac ca</m>.</p></li>
+  <li><p>Ерөнхий үржигдэхүүн: <m>(x-3)(2x+3)=x^2-9</m> тэгшитгэлд хоёр талыг хаалт задлахгүйгээр <m>(x-3)</m>-ээр бүлэглэ. Харин <m>(x-3)</m>-д <em>хувааж болохгүй</em>: шийд гээгдэнэ.</p></li>
+  <li><p><m>a+b+c=0</m> бол <m>x_1=1</m>, <m>x_2=\frac ca</m>; <m>a-b+c=0</m> бол <m>x_1=-1</m>, <m>x_2=-\frac ca</m>.</p></li>
+</ul></p>
+
+<example xml:id="L06-ex1">
+  <statement><p><m>x^2+4x-3=0</m> тэгшитгэлийг бод. (integral.mn #11216)</p></statement>
+  <solution><p><m>b=4=2\cdot2</m>: <m>\frac D4=4+3=7</m>, <m>x_{1,2}=-2\pm\sqrt7</m>.</p></solution>
+</example>
+<example xml:id="L06-ex2">
+  <statement><p><m>(x-3)(2x+3)=x^2-9</m> тэгшитгэлийг бод. (integral.mn #5096)</p></statement>
+  <solution><p><m>x^2-9=(x-3)(x+3)</m> тул <m>(x-3)(2x+3)-(x-3)(x+3)=(x-3)\cdot x=0</m>. Хариу: <m>x=0</m>, <m>x=3</m>.</p></solution>
+</example>
+</subsection>
+
+<subsection xml:id="L06-count">
+<title>Шийдийн тоо ба параметр</title>
+<p>Параметртэй квадрат тэгшитгэлийн шийдийн тоог дискриминантын тэмдгээр тогтооно: <q>шийдгүй</q> бол <m>D\lt0</m>, <q>яг нэг шийдтэй</q> (давхар шийд, <m>x_1=x_2</m>) бол <m>D=0</m>, <q>хоёр ялгаатай шийдтэй</q> бол <m>D\gt0</m>. Анхаар: хэрэв <m>x^2</m>-ийн коэффициент параметрээс хамаарвал <m>a=0</m> тохиолдлыг (тэгшитгэл шугаман болно) тусад нь шалгана.</p>
+<p>Хэрэв <m>x_0</m> нь шийд гэж өгвөл түүнийг орлуулж параметрийн тэгшитгэл гаргана. Хоёр шийдийн хоорондох зай <m>|x_1-x_2|=\dfrac{\sqrt D}{|a|}</m>.</p>
+
+<example xml:id="L06-ex3">
+  <statement><p><m>x^2+4x+a=0</m> квадрат тэгшитгэл шийдгүй байх <m>a</m>-ийн утга аль нь вэ: 1, 2, 3, 4, 5? (integral.mn #13634, ЭЕШ 2017)</p></statement>
+  <solution><p><m>\frac D4=4-a\lt0</m> бол <m>a\gt4</m>. Хариултуудаас зөвхөн <m>a=5</m>.</p></solution>
+</example>
+<example xml:id="L06-ex4">
+  <statement><p><m>x^2-4x+11=a</m> тэгшитгэл яг нэг бодит шийдтэй бол <m>a</m>-г ол. (integral.mn #12890)</p></statement>
+  <solution><p><m>x^2-4x+11-a=0</m>, <m>\frac D4=4-(11-a)=a-7=0</m>, <m>a=7</m>. (Шийд нь <m>x=2</m>.)</p></solution>
+</example>
+</subsection>
+
+<exercises xml:id="L06-hw">
+<title>Гэрийн даалгавар</title>
+<subexercises xml:id="L06-hw-test"><title>Тест</title>
+<exercise xml:id="L06-hw-1">
+  <statement><p><m>x^2+2x-15=0</m> тэгшитгэлийг бод. (integral.mn #13902)</p>
+  <p><ol marker="A." cols="3"><li><m>5; -3</m></li><li><m>-3; -5</m></li><li><m>3; -5</m></li><li><m>5; 3</m></li><li>шийдгүй</li></ol></p></statement>
+  <hint><p>Үржвэр <m>-15</m>, нийлбэр <m>-2</m>.</p></hint>
+  <answer><p>C. <m>3; -5</m></p></answer>
+  <solution><p><m>(x-3)(x+5)=0</m>.</p></solution>
+</exercise>
+<exercise xml:id="L06-hw-2">
+  <statement><p><m>x^2+x+a=0</m> тэгшитгэлийн нэг шийд нь <m>x=-4</m> бол <m>a=?</m> (integral.mn #11920)</p>
+  <p><ol marker="A." cols="5"><li><m>12</m></li><li><m>-20</m></li><li><m>-4</m></li><li><m>-12</m></li><li><m>20</m></li></ol></p></statement>
+  <hint><p><m>x=-4</m>-ийг орлуул.</p></hint>
+  <answer><p>D. <m>-12</m></p></answer>
+  <solution><p><m>16-4+a=0</m>, <m>a=-12</m>.</p></solution>
+</exercise>
+<exercise xml:id="L06-hw-3">
+  <statement><p><m>x^2+10x+8-a=0</m> тэгшитгэлийн язгуурууд <m>x_1=x_2</m> бол <m>a=?</m> (integral.mn #13071, ЭЕШ 2017)</p>
+  <p><ol marker="A." cols="5"><li><m>8</m></li><li><m>2</m></li><li><m>-8</m></li><li><m>17</m></li><li><m>-17</m></li></ol></p></statement>
+  <hint><p>Давхар шийд <m>\iff D=0</m>.</p></hint>
+  <answer><p>E. <m>-17</m></p></answer>
+  <solution><p><m>\frac D4=25-(8-a)=17+a=0</m>, <m>a=-17</m>.</p></solution>
+</exercise>
+<exercise xml:id="L06-hw-4">
+  <statement><p><m>(x+3)(2x-3)=x^2-9</m> тэгшитгэлийг бод. (integral.mn #13744)</p>
+  <p><ol marker="A." cols="3"><li><m>3</m></li><li><m>3; -4</m></li><li><m>0</m></li><li><m>0; 3</m></li><li><m>0; -3</m></li></ol></p></statement>
+  <hint><p>Жишээ <xref ref="L06-ex2"/>-той адил бүлэглэ.</p></hint>
+  <answer><p>E. <m>0; -3</m></p></answer>
+  <solution><p><m>(x+3)\bigl((2x-3)-(x-3)\bigr)=(x+3)x=0</m>.</p></solution>
+</exercise>
+</subexercises>
+<subexercises xml:id="L06-hw-mid"><title>Дунд түвшний бодлого (бичиж бодох)</title>
+<exercise xml:id="L06-hw-5">
+  <statement><p>Тэгшитгэлүүдийг бод. (integral.mn #10185)
+  <ol marker="a)" cols="3"><li><m>2x^2-3x-2=0</m></li><li><m>4x^2-4x+1=0</m></li><li><m>2x^2-4x+3=0</m></li></ol></p></statement>
+  <hint><p>Дискриминантыг эхлээд бод.</p></hint>
+  <answer><p>a) <m>2;\ -\frac12</m>; b) <m>\frac12</m>; c) бодит шийдгүй.</p></answer>
+  <solution><p>a) <m>D=9+16=25</m>, <m>x=\frac{3\pm5}4</m>. b) <m>(2x-1)^2=0</m>. c) <m>\frac D4=4-6\lt0</m>.</p></solution>
+</exercise>
+<exercise xml:id="L06-hw-6">
+  <statement><p><m>f(x)=x^2-2x+2m</m> парабол <m>Ox</m> тэнхлэгээс 6 урттай хэрчим таслах бол <m>m</m>-ийг ол. (integral.mn #12874)</p></statement>
+  <hint><p>Таслах хэрчмийн урт <m>|x_1-x_2|=\sqrt D</m> (<m>a=1</m>).</p></hint>
+  <answer><p><m>m=-4</m></p></answer>
+  <solution><p><m>D=4-8m</m>, <m>\sqrt{4-8m}=6</m>, <m>4-8m=36</m>, <m>m=-4</m>. (Шийдүүд <m>-2</m> ба <m>4</m>.)</p></solution>
+</exercise>
+</subexercises>
+<subexercises xml:id="L06-hw-hard"><title>Хүнд бодлого (бичиж бодох)</title>
+<exercise xml:id="L06-hw-7">
+  <statement><p><m>x^2+3x-a=0</m>, <m>x^2+ax-3=0</m> тэгшитгэлүүд яг нэг ерөнхий шийдтэй бол <m>a</m>-г ол. (integral.mn #12129)</p></statement>
+  <hint><p>Ерөнхий шийд <m>x_0</m> хоёр тэгшитгэлийг хангана. Хасвал <m>(3-a)(x_0+1)=0</m>. <m>a=3</m> тохиолдлыг тусад нь шалга.</p></hint>
+  <answer><p><m>a=-2</m></p></answer>
+  <solution><p>Хасахад <m>(3-a)x_0+(3-a)=0</m>. <m>a=3</m> бол хоёр тэгшитгэл ижил (<m>x^2+3x-3=0</m>, <m>D\gt0</m>), хоёр ерөнхий шийдтэй, тохирохгүй. Тэгэхээр <m>x_0=-1</m>: <m>1-3-a=0</m>, <m>a=-2</m>. Шалгалт: <m>x^2+3x+2=0</m> (шийд <m>-1, -2</m>), <m>x^2-2x-3=0</m> (шийд <m>-1, 3</m>): яг нэг ерөнхий шийд.</p></solution>
+</exercise>
+<exercise xml:id="L06-hw-8">
+  <statement><p><m>x^2+2Rx+3R^2-5=0</m> тэгшитгэл бодит шийдтэй байх <m>R</m> параметрийн утгын мужийг ол. (integral.mn #10071)</p></statement>
+  <hint><p><m>\frac D4\ge0</m>.</p></hint>
+  <answer><p><m>-\frac{\sqrt{10}}2\le R\le\frac{\sqrt{10}}2</m></p></answer>
+  <solution><p><m>\frac D4=R^2-(3R^2-5)=5-2R^2\ge0</m>, <m>R^2\le\frac52</m>, <m>|R|\le\sqrt{\frac52}=\frac{\sqrt{10}}2</m>.</p></solution>
+</exercise>
+</subexercises>
+</exercises>
+</section>
 </chapter>
